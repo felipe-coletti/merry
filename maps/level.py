@@ -48,6 +48,7 @@ def is_covered(rect, areas):
 class Level:
     FLOOR_TILE_SCALE = 2
 
+
     def __init__(
         self,
         size,
@@ -73,6 +74,7 @@ class Level:
         self.floor_bounds = floor_areas[0].unionall(floor_areas[1:])
 
         self.floor_surface = self._render_floor()
+
 
     def _render_floor(self):
         # Draws the floor once onto a surface the size of the level.
@@ -101,8 +103,10 @@ class Level:
 
         return surface
 
+
     def can_walk(self, movement_rect):
         return is_covered(movement_rect, self.floor_areas)
+
 
     def can_move(self, rect):
         # Only the bottom half (the feet) collides with the scenery.
@@ -117,6 +121,7 @@ class Level:
             return False
 
         return movement_rect.collidelist(self.obstacles) == -1
+
 
     def draw(self, screen, camera):
         screen.blit(self.floor_surface, camera.apply(self.bounds))

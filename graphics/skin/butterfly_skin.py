@@ -7,6 +7,7 @@ class ButterflySkin:
 
     FRAME_POSITIONS = ((3, 6), (51, 6))
 
+
     def __init__(self, image, scale=2):
         self.scale = scale
 

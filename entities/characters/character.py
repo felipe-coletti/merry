@@ -21,6 +21,7 @@ class Character:
 
         self.speed = speed
 
+
     def animate(self, moving, dt):
         if not moving:
             self.frame_index = 0
@@ -32,21 +33,26 @@ class Character:
             self.frame_index + self.animation_fps * dt
         ) % frame_count
 
+
     @property
     def image(self):
         return self.skin.frames[self.direction][int(self.frame_index)]
+
 
     @property
     def mask(self):
         return self.skin.masks[self.direction][int(self.frame_index)]
 
+
     @property
     def position(self):
         return self.rect.topleft
 
+
     @property
     def center(self):
         return self.rect.center
+
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

@@ -44,6 +44,7 @@ class AngelForm2:
     # run: it can hit, but a hit is not guaranteed.
     BEAM_TURN_SPEED = 25  # degrees per second
 
+
     def __init__(self, angel):
         self.angel = angel
 
@@ -61,17 +62,26 @@ class AngelForm2:
 
         self.beam = None
 
+
     def enter(self):
         self.rect.center = self.position
         self._change_state("idle", pygame.time.get_ticks())
+
 
     @property
     def position(self):
         return self.angel.position
 
+
     def _load_eye_frames(self):
         sheet = Spritesheet(
-            load_image("images", "enemies", "angel", "angel_2", "angel_eye.png")
+            load_image(
+                "images",
+                "enemies",
+                "angel",
+                "angel_2",
+                "angel_eye.png"
+            )
         )
 
         frames = {}
@@ -97,6 +107,7 @@ class AngelForm2:
                 iris_offsets[gaze] = self._find_iris_offset(frame)
 
         return frames, iris_offsets
+
 
     @staticmethod
     def _find_iris_offset(frame):
@@ -128,9 +139,16 @@ class AngelForm2:
             (min(ys) + max(ys) + 1) / 2 - height / 2
         )
 
+
     def _load_orb_frames(self):
         sheet = Spritesheet(
-            load_image("images", "enemies", "angel", "angel_2", "angel_beam.png")
+            load_image(
+                "images",
+                "enemies",
+                "angel",
+                "angel_2",
+                "angel_beam.png"
+            )
         )
 
         return [
@@ -144,28 +162,35 @@ class AngelForm2:
             for index in range(self.ORB_FRAMES)
         ]
 
+
     @property
     def image(self):
         return self.eye_frames[self.gaze]
+
 
     @property
     def pupil_position(self):
         return self.position + self.iris_offsets[self.gaze]
 
+
     def _distance_from_pupil(self, target):
         return self.pupil_position.distance_to(target)
+
 
     @property
     def projectile_blockers(self):
         return []
+
 
     def take_damage(self, damage):
         # One shot to the eye kills on purpose; a defense is being designed.
         # For now any damage counts as a shot to the eye.
         self.angel.next_form()
 
+
     def release_objects(self):
         return []
+
 
     def attack(self, player, dt):
         # The damage area around the tip has a radius equal to Merry's
@@ -179,9 +204,11 @@ class AngelForm2:
                 dt
             )
 
+
     def _change_state(self, state, current_time):
         self.state = state
         self.state_start = current_time
+
 
     def _update_gaze(self, offset):
         if self.state != "idle":
@@ -206,6 +233,7 @@ class AngelForm2:
             round(math.sin(angle)) * reach
         )
 
+
     def _turn_aim_towards(self, offset, max_degrees):
         difference = self.aim_direction.angle_to(offset)
         difference = (difference + 180) % 360 - 180
@@ -213,6 +241,7 @@ class AngelForm2:
         step = max(-max_degrees, min(difference, max_degrees))
 
         self.aim_direction = self.aim_direction.rotate(step)
+
 
     def update(self, player, dt, level):
         # The angel flies: the beam comes down at an angle and only touches
@@ -277,6 +306,7 @@ class AngelForm2:
 
                 self.beam = None
 
+
     def _orb_frame(self):
         # While firing, the orb is already part of the beam.
         if self.state == "charging":
@@ -290,6 +320,7 @@ class AngelForm2:
             return self.orb_frames[index]
 
         return None
+
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

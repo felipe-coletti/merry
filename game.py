@@ -32,6 +32,7 @@ class Game:
 
         self.restart()
 
+
     def restart(self):
         self.level = Map.get_level(self.current_level)
 
@@ -47,6 +48,7 @@ class Game:
 
         self.game_over = False
 
+
     def create_level_entities(self):
         for enemy_type, position in self.level.enemies:
             self.enemies.append(enemy_type(position))
@@ -54,8 +56,10 @@ class Game:
         for ammo_type, position in self.level.ammo:
             self.ammo_pickups.append(ammo_type(position))
 
+
     def create_blood(self, position):
         self.blood.append(BloodPool(position))
+
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -80,12 +84,14 @@ class Game:
             if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
                 self.player.weapon.reload()
 
+
     def update_ammo_pickups(self):
         for pickup in self.ammo_pickups[:]:
             if self.player.rect.colliderect(pickup.rect):
                 self.player.weapon.add_ammo(pickup.AMMO_AMOUNT)
 
                 self.ammo_pickups.remove(pickup)
+
 
     def update_enemies(self, dt):
         for enemy in self.enemies:
@@ -94,12 +100,14 @@ class Game:
 
             self.dropped_swords.extend(enemy.pop_released_objects())
 
+
     def update_dropped_swords(self, dt):
         for sword in self.dropped_swords:
             sword.update(dt)
 
             if sword.damages_player(self.player):
                 self.player.take_damage(sword.DAMAGE)
+
 
     def projectile_hit(self, projectile):
         '''
@@ -122,6 +130,7 @@ class Game:
 
         return False
 
+
     def update_projectiles(self, dt):
         for projectile in self.projectiles[:]:
             projectile.update(dt)
@@ -131,6 +140,7 @@ class Game:
                 or not self.level.bounds.collidepoint(projectile.position)
             ):
                 self.projectiles.remove(projectile)
+
 
     def remove_dead_enemies(self):
         for enemy in self.enemies[:]:
@@ -143,9 +153,11 @@ class Game:
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
+
     def update_blood(self, dt):
         for blood in self.blood:
             blood.update(dt)
+
 
     def update(self, dt):
         if self.game_over:
@@ -174,6 +186,7 @@ class Game:
 
             self.game_over = True
 
+
     def _draw_centered_text(self, text, font, offset_y):
         surface = font.render(text, True, (255, 255, 255))
 
@@ -185,6 +198,7 @@ class Game:
         )
 
         self.screen.blit(surface, rect)
+
 
     def draw_game_over(self):
         overlay = pygame.Surface(self.screen.get_size())
@@ -199,6 +213,7 @@ class Game:
             self.game_over_small_font,
             40
         )
+
 
     def draw(self):
         self.screen.fill(SKY_COLOR)
@@ -223,6 +238,7 @@ class Game:
             self.draw_game_over()
 
         pygame.display.flip()
+
 
     def run(self):
         while self.running:

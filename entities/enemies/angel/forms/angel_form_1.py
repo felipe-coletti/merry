@@ -32,6 +32,7 @@ class AngelForm1:
         (315, -1),
     )
 
+
     def __init__(self, angel):
         self.angel = angel
 
@@ -71,13 +72,16 @@ class AngelForm1:
             + self.swords[0].length / 2
         )
 
+
     def enter(self):
         self.rect.center = self.angel.position
         self.last_attack_end = pygame.time.get_ticks()
 
+
     @property
     def projectile_blockers(self):
         return self.swords
+
 
     def take_damage(self, damage):
         if self.transforming:
@@ -87,6 +91,7 @@ class AngelForm1:
 
         if self.health <= 0:
             self.transform()
+
 
     def transform(self):
         if self.transforming:
@@ -100,6 +105,7 @@ class AngelForm1:
         for sword in self.swords:
             sword.release()
 
+
     def attack(self, player, dt):
         for sword in self.swords:
             if sword.released:
@@ -110,6 +116,7 @@ class AngelForm1:
             if hit:
                 player.take_damage(sword.DAMAGE)
                 return
+
 
     def _update_attack(self, target):
         current_time = pygame.time.get_ticks()
@@ -139,6 +146,7 @@ class AngelForm1:
 
         self.attacking_sword.start_attack()
 
+
     def _update_movement(self, target, dt, level):
         # Stands still while transforming and while stabbing, so the
         # attack is readable.
@@ -158,6 +166,7 @@ class AngelForm1:
 
         self.rect.center = self.angel.position
 
+
     def update(self, player, dt, level):
         target = player.center
 
@@ -175,17 +184,20 @@ class AngelForm1:
         if self.transforming:
             self.update_transformation()
 
+
     def release_objects(self):
         swords = self.swords
         self.swords = []
 
         return swords
 
+
     def update_transformation(self):
         current_time = pygame.time.get_ticks()
 
         if current_time - self.transformation_start >= self.TRANSFORMATION_TIME:
             self.angel.next_form()
+
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

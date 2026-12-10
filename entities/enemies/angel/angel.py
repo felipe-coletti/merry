@@ -17,6 +17,7 @@ class Angel(Enemy):
 
     ADRENALINE_REWARD = 25
 
+
     def __init__(self, position):
         super().__init__()
 
@@ -33,13 +34,16 @@ class Angel(Enemy):
 
         self.rect = self.current_form.rect
 
+
     @property
     def current_form(self):
         return self.forms[min(self.form_index, len(self.forms) - 1)]
 
+
     @property
     def dead(self):
         return self.form_index >= len(self.forms)
+
 
     @property
     def projectile_blockers(self):
@@ -47,6 +51,7 @@ class Angel(Enemy):
             return []
 
         return self.current_form.projectile_blockers
+
 
     def move_to(self, position, level):
         # Moves the angel without letting it leave the floor area.
@@ -56,6 +61,7 @@ class Angel(Enemy):
             max(bounds.left, min(position[0], bounds.right)),
             max(bounds.top, min(position[1], bounds.bottom))
         )
+
 
     def next_form(self):
         self.released_objects.extend(
@@ -68,13 +74,16 @@ class Angel(Enemy):
             self.current_form.enter()
             self.rect = self.current_form.rect
 
+
     def take_damage(self, damage):
         if not self.dead:
             self.current_form.take_damage(damage)
 
+
     def attack(self, player, dt):
         if not self.dead:
             self.current_form.attack(player, dt)
+
 
     def update(self, player, dt, level):
         if self.dead:
@@ -84,6 +93,7 @@ class Angel(Enemy):
 
         if not self.dead:
             self.rect = self.current_form.rect
+
 
     def draw(self, screen, camera):
         if not self.dead:

@@ -26,6 +26,7 @@ class AngelSword:
 
     ATTACK_STATES = ("aiming", "locked", "stabbing", "retracting", "returning")
 
+
     def __init__(self, image, center, angle, rotation_direction):
         self.image = pygame.transform.scale_by(image, self.SCALE)
 
@@ -50,25 +51,31 @@ class AngelSword:
 
         self.update_orbit(center, center, 0)
 
+
     @property
     def released(self):
         return self.falling or self.grounded
+
 
     @property
     def attacking(self):
         return self.state in self.ATTACK_STATES
 
+
     @property
     def length(self):
         return self.image.get_height()
+
 
     def start_attack(self):
         if self.state == "orbiting":
             self._change_state("aiming")
 
+
     def _change_state(self, state):
         self.state = state
         self.state_start = pygame.time.get_ticks()
+
 
     def _update_attack(self, target, dt):
         if self.state == "aiming":
@@ -114,6 +121,7 @@ class AngelSword:
             if arrived:
                 self._change_state("orbiting")
 
+
     def update_orbit(self, center, target, dt):
         self.center = pygame.Vector2(center)
 
@@ -132,6 +140,7 @@ class AngelSword:
         )
 
         self.update_visual()
+
 
     def update_visual(self):
         # The sprite points up; this rotation turns the tip away from the
@@ -153,12 +162,14 @@ class AngelSword:
 
         self.rect = self.current_image.get_rect(center=visual_position)
 
+
     def release(self):
         if self.released:
             return
 
         self.state = "released"
         self.falling = True
+
 
     def update(self, dt):
         if not self.falling:
@@ -177,6 +188,7 @@ class AngelSword:
             self.position.y - self.height
         )
 
+
     def collides_with(self, other_rect, other_mask):
         offset = (
             other_rect.left - self.rect.left,
@@ -185,8 +197,10 @@ class AngelSword:
 
         return self.mask.overlap(other_mask, offset) is not None
 
+
     def touches_player(self, player):
         return self.collides_with(player.rect, player.mask)
+
 
     def damages_player(self, player):
         # Dropped swords only hurt whoever moves over them.
@@ -194,6 +208,7 @@ class AngelSword:
             return False
 
         return self.touches_player(player)
+
 
     def draw(self, screen, camera):
         screen.blit(self.current_image, camera.apply(self.rect))

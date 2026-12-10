@@ -7,6 +7,7 @@ from utils.assets import load_image
 class Weapon:
     MUZZLE_FLASH_DURATION = 50
 
+
     def __init__(
         self,
         image,
@@ -65,9 +66,11 @@ class Weapon:
         self.direction = pygame.Vector2(1, 0)
         self.angle = 0
 
+
     @staticmethod
     def load(*parts):
         return load_image("images", "weapons", *parts)
+
 
     def get_muzzle_position(self):
         offset = pygame.Vector2(self.muzzle_offset)
@@ -77,8 +80,10 @@ class Weapon:
 
         return self.position + offset.rotate(-self.angle)
 
+
     def add_ammo(self, amount):
         self.reserve_ammo += amount
+
 
     def reload(self):
         if self.reloading:
@@ -92,6 +97,7 @@ class Weapon:
 
         self.reloading = True
         self.reload_progress = 0
+
 
     def _update_reload(self, dt):
         # Progress accumulates frame by frame: if the reload speed changes
@@ -107,6 +113,7 @@ class Weapon:
         self.reserve_ammo -= amount
 
         self.reloading = False
+
 
     def shoot(self):
         current_time = pygame.time.get_ticks()
@@ -139,6 +146,7 @@ class Weapon:
             self.projectile_scale
         )
 
+
     def update(self, owner_center, camera_position, dt):
         mouse_position = (
             pygame.Vector2(pygame.mouse.get_pos()) + camera_position
@@ -159,6 +167,7 @@ class Weapon:
             pygame.Vector2(owner_center)
             + self.direction * (self.distance - self.recoil)
         )
+
 
     def draw(self, screen, camera):
         image = self.image

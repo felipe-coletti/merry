@@ -6,6 +6,7 @@ class Map:
         Level01,
     ]
 
+
     @classmethod
     def get_level(cls, index):
         return cls.LEVELS[index]()
