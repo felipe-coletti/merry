@@ -165,7 +165,12 @@ class AngelForm2:
         return []
 
     def attack(self, player, dt):
-        if self.beam and self.beam.hits(player.rect):
+        # A área de dano em volta da ponta tem raio igual à altura da
+        # Merry, simulando a inclinação do raio.
+        if self.beam and self.beam.hits(
+            player.rect.midbottom,
+            player.rect.height
+        ):
             player.take_damage_over_time(
                 self.beam.DAMAGE_PER_SECOND,
                 dt
@@ -206,7 +211,11 @@ class AngelForm2:
 
         self.aim_direction = self.aim_direction.rotate(step)
 
-    def update(self, target, dt, level):
+    def update(self, player, dt, level):
+        # O anjo voa: o raio desce inclinado e só toca o chão na ponta.
+        # Por isso ele mira nos pés da Merry, o ponto dela que está no chão.
+        target = player.rect.midbottom
+
         position = keep_distance(
             self.position,
             target,

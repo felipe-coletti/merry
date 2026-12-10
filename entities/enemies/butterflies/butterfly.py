@@ -37,8 +37,8 @@ class Butterfly(Enemy):
     def dead(self):
         return self.health <= 0
 
-    def update(self, target, dt, level):
-        direction = pygame.Vector2(target) - self.position
+    def update(self, player, dt, level):
+        direction = pygame.Vector2(player.center) - self.position
 
         if direction.length_squared() > 0:
             self.position += direction.normalize() * self.speed * dt

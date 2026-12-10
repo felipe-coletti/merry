@@ -18,10 +18,6 @@ class AngelBeam:
     # nesta velocidade: recuar rápido o bastante tira o jogador do alcance.
     EXTEND_SPEED = 150  # pixels por segundo
 
-    # Largura da faixa branca da esfera (sem o brilho amarelo), usada
-    # na colisão.
-    HIT_WIDTH = 42
-
     def __init__(self, image, position, direction, length):
         """
         image: último quadro da esfera de carga (largura = altura).
@@ -55,18 +51,13 @@ class AngelBeam:
     def get_end_position(self):
         return self.position + self.direction * self.length
 
-    def hits(self, rect):
-        # Aumenta o alvo em vez de engrossar a linha: equivale a testar
-        # a faixa branca inteira do raio, não só o seu eixo. Inclui as
-        # pontas arredondadas de forma aproximada.
-        target = rect.inflate(self.HIT_WIDTH, self.HIT_WIDTH)
+    def hits(self, point, radius):
+        """True se `point` estiver a até `radius` da ponta do raio.
 
-        return bool(
-            target.clipline(
-                tuple(self.position),
-                tuple(self.get_end_position())
-            )
-        )
+        O raio vem do alto: o resto dele passa por cima do jogador e só a
+        ponta, onde ele toca o chão, causa dano.
+        """
+        return self.get_end_position().distance_to(point) <= radius
 
     def _build_image(self):
         length = round(self.length)

@@ -76,11 +76,11 @@ class Angel(Enemy):
         if not self.dead:
             self.current_form.attack(player, dt)
 
-    def update(self, target, dt, level):
+    def update(self, player, dt, level):
         if self.dead:
             return
 
-        self.current_form.update(target, dt, level)
+        self.current_form.update(player, dt, level)
 
         if not self.dead:
             self.rect = self.current_form.rect

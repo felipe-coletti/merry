@@ -158,7 +158,9 @@ class AngelForm1:
 
         self.rect.center = self.angel.position
 
-    def update(self, target, dt, level):
+    def update(self, player, dt, level):
+        target = player.center
+
         self._update_movement(target, dt, level)
 
         if not self.transforming:

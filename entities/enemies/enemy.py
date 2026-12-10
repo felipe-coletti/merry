@@ -32,7 +32,7 @@ class Enemy:
 
         return released
 
-    def update(self, target, dt, level):
+    def update(self, player, dt, level):
         pass
 
     def draw(self, screen, camera):
