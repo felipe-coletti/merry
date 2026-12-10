@@ -11,6 +11,11 @@ linha no [registro de decisões](#registro-de-decisões). Atualize também a
 versão em inglês: o CI falha se um commit mudar só uma das duas (veja
 [Traduções](#traduções)).
 
+**O jogo em resumo:** um tiro com visão de cima feito de fases rápidas e
+letais, sem pontos de retorno, em que morrer manda o jogador de volta ao
+início da fase. Termina numa luta longa contra o chefe que testa o domínio:
+decorar os ataques, desviar e atacar nas brechas.
+
 ## Pilares
 
 Toda mecânica nova deve servir a pelo menos um deles e não contrariar nenhum.
@@ -174,6 +179,11 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
 - **Sem munição na arena.** A última fase antes do chefe é cheia de
   munição; quem não se abastecer precisa voltar para buscar. A reserva não
   tem limite, então comporta as 100 balas que a luta exige.
+- **Voltar:** o jogador só pode voltar para a fase imediatamente anterior
+  ao chefe, e a joga de novo desde o início.
+- **Munição depois de morrer:** volta para a que a Merry tinha no save do
+  início da luta. Ficar sem balas numa tentativa não estraga a próxima; o
+  jogador só precisa voltar se o estoque com que chegou não bastar.
 - **A forma dela nunca muda.** Se a luta tiver fases, são fases só do
   conjunto de ataques. No máximo, o corpo dela mantém as marcas do dano
   sofrido.
@@ -201,6 +211,11 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
 barra de adrenalina cheia no restante dela (pilar 3). A distribuição dos
 inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 
+- **Nenhuma fase tem pontos de retorno.** Morrer recomeça a fase do início.
+- **O jogo salva no início de cada fase** e no início da luta contra o
+  chefe final. Ao morrer, a Merry volta com o estado do último save,
+  munição incluída.
+
 - O nível 1 atual (`maps/level_01.py`) é uma **arena de teste**: com 3
   borboletas e 1 anjo, a barra não passa de cerca de 25. Ainda não
   representa o ritmo desejado.
@@ -217,9 +232,6 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 - **Conjunto de ataques de Afrodite:** os ataques em si, seus sinais e
   tempos, e qual deles causa o golpe de 200.
 - **Se a luta contra Afrodite tem fases de conjunto de ataques.**
-- **Munição depois de morrer para Afrodite:** se o recomeço devolve a
-  munição que a Merry tinha no início da luta, e até onde o jogador ainda
-  pode voltar para buscar mais (antes da cena do Cupido ou também depois).
 - **Retorno visual da adrenalina** além da barra no HUD.
 
 ## Registro de decisões
@@ -246,6 +258,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | A forma de Afrodite nunca muda; fases, se houver, só mudam o conjunto de ataques; o corpo mantém as marcas de dano | Manter a luta sobre aprender ataques, não sobre transformações | não implementado |
 | Arena do chefe final fechada, como um templo, e a câmera mostra tudo | Um chefe gigante precisa do espaço inteiro visível para os sinais serem lidos | não implementado |
 | Afrodite tem 2500 de vida; morrer recomeça a luta; sem munição na arena, a fase anterior é cheia de munição | Uma luta longa que exige domínio; se preparar faz parte do desafio | não implementado |
+| Nenhuma fase tem pontos de retorno; saves no início de cada fase e da luta contra o chefe restauram o estado da Merry, munição incluída; o jogador só pode voltar para a fase anterior ao chefe, desde o início | Fases rápidas e letais terminam numa luta de domínio; uma tentativa fracassada nunca deixa a próxima sem munição | não implementado |
 
 ## Traduções
 

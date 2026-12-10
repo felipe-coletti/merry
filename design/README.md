@@ -10,6 +10,11 @@ When a decision changes, update the matching section and add a row to the
 [decision log](#decision-log). Update the Portuguese version too: CI fails
 if a commit changes only one of them (see [Translations](#translations)).
 
+**The game in short:** a top-down shooter made of fast, lethal levels with
+no checkpoints, where dying sends the player back to the start of the
+level. It ends in a long boss fight that tests mastery: learn the attacks,
+dodge and strike in the openings.
+
 ## Pillars
 
 Every new mechanic should serve at least one of them and contradict none.
@@ -175,6 +180,12 @@ symbol of love in that world, the incarnation of lust.
 - **No ammo in the arena.** The last level before the boss is full of
   ammo; a player who did not stock up has to go back for it. The reserve
   has no limit, so it can hold the 100 rounds the fight needs.
+- **Going back:** the player can only return to the level right before the
+  boss, and replays it from the start.
+- **Ammo after dying:** it goes back to what Merry had at the save at the
+  start of the fight. Running out of ammo in one attempt does not ruin the
+  next one; the player only needs to go back if the stock they arrived
+  with is not enough.
 - **Her form never changes.** If the fight has phases, they are phases of
   the move set only. At most, her body keeps the marks of the damage taken.
 - **Vulnerable everywhere:** there are no weak points; any hit on her body
@@ -200,6 +211,11 @@ symbol of love in that world, the incarnation of lust.
 to keep the adrenaline bar full for the rest of it (pillar 3). Enemy
 placement should sustain the pace worked out in the adrenaline section.
 
+- **No level has checkpoints.** Dying restarts the level from the start.
+- **The game saves at the start of each level** and at the start of the
+  final boss fight. Dying brings Merry back with the state of the latest
+  save, ammo included.
+
 - The current level 1 (`maps/level_01.py`) is a **test arena**: with 3
   butterflies and 1 angel, the bar never goes past about 25. It does not
   represent the intended pace yet.
@@ -216,9 +232,6 @@ Things mentioned but not yet defined or remembered:
 - **Aphrodite's move set:** the specific attacks, their tells and timing,
   and which one deals the 200-damage hit.
 - **Whether Aphrodite's fight has move-set phases.**
-- **Ammo after dying to Aphrodite:** whether the restart gives back the
-  ammo Merry had when the fight began, and where the player can still go
-  back for more (before the Cupid scene, or also after it).
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 
 ## Decision log
@@ -245,6 +258,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Aphrodite's form never changes; phases, if any, only change the move set; her body keeps damage marks | Keep the fight about learning attacks, not about transformations | not implemented |
 | Final boss arena is closed, like a temple, and the camera shows all of it | A giant boss needs the whole space visible to read her tells | not implemented |
 | Aphrodite has 2500 health; dying restarts the fight; no ammo in the arena, the level before it is full of ammo | A long fight that demands mastery; preparing for it is part of the challenge | not implemented |
+| No checkpoints in any level; saves at the start of each level and of the boss fight restore Merry's state, ammo included; the player can only go back to the level before the boss, from its start | Fast, lethal levels end in a mastery fight; a failed attempt never leaves the next one without ammo | not implemented |
 
 ## Translations
 
