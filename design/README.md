@@ -153,8 +153,9 @@ symbol of love in that world, the incarnation of lust.
 **Cupid scene (semi-automatic)**
 
 - The player keeps control of the shot, but not of the outcome.
-- A shoot prompt appears on screen. Only **one** press is required to move
-  the scene forward.
+- Merry fires **two shots automatically** and Cupid falls.
+- A shoot prompt appears on screen: the **third shot is required** and
+  moves the scene forward.
 - The prompt stays on screen afterwards: Merry fires once for every press,
   as many times as the player wants.
 
@@ -165,6 +166,8 @@ symbol of love in that world, the incarnation of lust.
   style. She must read as unmistakably adult, which also sharpens the
   contrast with Cupid.
 - **Health bar** on screen, like a classic boss.
+- **Her form never changes.** If the fight has phases, they are phases of
+  the move set only. At most, her body keeps the marks of the damage taken.
 - **Vulnerable everywhere:** there are no weak points; any hit on her body
   counts.
 - **Attacks:** almost all physical, classic giant-boss attacks. Each one has
@@ -176,6 +179,8 @@ symbol of love in that world, the incarnation of lust.
 - **Adrenaline locked at 100%** for the whole fight: there are no creatures
   to kill to sustain it, and a full bar (top speed, fastest reload) helps
   the player dodge and punish.
+- **Arena:** a closed space, like a temple. The camera shows the whole
+  arena at once.
 - **Store note:** sexual content must be declared on stores such as Steam
   and itch.io, and depending on the level declared, the page may be hidden
   by default for part of the users. Decide early how much the art shows.
@@ -201,11 +206,7 @@ Things mentioned but not yet defined or remembered:
   intentional; the defense is what will make it hard to land.
 - **Aphrodite's move set:** the specific attacks, their tells and timing,
   and which one deals the 200-damage hit.
-- **Aphrodite's health** and whether the fight has phases.
-- **Final boss arena:** size and camera, given how much of the screen she
-  takes up.
-- **Cupid scene:** whether the three shots to the head always happen (as in
-  the concept), or depend on how many times the player presses shoot.
+- **Aphrodite's health** and whether the fight has move-set phases.
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 
 ## Decision log
@@ -226,9 +227,11 @@ Oldest first. The commit shows where the decision was implemented.
 | Adrenaline does not increase damage | The magnum is already lethal (pillar 2) | `a656aed` |
 | The beam only deals damage at its tip, within a radius equal to Merry's height | The angel flies; the beam comes down at an angle and only touches the ground at its tip | `68cd216` |
 | Final boss: Cupid falls after three shots and Aphrodite comes out of his body | Contrast between innocence and lust; love as the real enemy | not implemented |
-| Cupid scene is semi-automatic: one shot is required, the prompt stays and every press fires | The player pulls the trigger without controlling the outcome | not implemented |
+| Cupid scene is semi-automatic: two automatic shots, a required third one, then the prompt stays and every press fires | The player pulls the trigger without controlling the outcome | not implemented |
 | Aphrodite: giant, health bar, vulnerable everywhere, telegraphed physical attacks, 200-damage hit | A test of mastery: learn the move set and strike in the openings | not implemented |
 | Adrenaline locked at 100% during the final boss fight | No creatures to sustain it; a full bar helps dodging and punishing | not implemented |
+| Aphrodite's form never changes; phases, if any, only change the move set; her body keeps damage marks | Keep the fight about learning attacks, not about transformations | not implemented |
+| Final boss arena is closed, like a temple, and the camera shows all of it | A giant boss needs the whole space visible to read her tells | not implemented |
 
 ## Translations
 
