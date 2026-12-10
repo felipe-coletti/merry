@@ -56,7 +56,11 @@ class Weapon:
 
         self.reloading = False
         self.reload_time = reload_time
-        self.reload_started = 0
+        self.reload_progress = 0
+
+        # Ajustados pelo dono da arma a cada frame (ex.: adrenalina).
+        self.damage_multiplier = 1
+        self.reload_speed_multiplier = 1
 
         self.position = pygame.Vector2()
         self.direction = pygame.Vector2(1, 0)
@@ -88,12 +92,14 @@ class Weapon:
             return
 
         self.reloading = True
-        self.reload_started = pygame.time.get_ticks()
+        self.reload_progress = 0
 
-    def _update_reload(self):
-        current_time = pygame.time.get_ticks()
+    def _update_reload(self, dt):
+        # Progresso acumulado frame a frame: se a velocidade de recarga
+        # muda no meio (a adrenalina cai), o restante acompanha a mudança.
+        self.reload_progress += dt * 1000 * self.reload_speed_multiplier
 
-        if current_time - self.reload_started < self.reload_time:
+        if self.reload_progress < self.reload_time:
             return
 
         amount = min(self.capacity - self.ammo, self.reserve_ammo)
@@ -130,7 +136,7 @@ class Weapon:
             muzzle_position,
             self.direction,
             self.projectile_speed,
-            self.projectile_damage,
+            self.projectile_damage * self.damage_multiplier,
             self.projectile_scale
         )
 
@@ -148,7 +154,7 @@ class Weapon:
         self.recoil = max(self.recoil - self.recoil_recovery * dt, 0)
 
         if self.reloading:
-            self._update_reload()
+            self._update_reload(dt)
 
         self.position = (
             pygame.Vector2(owner_center)

@@ -12,10 +12,11 @@ class Player(Character):
     ADRENALINE_DECAY_DELAY = 1000
     ADRENALINE_DECAY_COOLDOWN = 500
 
-    # A cada MAX_ADRENALINE / ADRENALINE_SPEED_STEPS de adrenalina o
-    # jogador ganha ADRENALINE_SPEED_PER_STEP pixels/s de velocidade.
-    ADRENALINE_SPEED_STEPS = 5
-    ADRENALINE_SPEED_PER_STEP = 60
+    # Bônus com a barra cheia. Crescem em proporção à adrenalina:
+    # com metade da barra, metade do bônus.
+    ADRENALINE_MAX_SPEED_BONUS = 300  # pixels/s a mais (dobra a velocidade)
+    ADRENALINE_MAX_DAMAGE_BONUS = 1.0  # +100% de dano
+    ADRENALINE_MAX_RELOAD_BONUS = 1.0  # recarrega 100% mais rápido
 
     MOVEMENT_KEYS = (
         ((pygame.K_LEFT, pygame.K_a), "left", (-1, 0)),
@@ -79,12 +80,21 @@ class Player(Character):
 
         self.adrenaline = max(0, self.adrenaline - self.ADRENALINE_DECAY)
 
-    def current_speed(self):
-        step = self.max_adrenaline // self.ADRENALINE_SPEED_STEPS
+    @property
+    def adrenaline_ratio(self):
+        return self.adrenaline / self.max_adrenaline
 
-        return self.speed + (
-            self.adrenaline // step * self.ADRENALINE_SPEED_PER_STEP
+    def current_speed(self):
+        return (
+            self.speed
+            + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
         )
+
+    def damage_multiplier(self):
+        return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_DAMAGE_BONUS
+
+    def reload_speed_multiplier(self):
+        return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_RELOAD_BONUS
 
     def move(self, velocity, dt, level):
         # Cada eixo é testado separadamente para permitir deslizar
@@ -127,6 +137,9 @@ class Player(Character):
         self.animate(moving, dt)
 
     def aim(self, camera, dt):
+        self.weapon.damage_multiplier = self.damage_multiplier()
+        self.weapon.reload_speed_multiplier = self.reload_speed_multiplier()
+
         self.weapon.update(self.center, camera.position, dt)
 
     def draw(self, screen, camera):
