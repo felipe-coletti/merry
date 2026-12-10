@@ -13,9 +13,9 @@ class Player(Character):
     ADRENALINE_DECAY_COOLDOWN = 500
 
     # Bônus com a barra cheia. Crescem em proporção à adrenalina:
-    # com metade da barra, metade do bônus.
+    # com metade da barra, metade do bônus. A adrenalina não muda o dano:
+    # a magnum já é letal por si só.
     ADRENALINE_MAX_SPEED_BONUS = 300  # pixels/s a mais (dobra a velocidade)
-    ADRENALINE_MAX_DAMAGE_BONUS = 1.0  # +100% de dano
     ADRENALINE_MAX_RELOAD_BONUS = 1.0  # recarrega 100% mais rápido
 
     MOVEMENT_KEYS = (
@@ -90,9 +90,6 @@ class Player(Character):
             + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
         )
 
-    def damage_multiplier(self):
-        return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_DAMAGE_BONUS
-
     def reload_speed_multiplier(self):
         return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_RELOAD_BONUS
 
@@ -137,7 +134,6 @@ class Player(Character):
         self.animate(moving, dt)
 
     def aim(self, camera, dt):
-        self.weapon.damage_multiplier = self.damage_multiplier()
         self.weapon.reload_speed_multiplier = self.reload_speed_multiplier()
 
         self.weapon.update(self.center, camera.position, dt)

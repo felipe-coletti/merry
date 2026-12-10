@@ -59,7 +59,6 @@ class Weapon:
         self.reload_progress = 0
 
         # Ajustados pelo dono da arma a cada frame (ex.: adrenalina).
-        self.damage_multiplier = 1
         self.reload_speed_multiplier = 1
 
         self.position = pygame.Vector2()
@@ -136,7 +135,7 @@ class Weapon:
             muzzle_position,
             self.direction,
             self.projectile_speed,
-            self.projectile_damage * self.damage_multiplier,
+            self.projectile_damage,
             self.projectile_scale
         )
 
