@@ -8,11 +8,11 @@ from utils.assets import load_image
 
 def is_covered(rect, areas):
     '''
-    True se `rect` estiver inteiramente coberto pela união de `areas`.
+    True if `rect` is fully covered by the union of `areas`.
 
-    Divide `rect` nas bordas das áreas que o tocam e confere se o centro
-    de cada célula está dentro de alguma área. Funciona mesmo quando o
-    retângulo atravessa a emenda entre duas áreas.
+    Splits `rect` at the edges of the areas that touch it and checks that
+    the center of every cell is inside some area. Works even when the rect
+    crosses the seam between two areas.
     '''
     clips = [
         clip for clip in (area.clip(rect) for area in areas)
@@ -48,6 +48,7 @@ def is_covered(rect, areas):
 class Level:
     FLOOR_TILE_SCALE = 2
 
+
     def __init__(
         self,
         size,
@@ -68,14 +69,15 @@ class Level:
 
         self.bounds = pygame.Rect((0, 0), self.size)
 
-        # Retângulo que envolve todo o piso: inimigos voadores ficam
-        # dentro dele para não sumirem no céu.
+        # Rect around the whole floor: flying enemies stay inside it so
+        # they do not drift off into the sky.
         self.floor_bounds = floor_areas[0].unionall(floor_areas[1:])
 
         self.floor_surface = self._render_floor()
 
+
     def _render_floor(self):
-        # Desenha o piso uma vez numa superfície do tamanho do nível.
+        # Draws the floor once onto a surface the size of the level.
         tile = pygame.transform.scale_by(
             load_image("images", "maps", "floor.png"),
             self.FLOOR_TILE_SCALE
@@ -88,8 +90,8 @@ class Level:
         for floor in self.floor_areas:
             surface.set_clip(floor)
 
-            # Os tiles seguem uma grade global, então áreas vizinhas
-            # se encaixam sem emenda visível.
+            # Tiles follow a global grid, so neighboring areas fit together
+            # without a visible seam.
             start_x = floor.left - floor.left % tile_width
             start_y = floor.top - floor.top % tile_height
 
@@ -101,11 +103,13 @@ class Level:
 
         return surface
 
+
     def can_walk(self, movement_rect):
         return is_covered(movement_rect, self.floor_areas)
 
+
     def can_move(self, rect):
-        # Só a metade de baixo (os pés) colide com o cenário.
+        # Only the bottom half (the feet) collides with the scenery.
         movement_rect = pygame.Rect(
             rect.left,
             rect.centery,
@@ -117,6 +121,7 @@ class Level:
             return False
 
         return movement_rect.collidelist(self.obstacles) == -1
+
 
     def draw(self, screen, camera):
         screen.blit(self.floor_surface, camera.apply(self.bounds))

@@ -7,7 +7,7 @@ class CharacterSkin:
     FRAME_WIDTH = 26
     FRAME_HEIGHT = 38
 
-    # Linha (y) de cada direção no spritesheet.
+    # Row (y) of each direction in the spritesheet.
     ROWS = {
         "down": 2,
         "up": 42,
@@ -15,11 +15,12 @@ class CharacterSkin:
         "right": 122,
     }
 
-    # Colunas (x) dos três quadros de cada direção.
+    # Columns (x) of the three frames of each direction.
     COLUMNS = (2, 30, 58)
 
-    # Ordem dos quadros na animação de caminhada.
+    # Frame order of the walk animation.
     WALK_CYCLE = (0, 1, 0, 2, 0)
+
 
     def __init__(self, image, scale=2):
         self.scale = scale
@@ -36,6 +37,7 @@ class CharacterSkin:
             for direction, frames in self.frames.items()
         }
 
+
     def _sprite(self, sheet, x, y):
         return sheet.get_image(
             x,
@@ -44,6 +46,7 @@ class CharacterSkin:
             self.FRAME_HEIGHT,
             self.scale
         )
+
 
     def _load_frames(self, sheet):
         frames = {}

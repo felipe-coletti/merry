@@ -6,6 +6,7 @@ class BloodSkin:
     FRAME_HEIGHT = 32
     FRAME_COUNT = 8
 
+
     def __init__(self, image, scale=2):
         self.scale = scale
 

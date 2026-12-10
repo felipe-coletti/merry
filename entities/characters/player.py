@@ -12,10 +12,11 @@ class Player(Character):
     ADRENALINE_DECAY_DELAY = 1000
     ADRENALINE_DECAY_COOLDOWN = 500
 
-    # A cada MAX_ADRENALINE / ADRENALINE_SPEED_STEPS de adrenalina o
-    # jogador ganha ADRENALINE_SPEED_PER_STEP pixels/s de velocidade.
-    ADRENALINE_SPEED_STEPS = 5
-    ADRENALINE_SPEED_PER_STEP = 60
+    # Bonuses at a full bar. They scale with adrenaline: half the bar
+    # gives half the bonus. Adrenaline never changes damage: the magnum
+    # is already lethal on its own.
+    ADRENALINE_MAX_SPEED_BONUS = 300  # extra pixels/s (doubles the speed)
+    ADRENALINE_MAX_RELOAD_BONUS = 1.0  # reloads 100% faster
 
     MOVEMENT_KEYS = (
         ((pygame.K_LEFT, pygame.K_a), "left", (-1, 0)),
@@ -23,6 +24,7 @@ class Player(Character):
         ((pygame.K_UP, pygame.K_w), "up", (0, -1)),
         ((pygame.K_DOWN, pygame.K_s), "down", (0, 1)),
     )
+
 
     def __init__(self, skin, position, weapon):
         super().__init__(skin, position)
@@ -40,12 +42,14 @@ class Player(Character):
 
         self.previous_position = self.position
 
+
     @property
     def dead(self):
         return self.health <= 0
 
+
     def take_damage(self, damage):
-        """Dano de impacto: respeita a invencibilidade após cada golpe."""
+        # Impact damage: respects the invulnerability window after each hit.
         current_time = pygame.time.get_ticks()
 
         if current_time - self.last_damage < self.DAMAGE_COOLDOWN:
@@ -54,9 +58,11 @@ class Player(Character):
         self.last_damage = current_time
         self.health = max(0, self.health - damage)
 
+
     def take_damage_over_time(self, damage_per_second, dt):
-        """Dano contínuo (ex.: raios): ignora a invencibilidade."""
+        # Continuous damage (e.g. beams): ignores invulnerability.
         self.health = max(0, self.health - damage_per_second * dt)
+
 
     def add_adrenaline(self, amount):
         self.adrenaline = min(
@@ -66,29 +72,43 @@ class Player(Character):
 
         self.last_adrenaline = pygame.time.get_ticks()
 
+
     def update_adrenaline(self):
         current_time = pygame.time.get_ticks()
 
-        if current_time - self.last_adrenaline < self.ADRENALINE_DECAY_DELAY:
+        since_gain = current_time - self.last_adrenaline
+        since_decay = current_time - self.last_adrenaline_decay
+
+        if since_gain < self.ADRENALINE_DECAY_DELAY:
             return
 
-        if current_time - self.last_adrenaline_decay < self.ADRENALINE_DECAY_COOLDOWN:
+        if since_decay < self.ADRENALINE_DECAY_COOLDOWN:
             return
 
         self.last_adrenaline_decay = current_time
 
         self.adrenaline = max(0, self.adrenaline - self.ADRENALINE_DECAY)
 
-    def current_speed(self):
-        step = self.max_adrenaline // self.ADRENALINE_SPEED_STEPS
 
-        return self.speed + (
-            self.adrenaline // step * self.ADRENALINE_SPEED_PER_STEP
+    @property
+    def adrenaline_ratio(self):
+        return self.adrenaline / self.max_adrenaline
+
+
+    def current_speed(self):
+        return (
+            self.speed
+            + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
         )
 
+
+    def reload_speed_multiplier(self):
+        return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_RELOAD_BONUS
+
+
     def move(self, velocity, dt, level):
-        # Cada eixo é testado separadamente para permitir deslizar
-        # ao longo de paredes.
+        # Each axis is tested separately so the player can slide along
+        # walls.
         for axis in (0, 1):
             new_position = self.float_position.copy()
             new_position[axis] += velocity[axis] * dt
@@ -103,9 +123,11 @@ class Player(Character):
                 self.float_position = new_position
                 self.rect.topleft = new_rect.topleft
 
+
     @property
     def moved(self):
         return self.position != self.previous_position
+
 
     def update(self, keys, level, dt):
         self.previous_position = self.position
@@ -120,14 +142,18 @@ class Player(Character):
         moving = direction.length_squared() > 0
 
         if moving:
-            # Normaliza para não andar mais rápido na diagonal.
+            # Normalize so diagonal movement is not faster.
             velocity = direction.normalize() * self.current_speed()
             self.move(velocity, dt, level)
 
         self.animate(moving, dt)
 
+
     def aim(self, camera, dt):
+        self.weapon.reload_speed_multiplier = self.reload_speed_multiplier()
+
         self.weapon.update(self.center, camera.position, dt)
+
 
     def draw(self, screen, camera):
         super().draw(screen, camera)

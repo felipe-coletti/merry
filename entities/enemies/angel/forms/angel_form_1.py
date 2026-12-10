@@ -11,18 +11,18 @@ from utils.assets import load_image
 class AngelForm1:
     ANGEL_SCALE = 3
 
-    # 3 tiros da Magnum (25 de dano cada).
+    # 3 Magnum shots (25 damage each).
     HEALTH = 75
 
     TRANSFORMATION_TIME = 1000
 
-    # Fica longe o bastante para o jogador não encostar nas espadas em
-    # órbita, mas perto o bastante para a estocada alcançá-lo.
+    # Far enough that the player does not touch the orbiting swords, close
+    # enough for the stab to reach them.
     MOVE_SPEED = 100
     PREFERRED_DISTANCE = 220
     DISTANCE_TOLERANCE = 30
 
-    # Tempo entre o fim de uma estocada e o início da próxima.
+    # Time between the end of one stab and the start of the next.
     ATTACK_COOLDOWN = 1000
 
     SWORDS = (
@@ -31,6 +31,7 @@ class AngelForm1:
         (225, 1),
         (315, -1),
     )
+
 
     def __init__(self, angel):
         self.angel = angel
@@ -64,20 +65,23 @@ class AngelForm1:
         self.attacking_sword = None
         self.last_attack_end = 0
 
-        # Alcance da ponta da espada no auge da estocada.
+        # Reach of the sword tip at the peak of the stab.
         self.attack_range = (
             AngelSword.ORBIT_RADIUS
             + AngelSword.STAB_DISTANCE
             + self.swords[0].length / 2
         )
 
+
     def enter(self):
         self.rect.center = self.angel.position
         self.last_attack_end = pygame.time.get_ticks()
 
+
     @property
     def projectile_blockers(self):
         return self.swords
+
 
     def take_damage(self, damage):
         if self.transforming:
@@ -87,6 +91,7 @@ class AngelForm1:
 
         if self.health <= 0:
             self.transform()
+
 
     def transform(self):
         if self.transforming:
@@ -100,6 +105,7 @@ class AngelForm1:
         for sword in self.swords:
             sword.release()
 
+
     def attack(self, player, dt):
         for sword in self.swords:
             if sword.released:
@@ -110,6 +116,7 @@ class AngelForm1:
             if hit:
                 player.take_damage(sword.DAMAGE)
                 return
+
 
     def _update_attack(self, target):
         current_time = pygame.time.get_ticks()
@@ -129,7 +136,7 @@ class AngelForm1:
         if offset.length() > self.attack_range:
             return
 
-        # Usa a espada que menos precisa girar para apontar ao jogador.
+        # Use the sword that needs to turn the least to aim at the player.
         target_angle = math.degrees(math.atan2(offset.y, offset.x))
 
         self.attacking_sword = min(
@@ -139,9 +146,10 @@ class AngelForm1:
 
         self.attacking_sword.start_attack()
 
+
     def _update_movement(self, target, dt, level):
-        # Parado durante a transformação e durante a estocada, para o
-        # ataque ser legível.
+        # Stands still while transforming and while stabbing, so the
+        # attack is readable.
         if self.transforming or self.attacking_sword:
             return
 
@@ -158,7 +166,10 @@ class AngelForm1:
 
         self.rect.center = self.angel.position
 
-    def update(self, target, dt, level):
+
+    def update(self, player, dt, level):
+        target = player.center
+
         self._update_movement(target, dt, level)
 
         if not self.transforming:
@@ -173,17 +184,20 @@ class AngelForm1:
         if self.transforming:
             self.update_transformation()
 
+
     def release_objects(self):
         swords = self.swords
         self.swords = []
 
         return swords
 
+
     def update_transformation(self):
         current_time = pygame.time.get_ticks()
 
         if current_time - self.transformation_start >= self.TRANSFORMATION_TIME:
             self.angel.next_form()
+
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

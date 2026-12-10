@@ -5,28 +5,25 @@ import pygame
 
 class AngelBeam:
     '''
-    Raio feito da esfera de carga esticada até o alcance atual.
+    Beam made of the charge orb stretched to its current reach.
 
-    A esfera é cortada ao meio: uma metade fica na origem, a outra na
-    ponta, e a coluna central é repetida entre elas. Assim o raio vira
-    uma cápsula com a borda da mesma espessura e pixels sem distorção.
+    The orb is cut in half: one half sits at the origin, the other at the
+    tip, and the middle column is repeated between them. The beam becomes
+    a capsule with an even border and undistorted pixels.
     '''
 
     DAMAGE_PER_SECOND = 25
 
-    # A ponta do raio acompanha a distância do jogador, mas no máximo
-    # nesta velocidade: recuar rápido o bastante tira o jogador do alcance.
-    EXTEND_SPEED = 150  # pixels por segundo
+    # The beam tip follows the player's distance, but at most at this
+    # speed: backing away fast enough gets the player out of reach.
+    EXTEND_SPEED = 150  # pixels per second
 
-    # Largura da faixa branca da esfera (sem o brilho amarelo), usada
-    # na colisão.
-    HIT_WIDTH = 42
 
     def __init__(self, image, position, direction, length):
-        """
-        image: último quadro da esfera de carga (largura = altura).
-        length: começa na distância do jogador no momento do disparo.
-        """
+        '''
+        image: last frame of the charge orb (width = height).
+        length: starts at the player's distance when the beam fires.
+        '''
         width, height = image.get_size()
         half = width // 2
 
@@ -37,6 +34,7 @@ class AngelBeam:
         self.position = pygame.Vector2(position)
         self.direction = pygame.Vector2(direction).normalize()
         self.length = length
+
 
     def update(self, position, direction, target_length, dt):
         self.position = pygame.Vector2(position)
@@ -52,21 +50,20 @@ class AngelBeam:
             self.length + max(-max_step, min(difference, max_step))
         )
 
+
     def get_end_position(self):
         return self.position + self.direction * self.length
 
-    def hits(self, rect):
-        # Aumenta o alvo em vez de engrossar a linha: equivale a testar
-        # a faixa branca inteira do raio, não só o seu eixo. Inclui as
-        # pontas arredondadas de forma aproximada.
-        target = rect.inflate(self.HIT_WIDTH, self.HIT_WIDTH)
 
-        return bool(
-            target.clipline(
-                tuple(self.position),
-                tuple(self.get_end_position())
-            )
-        )
+    def hits(self, point, radius):
+        '''
+        True if `point` is within `radius` of the beam tip.
+
+        The beam comes from above: the rest of it passes over the player
+        and only the tip, where it touches the ground, deals damage.
+        '''
+        return self.get_end_position().distance_to(point) <= radius
+
 
     def _build_image(self):
         length = round(self.length)
@@ -91,6 +88,7 @@ class AngelBeam:
         angle = -math.degrees(math.atan2(self.direction.y, self.direction.x))
 
         return pygame.transform.rotate(image, angle)
+
 
     def draw(self, screen, camera):
         image = self._build_image()

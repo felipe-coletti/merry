@@ -14,9 +14,9 @@ def asset_path(*parts):
 @lru_cache(maxsize=None)
 def load_image(*parts):
     '''
-    Carrega uma imagem de assets/ uma única vez.
+    Loads an image from assets/ only once.
 
-    A superfície retornada é compartilhada: não a modifique no lugar,
-    use pygame.transform (que devolve uma cópia).
+    The returned surface is shared: do not modify it in place, use
+    pygame.transform (which returns a copy).
     '''
     return pygame.image.load(asset_path(*parts)).convert_alpha()

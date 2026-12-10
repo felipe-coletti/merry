@@ -11,28 +11,29 @@ class AngelSword:
     SCALE = 1.25
 
     ORBIT_RADIUS = 85
-    ORBIT_SPEED = 120  # graus por segundo
+    ORBIT_SPEED = 120  # degrees per second
 
-    # Ataque ativo (estocada).
-    AIM_SPEED = 240  # graus por segundo ao girar para mirar no jogador
-    LOCK_TIME = 400  # ms parada apontando antes de estocar
-    STAB_DISTANCE = 110  # quanto a espada avança além da órbita
-    STAB_SPEED = 900  # pixels por segundo
-    RETRACT_SPEED = 300  # pixels por segundo
-    RETURN_SPEED = 360  # graus por segundo ao voltar para a sua vaga
+    # Active attack (stab).
+    AIM_SPEED = 240  # degrees per second while turning to aim at the player
+    LOCK_TIME = 400  # ms held in place, aimed, before stabbing
+    STAB_DISTANCE = 110  # how far the sword thrusts past the orbit
+    STAB_SPEED = 900  # pixels per second
+    RETRACT_SPEED = 300  # pixels per second
+    RETURN_SPEED = 360  # degrees per second while returning to its slot
 
     FLOAT_HEIGHT = 35
-    FALL_SPEED = 120  # pixels por segundo
+    FALL_SPEED = 120  # pixels per second
 
     ATTACK_STATES = ("aiming", "locked", "stabbing", "retracting", "returning")
+
 
     def __init__(self, image, center, angle, rotation_direction):
         self.image = pygame.transform.scale_by(image, self.SCALE)
 
         self.center = pygame.Vector2(center)
 
-        # slot_angle é onde a espada deveria estar na órbita; ele continua
-        # girando durante o ataque para a espada saber para onde voltar.
+        # slot_angle is where the sword should be in the orbit; it keeps
+        # turning during the attack so the sword knows where to return.
         self.slot_angle = angle
         self.angle = angle
         self.radius = self.ORBIT_RADIUS
@@ -50,25 +51,31 @@ class AngelSword:
 
         self.update_orbit(center, center, 0)
 
+
     @property
     def released(self):
         return self.falling or self.grounded
+
 
     @property
     def attacking(self):
         return self.state in self.ATTACK_STATES
 
+
     @property
     def length(self):
         return self.image.get_height()
+
 
     def start_attack(self):
         if self.state == "orbiting":
             self._change_state("aiming")
 
+
     def _change_state(self, state):
         self.state = state
         self.state_start = pygame.time.get_ticks()
+
 
     def _update_attack(self, target, dt):
         if self.state == "aiming":
@@ -114,6 +121,7 @@ class AngelSword:
             if arrived:
                 self._change_state("orbiting")
 
+
     def update_orbit(self, center, target, dt):
         self.center = pygame.Vector2(center)
 
@@ -133,9 +141,10 @@ class AngelSword:
 
         self.update_visual()
 
+
     def update_visual(self):
-        # O sprite aponta para cima; esta rotação deixa a ponta virada
-        # para fora da órbita.
+        # The sprite points up; this rotation turns the tip away from the
+        # orbit center.
         self.current_image = pygame.transform.rotate(
             self.image,
             -self.angle - 90
@@ -153,12 +162,14 @@ class AngelSword:
 
         self.rect = self.current_image.get_rect(center=visual_position)
 
+
     def release(self):
         if self.released:
             return
 
         self.state = "released"
         self.falling = True
+
 
     def update(self, dt):
         if not self.falling:
@@ -171,11 +182,12 @@ class AngelSword:
             self.falling = False
             self.grounded = True
 
-        # A imagem não gira durante a queda: só a posição muda.
+        # The image does not rotate while falling: only the position changes.
         self.rect.center = (
             self.position.x,
             self.position.y - self.height
         )
+
 
     def collides_with(self, other_rect, other_mask):
         offset = (
@@ -185,15 +197,18 @@ class AngelSword:
 
         return self.mask.overlap(other_mask, offset) is not None
 
+
     def touches_player(self, player):
         return self.collides_with(player.rect, player.mask)
 
+
     def damages_player(self, player):
-        # Espadas soltas só ferem quem se move sobre elas.
+        # Dropped swords only hurt whoever moves over them.
         if not player.moved:
             return False
 
         return self.touches_player(player)
+
 
     def draw(self, screen, camera):
         screen.blit(self.current_image, camera.apply(self.rect))

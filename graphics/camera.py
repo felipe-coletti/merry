@@ -7,6 +7,7 @@ class Camera:
 
         self.position = pygame.Vector2()
 
+
     def update(self, target, level_size):
         self.position.x = (
             target.centerx -
@@ -30,6 +31,7 @@ class Camera:
             0,
             min(self.position.y, max_y)
         )
+
 
     def apply(self, rect):
         return rect.move(

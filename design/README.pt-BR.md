@@ -1,0 +1,199 @@
+# Merry: documento de design
+
+[English](README.md) | **Português**
+
+Documento vivo. Registra **o que o jogo quer fazer o jogador sentir** e
+**por que** cada mecânica é como é. Os números servem de referência e podem
+mudar; a fonte da verdade é sempre o código (cada seção aponta onde).
+
+Quando uma decisão mudar, atualize a seção correspondente e acrescente uma
+linha no [registro de decisões](#registro-de-decisões). Atualize também a
+versão em inglês: o CI falha se um commit mudar só uma das duas (veja
+[Traduções](#traduções)).
+
+## Pilares
+
+Toda mecânica nova deve servir a pelo menos um deles e não contrariar nenhum.
+
+1. **Sentir-se como a Merry.** Ela mata criaturas para não ter que parar e
+   refletir. O jogo recompensa seguir em frente matando, não parar.
+2. **Uma mulher, uma arma.** Ela invade o paraíso só com uma magnum. A arma
+   já é letal por si só: nada no jogo aumenta o dano dela.
+3. **Embalo.** O jogador pega ritmo no começo da fase e corre para manter a
+   adrenalina cheia até o fim.
+
+## Merry
+
+Código: `entities/characters/player.py`, `entities/characters/merry.py`
+
+| | Valor |
+|---|---|
+| Vida | 100 |
+| Velocidade base | 300 px/s |
+| Invencibilidade após um golpe | 0,5 s (não vale para dano contínuo, como o raio) |
+
+- Movimento em 8 direções, com a mesma velocidade na diagonal.
+- A colisão com o cenário usa a metade de baixo do sprite (os pés).
+- **Sprite atual é placeholder.** A versão final está em produção e deve ser
+  salva em `assets/images/characters/merry/merry.png`. O formato esperado da
+  folha (tamanho dos quadros, linhas por direção) está em
+  `graphics/skin/character_skin.py`; se mudar, o `CharacterSkin` precisa ser
+  ajustado.
+
+## Magnum
+
+Código: `entities/weapons/magnum.py`, `entities/weapons/weapon.py`
+
+| | Valor |
+|---|---|
+| Dano por tiro | 25 (fixo, ver pilar 2) |
+| Tambor | 6 balas |
+| Reserva inicial | 6 balas |
+| Munição no chão | +6 balas |
+| Intervalo entre tiros | 0,55 s |
+| Recarga | 1,5 s (mais rápida com adrenalina) |
+| Velocidade do projétil | 1800 px/s |
+
+## Adrenalina
+
+Código: `entities/characters/player.py`
+
+**Intenção:** com a barra cheia, o jogador se sente imparável. Com a barra
+vazia, se sente só uma humana sobrevivendo. Na lore, é o espetáculo sangrento
+que mantém a Merry engajada.
+
+- **Ganho só por morte**, nunca por acerto ou esquiva (pilar 1).
+- **Perda rápida e constante, de propósito:** depois de 1 s sem matar, cai
+  2 pontos por segundo. Parar é punido (pilar 3).
+- **Efeitos proporcionais à barra** (metade da barra, metade do bônus):
+
+| Adrenalina | Velocidade | Recarga |
+|---|---|---|
+| 0 | 300 px/s | 1,5 s |
+| 50 | 450 px/s | 1,0 s |
+| 100 | 600 px/s | 0,75 s |
+
+- **Não aumenta o dano** (pilar 2).
+
+**Ritmo necessário:** uma borboleta (10 pontos) cobre 6 s de barra (1 s de
+espera mais 5 s de perda). Para manter a barra estável, o jogador precisa
+matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são cerca de
+10 borboletas em sequência rápida.
+
+## Inimigos
+
+### Borboleta ciano
+
+Código: `entities/enemies/butterflies/`
+
+| | Valor |
+|---|---|
+| Vida | 1 (qualquer tiro mata) |
+| Dano por contato | 10 |
+| Velocidade | 120 px/s, sempre em direção à Merry |
+| Adrenalina ao morrer | 10 |
+
+É o "combustível" da adrenalina: fraca, numerosa, vem até o jogador.
+
+### Anjo
+
+Código: `entities/enemies/angel/`
+
+Inimigo com duas formas. Dá 25 de adrenalina ao morrer. Voa: atravessa
+obstáculos, mas não sai da área do piso.
+
+**Forma 1: espadas em órbita**
+
+- Quatro espadas giram em volta dele. Encostar nelas causa 20 de dano.
+- **Distância:** fica entre 190 e 250 px da Merry. Longe o bastante para ela
+  não encostar nas espadas em órbita (alcance de cerca de 145 px), perto o
+  bastante para a estocada alcançá-la.
+- **Estocada (ataque ativo):**
+  1. A espada mais próxima da Merry sai da órbita. A posição em que ela
+     deveria estar continua girando com as outras.
+  2. Ela gira em volta do anjo até apontar para a Merry.
+  3. Trava por 0,4 s: é a janela para o jogador desviar.
+  4. Estoca, avançando 110 px, e causa 20 de dano.
+  5. Recolhe e volta para a sua posição na órbita.
+  - O anjo fica parado durante a estocada, para o ataque ser legível. Há 1 s
+    de intervalo entre estocadas.
+- As espadas bloqueiam tiros.
+- **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão e ferem
+  quem se mover sobre elas.
+
+**Forma 2: o olho**
+
+- O olho acompanha a Merry com o olhar.
+- **Distância:** se afasta e fica entre 320 e 440 px da Merry.
+- **Ciclo:** 1 s parado, 1 s carregando, 1,5 s disparando.
+- **Carga:** uma esfera de luz cresce sobre a íris. A mira fica travada.
+- **Raio:** a esfera se estica até onde a Merry estava no disparo, com a
+  largura da íris. Causa 25 de dano por segundo, sem invencibilidade.
+  - O anjo voa, então o raio desce inclinado e **só toca o chão na ponta**.
+    O resto passa por cima da Merry sem machucar.
+  - A área de dano é um círculo em volta da ponta, com raio igual à altura
+    da Merry, medido a partir dos pés dela. O raio mira nos pés.
+  - O raio gira atrás da Merry a no máximo 25° por segundo.
+  - A ponta cresce ou encolhe atrás dela a no máximo 150 px por segundo.
+  - Os dois limites existem para o raio poder acertar, mas não garantir o
+    acerto: quem fica parado leva o raio inteiro (37,5 de dano). Quem corre
+    de lado, recua ou passa por baixo do raio em direção ao anjo escapa com
+    parte do dano.
+- **Um tiro no olho mata, de propósito.** O olho vai ganhar um tipo de
+  defesa, ainda em projeto. Hoje qualquer tiro conta como tiro no olho.
+
+### Chefe final (planejado, ainda não existe no código)
+
+- Golpe de 200 de dano: mata a Merry com um único golpe, já que ela tem 100
+  de vida.
+
+## Level design
+
+**Objetivo:** o jogador pega embalo no começo da fase e corre para manter a
+barra de adrenalina cheia no restante dela (pilar 3). A distribuição dos
+inimigos deve sustentar o ritmo calculado na seção de adrenalina.
+
+- O nível 1 atual (`maps/level_01.py`) é uma **arena de teste**: com 3
+  borboletas e 1 anjo, a barra não passa de cerca de 25. Ainda não
+  representa o ritmo desejado.
+
+## A confirmar
+
+Coisas mencionadas, mas ainda não definidas ou lembradas:
+
+- **Vulnerabilidade do anjo de perto.** A forma 1 evita ficar perto da Merry
+  porque "isso deixaria o anjo vulnerável". O motivo ainda precisa ser
+  recapitulado.
+- **Defesa do olho (forma 2):** em projeto. O tiro único que mata é
+  intencional; a defesa é o que vai dificultar acertá-lo.
+- **Chefe final:** quem é, outros ataques, fases.
+- **Retorno visual da adrenalina** além da barra no HUD.
+
+## Registro de decisões
+
+Mais recentes por último. O commit indica onde a decisão foi implementada.
+
+| Decisão | Motivo | Commit |
+|---|---|---|
+| Anjo forma 1 cai com 3 tiros; forma 2 morre com um tiro no olho; raio causa dano por segundo | Progressão planejada para o anjo | `686ef75` |
+| Jogo baseado em tempo (`dt`), não em frames | Mesma velocidade em qualquer FPS | `686ef75` |
+| Forma 2 usa os sprites do olho e da esfera | Substituir os placeholders desenhados em código | `686ef75` |
+| Anjo mantém distância; forma 1 ganha a estocada; mira da forma 2 travada na carga e raio com atraso | Ataques que podem acertar, mas não garantem o acerto | `686ef75` |
+| Giro do raio reduzido de 40°/s para 25°/s | A 40°/s o raio alcançava a Merry mesmo correndo | `686ef75` |
+| Raio começa na distância da Merry e a ponta a segue com atraso | Recuar também é uma forma de escapar | `686ef75` |
+| Raio é a esfera de carga esticada, com a largura da íris | Carga e raio como uma coisa só | `686ef75` |
+| Personagem renomeada de Harlequin para Merry | Nome da protagonista | `686ef75` |
+| Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `0e9b9eb` |
+| Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `a656aed` |
+| Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `68cd216` |
+
+## Traduções
+
+Este documento existe em inglês (`README.md`) e em português
+(`README.pt-BR.md`). Os pares de arquivos traduzidos ficam listados em
+`scripts/translation_pairs.txt`, e o workflow `Translations` do GitHub
+Actions falha quando um push ou pull request muda só um lado de um par.
+
+Para uma mudança que de fato não precisa de tradução (um erro de digitação
+em um idioma só), inclua `[skip translation]` no título (primeira linha) de
+algum commit do push ou do pull request.

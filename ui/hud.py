@@ -13,14 +13,17 @@ class HUD:
     OUTLINE_COLOR = (0, 0, 0)
     OUTLINE_WIDTH = 2
 
+
     def __init__(self):
         self.font = pygame.font.Font(None, 28)
         self.small_font = pygame.font.Font(None, 22)
+
 
     def draw(self, screen, player):
         self._draw_health(screen, player)
         self._draw_adrenaline(screen, player)
         self._draw_ammo(screen, player)
+
 
     def _draw_text(self, screen, text, position, font):
         outline = font.render(text, True, self.OUTLINE_COLOR)
@@ -34,10 +37,12 @@ class HUD:
 
         screen.blit(font.render(text, True, self.TEXT_COLOR), position)
 
+
     def _draw_right_aligned_text(self, screen, text, y, font):
         x = screen.get_width() - font.size(text)[0] - self.MARGIN
 
         self._draw_text(screen, text, (x, y), font)
+
 
     def _draw_health(self, screen, player):
         position = (self.MARGIN, self.MARGIN)
@@ -51,13 +56,14 @@ class HUD:
             (220, 60, 60)
         )
 
-        # Arredonda para cima: o jogador só vê 0 quando realmente morreu.
+        # Round up: the player only sees 0 when they are actually dead.
         self._draw_text(
             screen,
             f"HP: {math.ceil(player.health)}",
             (position[0] + 8, position[1] - 2),
             self.font
         )
+
 
     def _draw_adrenaline(self, screen, player):
         position = (self.MARGIN, self.MARGIN + 35)
@@ -77,6 +83,7 @@ class HUD:
             (position[0] + 8, position[1] - 2),
             self.font
         )
+
 
     def _draw_ammo(self, screen, player):
         weapon = player.weapon
@@ -106,6 +113,7 @@ class HUD:
                 y + 25,
                 self.small_font
             )
+
 
     def _draw_bar(
         self,

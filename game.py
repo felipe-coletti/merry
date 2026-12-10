@@ -32,6 +32,7 @@ class Game:
 
         self.restart()
 
+
     def restart(self):
         self.level = Map.get_level(self.current_level)
 
@@ -47,6 +48,7 @@ class Game:
 
         self.game_over = False
 
+
     def create_level_entities(self):
         for enemy_type, position in self.level.enemies:
             self.enemies.append(enemy_type(position))
@@ -54,8 +56,10 @@ class Game:
         for ammo_type, position in self.level.ammo:
             self.ammo_pickups.append(ammo_type(position))
 
+
     def create_blood(self, position):
         self.blood.append(BloodPool(position))
+
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -80,6 +84,7 @@ class Game:
             if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
                 self.player.weapon.reload()
 
+
     def update_ammo_pickups(self):
         for pickup in self.ammo_pickups[:]:
             if self.player.rect.colliderect(pickup.rect):
@@ -87,12 +92,14 @@ class Game:
 
                 self.ammo_pickups.remove(pickup)
 
+
     def update_enemies(self, dt):
         for enemy in self.enemies:
-            enemy.update(self.player.center, dt, self.level)
+            enemy.update(self.player, dt, self.level)
             enemy.attack(self.player, dt)
 
             self.dropped_swords.extend(enemy.pop_released_objects())
+
 
     def update_dropped_swords(self, dt):
         for sword in self.dropped_swords:
@@ -101,11 +108,13 @@ class Game:
             if sword.damages_player(self.player):
                 self.player.take_damage(sword.DAMAGE)
 
-    def projectile_hit(self, projectile):
-        """Aplica o primeiro impacto ao longo da trajetória.
 
-        Retorna True se o projétil atingiu algo e deve ser removido.
-        """
+    def projectile_hit(self, projectile):
+        '''
+        Applies the first impact along the projectile's path.
+
+        Returns True if the projectile hit something and must be removed.
+        '''
         for test_rect in projectile.swept_rects():
             for enemy in self.enemies:
                 if enemy.dead:
@@ -121,6 +130,7 @@ class Game:
 
         return False
 
+
     def update_projectiles(self, dt):
         for projectile in self.projectiles[:]:
             projectile.update(dt)
@@ -130,6 +140,7 @@ class Game:
                 or not self.level.bounds.collidepoint(projectile.position)
             ):
                 self.projectiles.remove(projectile)
+
 
     def remove_dead_enemies(self):
         for enemy in self.enemies[:]:
@@ -142,9 +153,11 @@ class Game:
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
+
     def update_blood(self, dt):
         for blood in self.blood:
             blood.update(dt)
+
 
     def update(self, dt):
         if self.game_over:
@@ -153,8 +166,8 @@ class Game:
 
         keys = pygame.key.get_pressed()
 
-        # O jogador se move primeiro; a câmera o segue no mesmo frame e
-        # só então a mira é calculada com a câmera já atualizada.
+        # The player moves first; the camera follows in the same frame,
+        # and only then is the aim computed with the updated camera.
         self.player.update(keys, self.level, dt)
         self.camera.update(self.player.rect, self.level.size)
         self.player.aim(self.camera, dt)
@@ -173,6 +186,7 @@ class Game:
 
             self.game_over = True
 
+
     def _draw_centered_text(self, text, font, offset_y):
         surface = font.render(text, True, (255, 255, 255))
 
@@ -184,6 +198,7 @@ class Game:
         )
 
         self.screen.blit(surface, rect)
+
 
     def draw_game_over(self):
         overlay = pygame.Surface(self.screen.get_size())
@@ -198,6 +213,7 @@ class Game:
             self.game_over_small_font,
             40
         )
+
 
     def draw(self):
         self.screen.fill(SKY_COLOR)
@@ -222,6 +238,7 @@ class Game:
             self.draw_game_over()
 
         pygame.display.flip()
+
 
     def run(self):
         while self.running:

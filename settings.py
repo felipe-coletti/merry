@@ -9,6 +9,6 @@ TEXT_COLOR = (0, 0, 0)
 
 FPS = 60
 
-# Limite de dt (em segundos) para evitar saltos enormes quando o jogo
-# trava por um instante (ex.: arrastar a janela).
+# Upper limit for dt (in seconds) to avoid huge jumps when the game
+# stalls for a moment (e.g. while dragging the window).
 MAX_DT = 0.05

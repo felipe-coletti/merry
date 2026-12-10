@@ -7,6 +7,7 @@ from utils.assets import load_image
 class Weapon:
     MUZZLE_FLASH_DURATION = 50
 
+
     def __init__(
         self,
         image,
@@ -25,9 +26,9 @@ class Weapon:
         reload_time=1500
     ):
         '''
-        projectile_speed: pixels por segundo.
-        recoil_recovery: pixels de recuo recuperados por segundo.
-        fire_cooldown / reload_time: milissegundos.
+        projectile_speed: pixels per second.
+        recoil_recovery: recoil pixels recovered per second.
+        fire_cooldown / reload_time: milliseconds.
         '''
         self.image = image
         self.projectile_image = projectile_image
@@ -56,15 +57,20 @@ class Weapon:
 
         self.reloading = False
         self.reload_time = reload_time
-        self.reload_started = 0
+        self.reload_progress = 0
+
+        # Set by the weapon owner every frame (e.g. adrenaline).
+        self.reload_speed_multiplier = 1
 
         self.position = pygame.Vector2()
         self.direction = pygame.Vector2(1, 0)
         self.angle = 0
 
+
     @staticmethod
     def load(*parts):
         return load_image("images", "weapons", *parts)
+
 
     def get_muzzle_position(self):
         offset = pygame.Vector2(self.muzzle_offset)
@@ -74,8 +80,10 @@ class Weapon:
 
         return self.position + offset.rotate(-self.angle)
 
+
     def add_ammo(self, amount):
         self.reserve_ammo += amount
+
 
     def reload(self):
         if self.reloading:
@@ -88,12 +96,15 @@ class Weapon:
             return
 
         self.reloading = True
-        self.reload_started = pygame.time.get_ticks()
+        self.reload_progress = 0
 
-    def _update_reload(self):
-        current_time = pygame.time.get_ticks()
 
-        if current_time - self.reload_started < self.reload_time:
+    def _update_reload(self, dt):
+        # Progress accumulates frame by frame: if the reload speed changes
+        # midway (adrenaline drops), the rest of the reload follows it.
+        self.reload_progress += dt * 1000 * self.reload_speed_multiplier
+
+        if self.reload_progress < self.reload_time:
             return
 
         amount = min(self.capacity - self.ammo, self.reserve_ammo)
@@ -102,6 +113,7 @@ class Weapon:
         self.reserve_ammo -= amount
 
         self.reloading = False
+
 
     def shoot(self):
         current_time = pygame.time.get_ticks()
@@ -134,6 +146,7 @@ class Weapon:
             self.projectile_scale
         )
 
+
     def update(self, owner_center, camera_position, dt):
         mouse_position = (
             pygame.Vector2(pygame.mouse.get_pos()) + camera_position
@@ -148,12 +161,13 @@ class Weapon:
         self.recoil = max(self.recoil - self.recoil_recovery * dt, 0)
 
         if self.reloading:
-            self._update_reload()
+            self._update_reload(dt)
 
         self.position = (
             pygame.Vector2(owner_center)
             + self.direction * (self.distance - self.recoil)
         )
+
 
     def draw(self, screen, camera):
         image = self.image

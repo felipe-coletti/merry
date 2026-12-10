@@ -7,8 +7,9 @@ class Butterfly(Enemy):
     DAMAGE = 10
     ADRENALINE_REWARD = 10
 
+
     def __init__(self, skin, position, speed=120, health=1, animation_fps=9):
-        # speed: pixels por segundo.
+        # speed: pixels per second.
         super().__init__()
 
         self.skin = skin
@@ -22,23 +23,28 @@ class Butterfly(Enemy):
         self.speed = speed
         self.health = health
 
+
     def animate(self, dt):
         self.frame_index = (
             self.frame_index + self.animation_fps * dt
         ) % len(self.skin.frames)
 
+
     def take_damage(self, damage):
         self.health = max(0, self.health - damage)
 
+
     def damages_player(self, player):
         return self.rect.colliderect(player.rect)
+
 
     @property
     def dead(self):
         return self.health <= 0
 
-    def update(self, target, dt, level):
-        direction = pygame.Vector2(target) - self.position
+
+    def update(self, player, dt, level):
+        direction = pygame.Vector2(player.center) - self.position
 
         if direction.length_squared() > 0:
             self.position += direction.normalize() * self.speed * dt
@@ -46,6 +52,7 @@ class Butterfly(Enemy):
         self.rect.center = self.position
 
         self.animate(dt)
+
 
     def draw(self, screen, camera):
         frame = self.skin.frames[int(self.frame_index)]

@@ -11,38 +11,39 @@ from utils.assets import load_image
 class AngelForm2:
     EYE_SCALE = 4
 
-    # Na escala 1 o último quadro da esfera (48px) tem a mesma largura da
-    # íris do olho (12px x EYE_SCALE): a esfera cobre a íris e o raio,
-    # que é a esfera esticada, sai com a largura dela.
+    # At scale 1 the last orb frame (48px) is as wide as the eye's iris
+    # (12px x EYE_SCALE): the orb covers the iris, and the beam, which is
+    # the stretched orb, comes out with the same width.
     ORB_SCALE = 1
 
-    # angel_eye.png: grade 5x5 de olhos de 24x24, com passo de 27px.
-    # O centro (2, 2) olha para frente; o 3x3 interno é o olhar moderado
-    # e o anel externo, o olhar extremo (só nas 8 direções principais).
+    # angel_eye.png: 5x5 grid of 24x24 eyes, with a 27px step.
+    # The center (2, 2) looks forward; the inner 3x3 is a moderate gaze
+    # and the outer ring an extreme gaze (only in the 8 main directions).
     EYE_GRID_ORIGIN = 3
     EYE_GRID_STEP = 27
     EYE_SIZE = 24
 
-    # angel_beam.png: 5 quadros de 48x48 de uma esfera crescendo. Os 4
-    # primeiros animam a carga; o último vira o raio ao disparar.
+    # angel_beam.png: 5 frames of 48x48 of a growing orb. The first 4
+    # animate the charge; the last one becomes the beam when firing.
     ORB_SIZE = 48
     ORB_FRAMES = 5
 
-    # Alvo mais longe que isso faz o olho girar até o extremo.
+    # Targets farther than this make the eye turn to its extreme gaze.
     FAR_GAZE_DISTANCE = 200
 
-    # Mantém distância para usar o raio com segurança.
+    # Keeps its distance to use the beam safely.
     MOVE_SPEED = 80
     PREFERRED_DISTANCE = 380
     DISTANCE_TOLERANCE = 60
 
     IDLE_TIME = 1000
-    CHARGE_TIME = 1000  # mira travada enquanto carrega
+    CHARGE_TIME = 1000  # aim is locked while charging
     FIRE_TIME = 1500
 
-    # Durante o disparo o raio persegue o jogador, mas mais devagar do
-    # que ele consegue correr de perto: dá para fugir, não é acerto certo.
-    BEAM_TURN_SPEED = 25  # graus por segundo
+    # While firing, the beam chases the player, but slower than they can
+    # run: it can hit, but a hit is not guaranteed.
+    BEAM_TURN_SPEED = 25  # degrees per second
+
 
     def __init__(self, angel):
         self.angel = angel
@@ -61,17 +62,26 @@ class AngelForm2:
 
         self.beam = None
 
+
     def enter(self):
         self.rect.center = self.position
         self._change_state("idle", pygame.time.get_ticks())
+
 
     @property
     def position(self):
         return self.angel.position
 
+
     def _load_eye_frames(self):
         sheet = Spritesheet(
-            load_image("images", "enemies", "angel", "angel_2", "angel_eye.png")
+            load_image(
+                "images",
+                "enemies",
+                "angel",
+                "angel_2",
+                "angel_eye.png"
+            )
         )
 
         frames = {}
@@ -81,7 +91,7 @@ class AngelForm2:
             for column in range(5):
                 gaze = (column - 2, row - 2)
 
-                # O anel externo só tem as 8 direções principais.
+                # The outer ring only has the 8 main directions.
                 if 2 in map(abs, gaze) and 1 in map(abs, gaze):
                     continue
 
@@ -98,13 +108,16 @@ class AngelForm2:
 
         return frames, iris_offsets
 
+
     @staticmethod
     def _find_iris_offset(frame):
-        """Deslocamento do centro da íris em relação ao centro do quadro.
+        '''
+        Offset of the iris center from the frame center.
 
-        A íris é a área azul do olho; medir no sprite faz o raio sair do
-        lugar certo em cada direção de olhar, mesmo se a arte mudar.
-        """
+        The iris is the blue area of the eye; measuring it on the sprite
+        makes the beam start at the right spot for every gaze direction,
+        even if the art changes.
+        '''
         width, height = frame.get_size()
 
         xs = []
@@ -126,9 +139,16 @@ class AngelForm2:
             (min(ys) + max(ys) + 1) / 2 - height / 2
         )
 
+
     def _load_orb_frames(self):
         sheet = Spritesheet(
-            load_image("images", "enemies", "angel", "angel_2", "angel_beam.png")
+            load_image(
+                "images",
+                "enemies",
+                "angel",
+                "angel_2",
+                "angel_beam.png"
+            )
         )
 
         return [
@@ -142,42 +162,57 @@ class AngelForm2:
             for index in range(self.ORB_FRAMES)
         ]
 
+
     @property
     def image(self):
         return self.eye_frames[self.gaze]
+
 
     @property
     def pupil_position(self):
         return self.position + self.iris_offsets[self.gaze]
 
+
     def _distance_from_pupil(self, target):
         return self.pupil_position.distance_to(target)
+
 
     @property
     def projectile_blockers(self):
         return []
 
+
     def take_damage(self, damage):
-        # Por enquanto qualquer dano representa um tiro no olho.
+        # One shot to the eye kills on purpose; a defense is being designed.
+        # For now any damage counts as a shot to the eye.
         self.angel.next_form()
+
 
     def release_objects(self):
         return []
 
+
     def attack(self, player, dt):
-        if self.beam and self.beam.hits(player.rect):
+        # The damage area around the tip has a radius equal to Merry's
+        # height, simulating the beam's tilt.
+        if self.beam and self.beam.hits(
+            player.rect.midbottom,
+            player.rect.height
+        ):
             player.take_damage_over_time(
                 self.beam.DAMAGE_PER_SECOND,
                 dt
             )
 
+
     def _change_state(self, state, current_time):
         self.state = state
         self.state_start = current_time
 
+
     def _update_gaze(self, offset):
         if self.state != "idle":
-            # Carregando ou disparando: olha para onde está mirando.
+            # Charging or firing: look where it is aiming.
             offset = self.aim_direction
             reach = 2
         else:
@@ -189,7 +224,7 @@ class AngelForm2:
 
             reach = 2 if distance >= self.FAR_GAZE_DISTANCE else 1
 
-        # Arredonda o ângulo para uma das 8 direções.
+        # Round the angle to one of the 8 directions.
         octant = round(math.atan2(offset.y, offset.x) / (math.pi / 4))
         angle = octant * math.pi / 4
 
@@ -197,6 +232,7 @@ class AngelForm2:
             round(math.cos(angle)) * reach,
             round(math.sin(angle)) * reach
         )
+
 
     def _turn_aim_towards(self, offset, max_degrees):
         difference = self.aim_direction.angle_to(offset)
@@ -206,7 +242,13 @@ class AngelForm2:
 
         self.aim_direction = self.aim_direction.rotate(step)
 
-    def update(self, target, dt, level):
+
+    def update(self, player, dt, level):
+        # The angel flies: the beam comes down at an angle and only touches
+        # the ground at its tip. That is why it aims at Merry's feet, the
+        # part of her that is on the ground.
+        target = player.rect.midbottom
+
         position = keep_distance(
             self.position,
             target,
@@ -222,8 +264,8 @@ class AngelForm2:
 
         offset = pygame.Vector2(target) - self.position
 
-        # Antes da máquina de estados: o raio nasce na íris do quadro
-        # que será desenhado neste frame.
+        # Before the state machine: the beam starts at the iris of the
+        # frame drawn this frame.
         self._update_gaze(offset)
 
         current_time = pygame.time.get_ticks()
@@ -234,7 +276,7 @@ class AngelForm2:
                 self.aim_direction = offset.normalize()
 
             if elapsed >= self.IDLE_TIME:
-                # A partir daqui a mira fica travada até disparar.
+                # From here on the aim stays locked until it fires.
                 self._change_state("charging", current_time)
 
         elif self.state == "charging":
@@ -264,8 +306,9 @@ class AngelForm2:
 
                 self.beam = None
 
+
     def _orb_frame(self):
-        # Durante o disparo a esfera já faz parte do raio.
+        # While firing, the orb is already part of the beam.
         if self.state == "charging":
             progress = (
                 pygame.time.get_ticks() - self.state_start
@@ -277,6 +320,7 @@ class AngelForm2:
             return self.orb_frames[index]
 
         return None
+
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

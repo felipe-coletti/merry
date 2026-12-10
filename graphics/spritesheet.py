@@ -5,6 +5,7 @@ class Spritesheet:
     def __init__(self, image):
         self.sheet = image
 
+
     def get_image(self, x, y, width, height, scale=1):
         image = pygame.Surface((width, height), pygame.SRCALPHA)
 

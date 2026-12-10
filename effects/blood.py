@@ -10,6 +10,7 @@ class Blood:
         self.animation_fps = animation_fps
         self.finished = False
 
+
     def update(self, dt):
         if self.finished:
             return
@@ -19,6 +20,7 @@ class Blood:
         if self.frame_index >= len(self.skin.frames):
             self.frame_index = len(self.skin.frames) - 1
             self.finished = True
+
 
     def draw(self, screen, camera):
         frame = self.skin.frames[int(self.frame_index)]

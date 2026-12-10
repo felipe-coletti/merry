@@ -7,15 +7,16 @@ from entities.enemies.angel.forms.angel_form_2 import AngelForm2
 
 class Angel(Enemy):
     '''
-    Inimigo com várias formas; morre ao sair da última.
+    Enemy with several forms; dies when it leaves the last one.
 
-    Forma 1: mantém média distância e estoca com uma das espadas em
-             órbita; cai com 3 tiros e solta as espadas no chão.
-    Forma 2: olho que se afasta e dispara um raio de dano contínuo;
-             um tiro no olho mata.
+    Form 1: keeps a medium distance and stabs with one of its orbiting
+            swords; falls after 3 shots and drops the swords.
+    Form 2: an eye that backs away and fires a continuous-damage beam;
+            one shot to the eye kills it.
     '''
 
     ADRENALINE_REWARD = 25
+
 
     def __init__(self, position):
         super().__init__()
@@ -33,13 +34,16 @@ class Angel(Enemy):
 
         self.rect = self.current_form.rect
 
+
     @property
     def current_form(self):
         return self.forms[min(self.form_index, len(self.forms) - 1)]
 
+
     @property
     def dead(self):
         return self.form_index >= len(self.forms)
+
 
     @property
     def projectile_blockers(self):
@@ -48,14 +52,16 @@ class Angel(Enemy):
 
         return self.current_form.projectile_blockers
 
+
     def move_to(self, position, level):
-        """Move o anjo sem deixá-lo sair da área do piso."""
+        # Moves the angel without letting it leave the floor area.
         bounds = level.floor_bounds
 
         self.position.update(
             max(bounds.left, min(position[0], bounds.right)),
             max(bounds.top, min(position[1], bounds.bottom))
         )
+
 
     def next_form(self):
         self.released_objects.extend(
@@ -68,22 +74,26 @@ class Angel(Enemy):
             self.current_form.enter()
             self.rect = self.current_form.rect
 
+
     def take_damage(self, damage):
         if not self.dead:
             self.current_form.take_damage(damage)
+
 
     def attack(self, player, dt):
         if not self.dead:
             self.current_form.attack(player, dt)
 
-    def update(self, target, dt, level):
+
+    def update(self, player, dt, level):
         if self.dead:
             return
 
-        self.current_form.update(target, dt, level)
+        self.current_form.update(player, dt, level)
 
         if not self.dead:
             self.rect = self.current_form.rect
+
 
     def draw(self, screen, camera):
         if not self.dead:
