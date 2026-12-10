@@ -125,13 +125,18 @@ obstáculos, mas não sai da área do piso.
 - **Carga:** uma esfera de luz cresce sobre a íris. A mira fica travada.
 - **Raio:** a esfera se estica até onde a Merry estava no disparo, com a
   largura da íris. Causa 25 de dano por segundo, sem invencibilidade.
+  - O anjo voa, então o raio desce inclinado e **só toca o chão na ponta**.
+    O resto passa por cima da Merry sem machucar.
+  - A área de dano é um círculo em volta da ponta, com raio igual à altura
+    da Merry, medido a partir dos pés dela. O raio mira nos pés.
   - O raio gira atrás da Merry a no máximo 25° por segundo.
   - A ponta cresce ou encolhe atrás dela a no máximo 150 px por segundo.
   - Os dois limites existem para o raio poder acertar, mas não garantir o
-    acerto: quem fica parado leva o raio inteiro (37,5 de dano), quem corre
-    de lado ou recua escapa com pouco dano.
-- **Um tiro no olho mata.** Hoje qualquer tiro conta como tiro no olho
-  (provisório).
+    acerto: quem fica parado leva o raio inteiro (37,5 de dano). Quem corre
+    de lado, recua ou passa por baixo do raio em direção ao anjo escapa com
+    parte do dano.
+- **Um tiro no olho mata, de propósito.** O olho vai ganhar um tipo de
+  defesa, ainda em projeto. Hoje qualquer tiro conta como tiro no olho.
 
 ### Chefe final (planejado, ainda não existe no código)
 
@@ -155,8 +160,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 - **Vulnerabilidade do anjo de perto.** A forma 1 evita ficar perto da Merry
   porque "isso deixaria o anjo vulnerável". O motivo ainda precisa ser
   recapitulado.
-- **Forma 2:** como o tiro no olho deve funcionar de verdade (área do acerto,
-  só durante certos estados etc.).
+- **Defesa do olho (forma 2):** em projeto. O tiro único que mata é
+  intencional; a defesa é o que vai dificultar acertá-lo.
 - **Chefe final:** quem é, outros ataques, fases.
 - **Retorno visual da adrenalina** além da barra no HUD.
 
@@ -176,3 +181,4 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Personagem renomeada de Harlequin para Merry | Nome da protagonista | `4481550` |
 | Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `ea85ac0` |
 | Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `95e27b7` |
+| Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `74b4755` |
