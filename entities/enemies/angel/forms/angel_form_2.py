@@ -100,12 +100,13 @@ class AngelForm2:
 
     @staticmethod
     def _find_iris_offset(frame):
-        """Offset of the iris center from the frame center.
+        '''
+        Offset of the iris center from the frame center.
 
         The iris is the blue area of the eye; measuring it on the sprite
         makes the beam start at the right spot for every gaze direction,
         even if the art changes.
-        """
+        '''
         width, height = frame.get_size()
 
         xs = []

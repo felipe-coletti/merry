@@ -46,7 +46,7 @@ class Player(Character):
         return self.health <= 0
 
     def take_damage(self, damage):
-        """Impact damage: respects the invulnerability window after each hit."""
+        # Impact damage: respects the invulnerability window after each hit.
         current_time = pygame.time.get_ticks()
 
         if current_time - self.last_damage < self.DAMAGE_COOLDOWN:
@@ -56,7 +56,7 @@ class Player(Character):
         self.health = max(0, self.health - damage)
 
     def take_damage_over_time(self, damage_per_second, dt):
-        """Continuous damage (e.g. beams): ignores invulnerability."""
+        # Continuous damage (e.g. beams): ignores invulnerability.
         self.health = max(0, self.health - damage_per_second * dt)
 
     def add_adrenaline(self, amount):

@@ -102,10 +102,11 @@ class Game:
                 self.player.take_damage(sword.DAMAGE)
 
     def projectile_hit(self, projectile):
-        """Applies the first impact along the projectile's path.
+        '''
+        Applies the first impact along the projectile's path.
 
         Returns True if the projectile hit something and must be removed.
-        """
+        '''
         for test_rect in projectile.swept_rects():
             for enemy in self.enemies:
                 if enemy.dead:

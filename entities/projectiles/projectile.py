@@ -7,7 +7,7 @@ class Projectile:
     SWEEP_STEP = 2
 
     def __init__(self, image, position, direction, speed, damage, scale=0.5):
-        """speed: pixels per second."""
+        # speed: pixels per second.
         self.position = pygame.Vector2(position)
         self.previous_position = self.position.copy()
 
@@ -36,7 +36,7 @@ class Projectile:
         self.rect.center = self.position
 
     def swept_rects(self):
-        """Rects along the path traveled during the last update."""
+        # Rects along the path traveled during the last update.
         distance = self.previous_position.distance_to(self.position)
 
         steps = max(1, int(distance / self.SWEEP_STEP))

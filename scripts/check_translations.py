@@ -1,4 +1,5 @@
-"""Fails when only one side of a translated file pair changed.
+'''
+Fails when only one side of a translated file pair changed.
 
 Usage: python3 scripts/check_translations.py BASE HEAD [DEFAULT_BRANCH]
 
@@ -6,7 +7,7 @@ Compares the files changed between BASE and HEAD against the pairs listed
 in scripts/translation_pairs.txt. A commit whose title (first line)
 contains "[skip translation]" anywhere in the range skips the check. Only
 titles count, so a commit body can mention the token without skipping.
-"""
+'''
 
 import subprocess
 import sys
