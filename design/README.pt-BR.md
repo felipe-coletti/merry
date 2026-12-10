@@ -165,6 +165,15 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
   fan service. Deve ser inequivocamente adulta, o que também reforça o
   contraste com o Cupido.
 - **Barra de vida** na tela, como um chefe clássico.
+- **Vida: 2500** (ponto de partida, a ajustar nos testes). São 100 tiros.
+  Com a adrenalina cheia, a Merry causa no máximo cerca de 42,5 de dano por
+  segundo, então a luta dura cerca de 1 minuto atirando sem parar, ou perto
+  de 3 minutos se o jogador conseguir atacar em cerca de 35% do tempo.
+- **Morrer recomeça a luta do início,** mesmo perto do fim. Não há pontos
+  de retorno entre as fases.
+- **Sem munição na arena.** A última fase antes do chefe é cheia de
+  munição; quem não se abastecer precisa voltar para buscar. A reserva não
+  tem limite, então comporta as 100 balas que a luta exige.
 - **A forma dela nunca muda.** Se a luta tiver fases, são fases só do
   conjunto de ataques. No máximo, o corpo dela mantém as marcas do dano
   sofrido.
@@ -207,7 +216,10 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
   intencional; a defesa é o que vai dificultar acertá-lo.
 - **Conjunto de ataques de Afrodite:** os ataques em si, seus sinais e
   tempos, e qual deles causa o golpe de 200.
-- **Vida de Afrodite** e se a luta tem fases de conjunto de ataques.
+- **Se a luta contra Afrodite tem fases de conjunto de ataques.**
+- **Munição depois de morrer para Afrodite:** se o recomeço devolve a
+  munição que a Merry tinha no início da luta, e até onde o jogador ainda
+  pode voltar para buscar mais (antes da cena do Cupido ou também depois).
 - **Retorno visual da adrenalina** além da barra no HUD.
 
 ## Registro de decisões
@@ -233,6 +245,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Adrenalina travada em 100% na luta contra o chefe final | Sem criaturas para mantê-la; a barra cheia ajuda a desviar e punir | não implementado |
 | A forma de Afrodite nunca muda; fases, se houver, só mudam o conjunto de ataques; o corpo mantém as marcas de dano | Manter a luta sobre aprender ataques, não sobre transformações | não implementado |
 | Arena do chefe final fechada, como um templo, e a câmera mostra tudo | Um chefe gigante precisa do espaço inteiro visível para os sinais serem lidos | não implementado |
+| Afrodite tem 2500 de vida; morrer recomeça a luta; sem munição na arena, a fase anterior é cheia de munição | Uma luta longa que exige domínio; se preparar faz parte do desafio | não implementado |
 
 ## Traduções
 

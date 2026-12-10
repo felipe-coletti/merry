@@ -166,6 +166,15 @@ symbol of love in that world, the incarnation of lust.
   style. She must read as unmistakably adult, which also sharpens the
   contrast with Cupid.
 - **Health bar** on screen, like a classic boss.
+- **Health: 2500** (starting point, to be tuned in playtests). That is 100
+  shots. At full adrenaline Merry deals at most about 42.5 damage per
+  second, so the fight lasts about 1 minute of nonstop shooting, or close
+  to 3 minutes if the player can attack about 35% of the time.
+- **Dying restarts the fight from the beginning,** even near the end.
+  There are no checkpoints between phases.
+- **No ammo in the arena.** The last level before the boss is full of
+  ammo; a player who did not stock up has to go back for it. The reserve
+  has no limit, so it can hold the 100 rounds the fight needs.
 - **Her form never changes.** If the fight has phases, they are phases of
   the move set only. At most, her body keeps the marks of the damage taken.
 - **Vulnerable everywhere:** there are no weak points; any hit on her body
@@ -206,7 +215,10 @@ Things mentioned but not yet defined or remembered:
   intentional; the defense is what will make it hard to land.
 - **Aphrodite's move set:** the specific attacks, their tells and timing,
   and which one deals the 200-damage hit.
-- **Aphrodite's health** and whether the fight has move-set phases.
+- **Whether Aphrodite's fight has move-set phases.**
+- **Ammo after dying to Aphrodite:** whether the restart gives back the
+  ammo Merry had when the fight began, and where the player can still go
+  back for more (before the Cupid scene, or also after it).
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 
 ## Decision log
@@ -232,6 +244,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Adrenaline locked at 100% during the final boss fight | No creatures to sustain it; a full bar helps dodging and punishing | not implemented |
 | Aphrodite's form never changes; phases, if any, only change the move set; her body keeps damage marks | Keep the fight about learning attacks, not about transformations | not implemented |
 | Final boss arena is closed, like a temple, and the camera shows all of it | A giant boss needs the whole space visible to read her tells | not implemented |
+| Aphrodite has 2500 health; dying restarts the fight; no ammo in the arena, the level before it is full of ammo | A long fight that demands mastery; preparing for it is part of the challenge | not implemented |
 
 ## Translations
 
