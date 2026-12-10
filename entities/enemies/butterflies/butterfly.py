@@ -8,7 +8,7 @@ class Butterfly(Enemy):
     ADRENALINE_REWARD = 10
 
     def __init__(self, skin, position, speed=120, health=1, animation_fps=9):
-        # speed: pixels por segundo.
+        # speed: pixels per second.
         super().__init__()
 
         self.skin = skin

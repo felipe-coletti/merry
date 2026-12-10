@@ -3,11 +3,11 @@ import pygame
 
 def keep_distance(position, target, distance, tolerance, speed, dt):
     '''
-    Nova posição que aproxima ou afasta `position` de `target`.
+    New position that moves `position` toward or away from `target`.
 
-    Fica parado enquanto a distância estiver dentro de
-    `distance ± tolerance`; fora disso, anda até `speed` pixels por
-    segundo, sem passar da distância desejada.
+    Stays put while the distance is within `distance ± tolerance`;
+    otherwise moves up to `speed` pixels per second, without overshooting
+    the desired distance.
     '''
     position = pygame.Vector2(position)
     offset = pygame.Vector2(target) - position

@@ -11,18 +11,18 @@ class AngelSword:
     SCALE = 1.25
 
     ORBIT_RADIUS = 85
-    ORBIT_SPEED = 120  # graus por segundo
+    ORBIT_SPEED = 120  # degrees per second
 
-    # Ataque ativo (estocada).
-    AIM_SPEED = 240  # graus por segundo ao girar para mirar no jogador
-    LOCK_TIME = 400  # ms parada apontando antes de estocar
-    STAB_DISTANCE = 110  # quanto a espada avança além da órbita
-    STAB_SPEED = 900  # pixels por segundo
-    RETRACT_SPEED = 300  # pixels por segundo
-    RETURN_SPEED = 360  # graus por segundo ao voltar para a sua vaga
+    # Active attack (stab).
+    AIM_SPEED = 240  # degrees per second while turning to aim at the player
+    LOCK_TIME = 400  # ms held in place, aimed, before stabbing
+    STAB_DISTANCE = 110  # how far the sword thrusts past the orbit
+    STAB_SPEED = 900  # pixels per second
+    RETRACT_SPEED = 300  # pixels per second
+    RETURN_SPEED = 360  # degrees per second while returning to its slot
 
     FLOAT_HEIGHT = 35
-    FALL_SPEED = 120  # pixels por segundo
+    FALL_SPEED = 120  # pixels per second
 
     ATTACK_STATES = ("aiming", "locked", "stabbing", "retracting", "returning")
 
@@ -31,8 +31,8 @@ class AngelSword:
 
         self.center = pygame.Vector2(center)
 
-        # slot_angle é onde a espada deveria estar na órbita; ele continua
-        # girando durante o ataque para a espada saber para onde voltar.
+        # slot_angle is where the sword should be in the orbit; it keeps
+        # turning during the attack so the sword knows where to return.
         self.slot_angle = angle
         self.angle = angle
         self.radius = self.ORBIT_RADIUS
@@ -134,8 +134,8 @@ class AngelSword:
         self.update_visual()
 
     def update_visual(self):
-        # O sprite aponta para cima; esta rotação deixa a ponta virada
-        # para fora da órbita.
+        # The sprite points up; this rotation turns the tip away from the
+        # orbit center.
         self.current_image = pygame.transform.rotate(
             self.image,
             -self.angle - 90
@@ -171,7 +171,7 @@ class AngelSword:
             self.falling = False
             self.grounded = True
 
-        # A imagem não gira durante a queda: só a posição muda.
+        # The image does not rotate while falling: only the position changes.
         self.rect.center = (
             self.position.x,
             self.position.y - self.height
@@ -189,7 +189,7 @@ class AngelSword:
         return self.collides_with(player.rect, player.mask)
 
     def damages_player(self, player):
-        # Espadas soltas só ferem quem se move sobre elas.
+        # Dropped swords only hurt whoever moves over them.
         if not player.moved:
             return False
 

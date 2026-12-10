@@ -7,12 +7,12 @@ from entities.enemies.angel.forms.angel_form_2 import AngelForm2
 
 class Angel(Enemy):
     '''
-    Inimigo com várias formas; morre ao sair da última.
+    Enemy with several forms; dies when it leaves the last one.
 
-    Forma 1: mantém média distância e estoca com uma das espadas em
-             órbita; cai com 3 tiros e solta as espadas no chão.
-    Forma 2: olho que se afasta e dispara um raio de dano contínuo;
-             um tiro no olho mata.
+    Form 1: keeps a medium distance and stabs with one of its orbiting
+            swords; falls after 3 shots and drops the swords.
+    Form 2: an eye that backs away and fires a continuous-damage beam;
+            one shot to the eye kills it.
     '''
 
     ADRENALINE_REWARD = 25
@@ -49,7 +49,7 @@ class Angel(Enemy):
         return self.current_form.projectile_blockers
 
     def move_to(self, position, level):
-        """Move o anjo sem deixá-lo sair da área do piso."""
+        # Moves the angel without letting it leave the floor area.
         bounds = level.floor_bounds
 
         self.position.update(

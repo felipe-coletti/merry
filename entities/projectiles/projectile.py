@@ -2,12 +2,12 @@ import pygame
 
 
 class Projectile:
-    # Distância (px) entre os pontos testados ao longo da trajetória,
-    # para que projéteis rápidos não atravessem alvos.
+    # Distance (px) between the points tested along the path, so fast
+    # projectiles do not pass through targets.
     SWEEP_STEP = 2
 
     def __init__(self, image, position, direction, speed, damage, scale=0.5):
-        """speed: pixels por segundo."""
+        """speed: pixels per second."""
         self.position = pygame.Vector2(position)
         self.previous_position = self.position.copy()
 
@@ -15,8 +15,8 @@ class Projectile:
         self.speed = speed
         self.damage = damage
 
-        # A direção não muda durante o voo, então a imagem e a máscara
-        # são calculadas uma única vez.
+        # The direction does not change in flight, so the image and the
+        # mask are computed only once.
         angle = self.direction.angle_to(pygame.Vector2(1, 0))
 
         self.image = pygame.transform.rotate(
@@ -36,7 +36,7 @@ class Projectile:
         self.rect.center = self.position
 
     def swept_rects(self):
-        """Retângulos ao longo do caminho percorrido no último update."""
+        """Rects along the path traveled during the last update."""
         distance = self.previous_position.distance_to(self.position)
 
         steps = max(1, int(distance / self.SWEEP_STEP))

@@ -11,18 +11,18 @@ from utils.assets import load_image
 class AngelForm1:
     ANGEL_SCALE = 3
 
-    # 3 tiros da Magnum (25 de dano cada).
+    # 3 Magnum shots (25 damage each).
     HEALTH = 75
 
     TRANSFORMATION_TIME = 1000
 
-    # Fica longe o bastante para o jogador não encostar nas espadas em
-    # órbita, mas perto o bastante para a estocada alcançá-lo.
+    # Far enough that the player does not touch the orbiting swords, close
+    # enough for the stab to reach them.
     MOVE_SPEED = 100
     PREFERRED_DISTANCE = 220
     DISTANCE_TOLERANCE = 30
 
-    # Tempo entre o fim de uma estocada e o início da próxima.
+    # Time between the end of one stab and the start of the next.
     ATTACK_COOLDOWN = 1000
 
     SWORDS = (
@@ -64,7 +64,7 @@ class AngelForm1:
         self.attacking_sword = None
         self.last_attack_end = 0
 
-        # Alcance da ponta da espada no auge da estocada.
+        # Reach of the sword tip at the peak of the stab.
         self.attack_range = (
             AngelSword.ORBIT_RADIUS
             + AngelSword.STAB_DISTANCE
@@ -129,7 +129,7 @@ class AngelForm1:
         if offset.length() > self.attack_range:
             return
 
-        # Usa a espada que menos precisa girar para apontar ao jogador.
+        # Use the sword that needs to turn the least to aim at the player.
         target_angle = math.degrees(math.atan2(offset.y, offset.x))
 
         self.attacking_sword = min(
@@ -140,8 +140,8 @@ class AngelForm1:
         self.attacking_sword.start_attack()
 
     def _update_movement(self, target, dt, level):
-        # Parado durante a transformação e durante a estocada, para o
-        # ataque ser legível.
+        # Stands still while transforming and while stabbing, so the
+        # attack is readable.
         if self.transforming or self.attacking_sword:
             return
 

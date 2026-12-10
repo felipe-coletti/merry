@@ -102,9 +102,9 @@ class Game:
                 self.player.take_damage(sword.DAMAGE)
 
     def projectile_hit(self, projectile):
-        """Aplica o primeiro impacto ao longo da trajetória.
+        """Applies the first impact along the projectile's path.
 
-        Retorna True se o projétil atingiu algo e deve ser removido.
+        Returns True if the projectile hit something and must be removed.
         """
         for test_rect in projectile.swept_rects():
             for enemy in self.enemies:
@@ -153,8 +153,8 @@ class Game:
 
         keys = pygame.key.get_pressed()
 
-        # O jogador se move primeiro; a câmera o segue no mesmo frame e
-        # só então a mira é calculada com a câmera já atualizada.
+        # The player moves first; the camera follows in the same frame,
+        # and only then is the aim computed with the updated camera.
         self.player.update(keys, self.level, dt)
         self.camera.update(self.player.rect, self.level.size)
         self.player.aim(self.camera, dt)

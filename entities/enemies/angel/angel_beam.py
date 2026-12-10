@@ -5,24 +5,24 @@ import pygame
 
 class AngelBeam:
     '''
-    Raio feito da esfera de carga esticada até o alcance atual.
+    Beam made of the charge orb stretched to its current reach.
 
-    A esfera é cortada ao meio: uma metade fica na origem, a outra na
-    ponta, e a coluna central é repetida entre elas. Assim o raio vira
-    uma cápsula com a borda da mesma espessura e pixels sem distorção.
+    The orb is cut in half: one half sits at the origin, the other at the
+    tip, and the middle column is repeated between them. The beam becomes
+    a capsule with an even border and undistorted pixels.
     '''
 
     DAMAGE_PER_SECOND = 25
 
-    # A ponta do raio acompanha a distância do jogador, mas no máximo
-    # nesta velocidade: recuar rápido o bastante tira o jogador do alcance.
-    EXTEND_SPEED = 150  # pixels por segundo
+    # The beam tip follows the player's distance, but at most at this
+    # speed: backing away fast enough gets the player out of reach.
+    EXTEND_SPEED = 150  # pixels per second
 
     def __init__(self, image, position, direction, length):
-        """
-        image: último quadro da esfera de carga (largura = altura).
-        length: começa na distância do jogador no momento do disparo.
-        """
+        '''
+        image: last frame of the charge orb (width = height).
+        length: starts at the player's distance when the beam fires.
+        '''
         width, height = image.get_size()
         half = width // 2
 
@@ -52,11 +52,12 @@ class AngelBeam:
         return self.position + self.direction * self.length
 
     def hits(self, point, radius):
-        """True se `point` estiver a até `radius` da ponta do raio.
+        '''
+        True if `point` is within `radius` of the beam tip.
 
-        O raio vem do alto: o resto dele passa por cima do jogador e só a
-        ponta, onde ele toca o chão, causa dano.
-        """
+        The beam comes from above: the rest of it passes over the player
+        and only the tip, where it touches the ground, deals damage.
+        '''
         return self.get_end_position().distance_to(point) <= radius
 
     def _build_image(self):

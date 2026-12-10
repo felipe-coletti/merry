@@ -51,7 +51,7 @@ class HUD:
             (220, 60, 60)
         )
 
-        # Arredonda para cima: o jogador só vê 0 quando realmente morreu.
+        # Round up: the player only sees 0 when they are actually dead.
         self._draw_text(
             screen,
             f"HP: {math.ceil(player.health)}",

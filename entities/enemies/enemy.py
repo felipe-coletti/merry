@@ -1,5 +1,5 @@
 class Enemy:
-    #Interface comum a todos os inimigos usada pelo Game.
+    # Common interface for all enemies, used by Game.
 
     DAMAGE = 0
     ADRENALINE_REWARD = 0
@@ -9,7 +9,7 @@ class Enemy:
 
     @property
     def projectile_blockers(self):
-        # Objetos que param projéteis antes de atingirem o inimigo.
+        # Objects that stop projectiles before they reach the enemy.
         return []
 
     @property

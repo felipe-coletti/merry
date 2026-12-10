@@ -25,9 +25,9 @@ class Weapon:
         reload_time=1500
     ):
         '''
-        projectile_speed: pixels por segundo.
-        recoil_recovery: pixels de recuo recuperados por segundo.
-        fire_cooldown / reload_time: milissegundos.
+        projectile_speed: pixels per second.
+        recoil_recovery: recoil pixels recovered per second.
+        fire_cooldown / reload_time: milliseconds.
         '''
         self.image = image
         self.projectile_image = projectile_image
@@ -58,7 +58,7 @@ class Weapon:
         self.reload_time = reload_time
         self.reload_progress = 0
 
-        # Ajustados pelo dono da arma a cada frame (ex.: adrenalina).
+        # Set by the weapon owner every frame (e.g. adrenaline).
         self.reload_speed_multiplier = 1
 
         self.position = pygame.Vector2()
@@ -94,8 +94,8 @@ class Weapon:
         self.reload_progress = 0
 
     def _update_reload(self, dt):
-        # Progresso acumulado frame a frame: se a velocidade de recarga
-        # muda no meio (a adrenalina cai), o restante acompanha a mudança.
+        # Progress accumulates frame by frame: if the reload speed changes
+        # midway (adrenaline drops), the rest of the reload follows it.
         self.reload_progress += dt * 1000 * self.reload_speed_multiplier
 
         if self.reload_progress < self.reload_time:

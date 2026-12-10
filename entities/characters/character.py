@@ -4,8 +4,8 @@ import pygame
 class Character:
     def __init__(self, skin, position, speed=300, animation_fps=6):
         '''
-        speed: pixels por segundo.
-        animation_fps: quadros de animação por segundo ao caminhar.
+        speed: pixels per second.
+        animation_fps: animation frames per second while walking.
         '''
         self.skin = skin
         self.direction = "down"
@@ -13,8 +13,8 @@ class Character:
 
         self.rect = self.image.get_rect(topleft=position)
 
-        # Posição em ponto flutuante: o Rect só guarda inteiros, e
-        # movimentos pequenos por frame se perderiam no arredondamento.
+        # Floating-point position: Rect only stores integers, and small
+        # per-frame movements would be lost to rounding.
         self.float_position = pygame.Vector2(self.rect.topleft)
 
         self.animation_fps = animation_fps

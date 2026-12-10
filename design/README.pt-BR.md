@@ -1,11 +1,15 @@
 # Merry: documento de design
 
+[English](README.md) | **Português**
+
 Documento vivo. Registra **o que o jogo quer fazer o jogador sentir** e
 **por que** cada mecânica é como é. Os números servem de referência e podem
 mudar; a fonte da verdade é sempre o código (cada seção aponta onde).
 
 Quando uma decisão mudar, atualize a seção correspondente e acrescente uma
-linha no [registro de decisões](#registro-de-decisões).
+linha no [registro de decisões](#registro-de-decisões). Atualize também a
+versão em inglês: o CI falha se um commit mudar só uma das duas (veja
+[Traduções](#traduções)).
 
 ## Pilares
 
@@ -171,14 +175,25 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 
 | Decisão | Motivo | Commit |
 |---|---|---|
-| Anjo forma 1 cai com 3 tiros; forma 2 morre com um tiro no olho; raio causa dano por segundo | Progressão planejada para o anjo | `1973a2e` |
-| Jogo baseado em tempo (`dt`), não em frames | Mesma velocidade em qualquer FPS | `1973a2e` |
-| Forma 2 usa os sprites do olho e da esfera | Substituir os placeholders desenhados em código | `b25be5c` |
-| Anjo mantém distância; forma 1 ganha a estocada; mira da forma 2 travada na carga e raio com atraso | Ataques que podem acertar, mas não garantem o acerto | `70b8781` |
-| Giro do raio reduzido de 40°/s para 25°/s | A 40°/s o raio alcançava a Merry mesmo correndo | `85a717d` |
-| Raio começa na distância da Merry e a ponta a segue com atraso | Recuar também é uma forma de escapar | `7d248ee` |
-| Raio é a esfera de carga esticada, com a largura da íris | Carga e raio como uma coisa só | `62fd786` |
-| Personagem renomeada de Harlequin para Merry | Nome da protagonista | `4481550` |
-| Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `ea85ac0` |
-| Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `95e27b7` |
-| Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `74b4755` |
+| Anjo forma 1 cai com 3 tiros; forma 2 morre com um tiro no olho; raio causa dano por segundo | Progressão planejada para o anjo | `686ef75` |
+| Jogo baseado em tempo (`dt`), não em frames | Mesma velocidade em qualquer FPS | `686ef75` |
+| Forma 2 usa os sprites do olho e da esfera | Substituir os placeholders desenhados em código | `686ef75` |
+| Anjo mantém distância; forma 1 ganha a estocada; mira da forma 2 travada na carga e raio com atraso | Ataques que podem acertar, mas não garantem o acerto | `686ef75` |
+| Giro do raio reduzido de 40°/s para 25°/s | A 40°/s o raio alcançava a Merry mesmo correndo | `686ef75` |
+| Raio começa na distância da Merry e a ponta a segue com atraso | Recuar também é uma forma de escapar | `686ef75` |
+| Raio é a esfera de carga esticada, com a largura da íris | Carga e raio como uma coisa só | `686ef75` |
+| Personagem renomeada de Harlequin para Merry | Nome da protagonista | `686ef75` |
+| Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `0e9b9eb` |
+| Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `a656aed` |
+| Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `68cd216` |
+
+## Traduções
+
+Este documento existe em inglês (`README.md`) e em português
+(`README.pt-BR.md`). Os pares de arquivos traduzidos ficam listados em
+`scripts/translation_pairs.txt`, e o workflow `Translations` do GitHub
+Actions falha quando um push ou pull request muda só um lado de um par.
+
+Para uma mudança que de fato não precisa de tradução (um erro de digitação
+em um idioma só), inclua `[skip translation]` no título (primeira linha) de
+algum commit do push ou do pull request.
