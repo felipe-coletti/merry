@@ -41,10 +41,21 @@ def read_pairs():
     return pairs
 
 
+def commit_exists(sha):
+    try:
+        git("cat-file", "-e", f"{sha}^{{commit}}")
+    except subprocess.CalledProcessError:
+        return False
+
+    return True
+
+
 def resolve_base(base, head, default_branch):
-    # A push that creates a branch has no "before" commit: compare against
-    # the default branch instead, or just the last commit as a fallback.
-    if base and base != NULL_SHA:
+    # A push that creates a branch has no "before" commit, and after a
+    # force push the "before" commit is no longer in the history: compare
+    # against the default branch instead, or just the last commit as a
+    # fallback.
+    if base and base != NULL_SHA and commit_exists(base):
         return base
 
     try:
