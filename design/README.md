@@ -143,9 +143,42 @@ over obstacles, but does not leave the floor area.
   of defense, still being designed. Right now any shot counts as a shot to
   the eye.
 
-### Final boss (planned, not in the code yet)
+### Final boss: Cupid and Aphrodite (planned, not in the code yet)
 
-- A 200-damage hit: kills Merry in a single blow, since she has 100 health.
+**Concept:** Merry reaches the final area and finds Cupid. She shoots him
+three times in the head and he falls. A dramatic pause; then the body starts
+to move, and the real final boss comes out of it: **Aphrodite**, the true
+symbol of love in that world, the incarnation of lust.
+
+**Cupid scene (semi-automatic)**
+
+- The player keeps control of the shot, but not of the outcome.
+- A shoot prompt appears on screen. Only **one** press is required to move
+  the scene forward.
+- The prompt stays on screen afterwards: Merry fires once for every press,
+  as many times as the player wants.
+
+**Aphrodite**
+
+- **Look:** a giant boss that takes up a large part of the screen. In
+  contrast to Cupid's innocent look, she has a provocative, fan-service art
+  style. She must read as unmistakably adult, which also sharpens the
+  contrast with Cupid.
+- **Health bar** on screen, like a classic boss.
+- **Vulnerable everywhere:** there are no weak points; any hit on her body
+  counts.
+- **Attacks:** almost all physical, classic giant-boss attacks. Each one has
+  a **visible tell and a delay** before it lands.
+- **A 200-damage hit:** kills Merry in a single blow, since she has 100
+  health.
+- **The game's test of mastery:** the player learns her move set and strikes
+  in the openings between attacks. One mistake is enough to lose.
+- **Adrenaline locked at 100%** for the whole fight: there are no creatures
+  to kill to sustain it, and a full bar (top speed, fastest reload) helps
+  the player dodge and punish.
+- **Store note:** sexual content must be declared on stores such as Steam
+  and itch.io, and depending on the level declared, the page may be hidden
+  by default for part of the users. Decide early how much the art shows.
 
 ## Level design
 
@@ -166,7 +199,13 @@ Things mentioned but not yet defined or remembered:
   to be recalled.
 - **Eye defense (form 2):** being designed. The one-shot kill is
   intentional; the defense is what will make it hard to land.
-- **Final boss:** who it is, other attacks, phases.
+- **Aphrodite's move set:** the specific attacks, their tells and timing,
+  and which one deals the 200-damage hit.
+- **Aphrodite's health** and whether the fight has phases.
+- **Final boss arena:** size and camera, given how much of the screen she
+  takes up.
+- **Cupid scene:** whether the three shots to the head always happen (as in
+  the concept), or depend on how many times the player presses shoot.
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 
 ## Decision log
@@ -186,6 +225,10 @@ Oldest first. The commit shows where the decision was implemented.
 | Adrenaline effects scale continuously, without 20-point steps; it speeds up reloading | A single kill should be felt | `0e9b9eb` |
 | Adrenaline does not increase damage | The magnum is already lethal (pillar 2) | `a656aed` |
 | The beam only deals damage at its tip, within a radius equal to Merry's height | The angel flies; the beam comes down at an angle and only touches the ground at its tip | `68cd216` |
+| Final boss: Cupid falls after three shots and Aphrodite comes out of his body | Contrast between innocence and lust; love as the real enemy | not implemented |
+| Cupid scene is semi-automatic: one shot is required, the prompt stays and every press fires | The player pulls the trigger without controlling the outcome | not implemented |
+| Aphrodite: giant, health bar, vulnerable everywhere, telegraphed physical attacks, 200-damage hit | A test of mastery: learn the move set and strike in the openings | not implemented |
+| Adrenaline locked at 100% during the final boss fight | No creatures to sustain it; a full bar helps dodging and punishing | not implemented |
 
 ## Translations
 

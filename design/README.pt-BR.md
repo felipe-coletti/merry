@@ -142,10 +142,43 @@ obstáculos, mas não sai da área do piso.
 - **Um tiro no olho mata, de propósito.** O olho vai ganhar um tipo de
   defesa, ainda em projeto. Hoje qualquer tiro conta como tiro no olho.
 
-### Chefe final (planejado, ainda não existe no código)
+### Chefe final: Cupido e Afrodite (planejado, ainda não existe no código)
 
-- Golpe de 200 de dano: mata a Merry com um único golpe, já que ela tem 100
-  de vida.
+**Conceito:** a Merry chega à área final e encontra o Cupido. Ela dá três
+tiros na cabeça dele, e ele cai. Uma pausa dramática; então o corpo começa a
+se mexer, e dele sai o verdadeiro chefe final: **Afrodite**, o verdadeiro
+símbolo do amor naquele mundo, a encarnação da luxúria.
+
+**Cena do Cupido (semiautomática)**
+
+- O jogador controla o tiro, mas não o desfecho.
+- Uma instrução de atirar aparece na tela. Só **um** aperto é obrigatório
+  para a cena seguir.
+- A instrução continua na tela depois disso: a Merry atira uma vez a cada
+  aperto, quantas vezes o jogador quiser.
+
+**Afrodite**
+
+- **Visual:** chefe gigante, que ocupa grande parte da tela. Em contraste
+  com a aparência inocente do Cupido, tem um visual apelativo, no estilo
+  fan service. Deve ser inequivocamente adulta, o que também reforça o
+  contraste com o Cupido.
+- **Barra de vida** na tela, como um chefe clássico.
+- **Vulnerável em todos os pontos:** não há pontos fracos; qualquer acerto
+  no corpo conta.
+- **Ataques:** quase todos físicos, clássicos de chefe gigante. Cada um tem
+  um **sinal visível e um atraso** antes de acertar.
+- **Golpe de 200 de dano:** mata a Merry com um único golpe, já que ela tem
+  100 de vida.
+- **O teste de domínio do jogo:** o jogador decora o conjunto de ataques e
+  ataca nas brechas entre eles. Um erro basta para perder.
+- **Adrenalina travada em 100%** durante toda a luta: não há criaturas para
+  matar e manter a barra, e a barra cheia (velocidade máxima, recarga mais
+  rápida) ajuda o jogador a desviar e punir.
+- **Nota sobre lojas:** conteúdo sexual precisa ser declarado em lojas como
+  Steam e itch.io e, dependendo do nível declarado, a página pode ficar
+  oculta por padrão para parte dos usuários. Decidir cedo o quanto a arte
+  vai mostrar.
 
 ## Level design
 
@@ -166,7 +199,13 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
   recapitulado.
 - **Defesa do olho (forma 2):** em projeto. O tiro único que mata é
   intencional; a defesa é o que vai dificultar acertá-lo.
-- **Chefe final:** quem é, outros ataques, fases.
+- **Conjunto de ataques de Afrodite:** os ataques em si, seus sinais e
+  tempos, e qual deles causa o golpe de 200.
+- **Vida de Afrodite** e se a luta tem fases.
+- **Arena do chefe final:** tamanho e câmera, dado o quanto da tela ela
+  ocupa.
+- **Cena do Cupido:** se os três tiros na cabeça sempre acontecem (como no
+  conceito) ou dependem de quantas vezes o jogador aperta para atirar.
 - **Retorno visual da adrenalina** além da barra no HUD.
 
 ## Registro de decisões
@@ -186,6 +225,10 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `0e9b9eb` |
 | Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `a656aed` |
 | Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `68cd216` |
+| Chefe final: o Cupido cai com três tiros e Afrodite sai do corpo dele | Contraste entre inocência e luxúria; o amor como o verdadeiro inimigo | não implementado |
+| Cena do Cupido semiautomática: um tiro é obrigatório, a instrução continua e cada aperto atira | O jogador puxa o gatilho sem controlar o desfecho | não implementado |
+| Afrodite: gigante, barra de vida, vulnerável em todos os pontos, ataques físicos com sinal, golpe de 200 | Um teste de domínio: decorar os ataques e atacar nas brechas | não implementado |
+| Adrenalina travada em 100% na luta contra o chefe final | Sem criaturas para mantê-la; a barra cheia ajuda a desviar e punir | não implementado |
 
 ## Traduções
 
