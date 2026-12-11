@@ -87,6 +87,13 @@ matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são cerca de
 
 ## Inimigos
 
+Código: `entities/enemies/enemy.py`
+
+**Os inimigos dormem** até a Merry chegar a 500 px deles (cerca de metade
+da diagonal da tela, então acordam ao entrar na visão) ou atirar neles. A
+partir daí, eles a perseguem. Sem isso, todas as criaturas de uma fase
+longa iriam atrás dela ao mesmo tempo.
+
 ### Borboleta ciano
 
 Código: `entities/enemies/butterflies/`
@@ -106,6 +113,10 @@ Código: `entities/enemies/angel/`
 
 Inimigo com duas formas. Dá 25 de adrenalina ao morrer. Voa: atravessa
 obstáculos, mas não sai da área do piso.
+
+**Fraco de perto:** o raio só toca o chão na ponta, então não consegue
+acertar a Merry quando ela está perto do anjo. Por isso ele mantém
+distância nas duas formas.
 
 **Forma 1: espadas em órbita**
 
@@ -216,17 +227,26 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   chefe final. Ao morrer, a Merry volta com o estado do último save,
   munição incluída.
 
-- O nível 1 atual (`maps/level_01.py`) é uma **arena de teste**: com 3
-  borboletas e 1 anjo, a barra não passa de cerca de 25. Ainda não
-  representa o ritmo desejado.
+- O **nível 1** (`maps/level_01.py`) é uma **arena de teste**: com 3
+  borboletas e 1 anjo, a barra não passa de cerca de 25.
+- O **nível 2** (`maps/level_02.py`) é a primeira **fase de embalo**, e é
+  nela que o jogo começa (`START_LEVEL` em `settings.py`):
+  1. Uma sala inicial com 10 borboletas enche a barra.
+  2. Corredores com grupos pequenos a mantêm, com uma luta a cada poucas
+     centenas de pixels.
+  3. Uma praça e uma arena final, cada uma com um anjo e borboletas, e
+     pilares para se proteger.
+  - No total: 39 borboletas, 2 anjos e 10 caixas de munição (60 balas,
+    mais as 12 com que a Merry começa).
+  - **Corrida simulada:** a barra passa de 80 em cerca de 4 s e fica acima
+    de 80 até o fim; a fase leva cerca de 35 s. O jogador simulado não
+    desvia, então o dano foi ignorado. A dificuldade real, principalmente
+    perto dos anjos, ainda precisa ser testada jogando.
 
 ## A confirmar
 
 Coisas mencionadas, mas ainda não definidas ou lembradas:
 
-- **Vulnerabilidade do anjo de perto.** A forma 1 evita ficar perto da Merry
-  porque "isso deixaria o anjo vulnerável". O motivo ainda precisa ser
-  recapitulado.
 - **Defesa do olho (forma 2):** em projeto. O tiro único que mata é
   intencional; a defesa é o que vai dificultar acertá-lo.
 - **Conjunto de ataques de Afrodite:** os ataques em si, seus sinais e
@@ -257,6 +277,9 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Adrenalina travada em 100% na luta contra o chefe final | Sem criaturas para mantê-la; a barra cheia ajuda a desviar e punir | não implementado |
 | A forma de Afrodite nunca muda; fases, se houver, só mudam o conjunto de ataques; o corpo mantém as marcas de dano | Manter a luta sobre aprender ataques, não sobre transformações | não implementado |
 | Arena do chefe final fechada, como um templo, e a câmera mostra tudo | Um chefe gigante precisa do espaço inteiro visível para os sinais serem lidos | não implementado |
+| De perto o anjo é fraco, porque o raio só acerta na ponta | Explica por que as duas formas mantêm distância | `68cd216` |
+| Inimigos dormem até a Merry chegar a 500 px ou atirar neles | Numa fase longa, todas as criaturas a perseguiriam desde o início | `25f39e9` |
+| Nível 2: uma sala inicial que enche a barra, depois corredores com grupos pequenos, uma praça e uma arena final | Pegar embalo no começo e correr para mantê-lo (pilar 3) | `25f39e9` |
 | Afrodite tem 2500 de vida; morrer recomeça a luta; sem munição na arena, a fase anterior é cheia de munição | Uma luta longa que exige domínio; se preparar faz parte do desafio | não implementado |
 | Nenhuma fase tem pontos de retorno; saves no início de cada fase e da luta contra o chefe restauram o estado da Merry, munição incluída; o jogador só pode voltar para a fase anterior ao chefe, desde o início | Fases rápidas e letais terminam numa luta de domínio; uma tentativa fracassada nunca deixa a próxima sem munição | não implementado |
 

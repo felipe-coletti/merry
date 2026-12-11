@@ -87,6 +87,13 @@ butterflies in quick succession.
 
 ## Enemies
 
+Code: `entities/enemies/enemy.py`
+
+**Enemies sleep** until Merry comes within 500 px of them (about half the
+screen's diagonal, so they wake up as they come into view) or shoots them.
+From then on they chase her. Without this, every creature in a long level
+would go after her at once.
+
 ### Cyan butterfly
 
 Code: `entities/enemies/butterflies/`
@@ -106,6 +113,10 @@ Code: `entities/enemies/angel/`
 
 An enemy with two forms. Gives 25 adrenaline on death. It flies: it passes
 over obstacles, but does not leave the floor area.
+
+**Weak up close:** the beam only touches the ground at its tip, so it
+cannot hit Merry when she is close to the angel. That is why it keeps its
+distance in both forms.
 
 **Form 1: orbiting swords**
 
@@ -216,17 +227,26 @@ placement should sustain the pace worked out in the adrenaline section.
   final boss fight. Dying brings Merry back with the state of the latest
   save, ammo included.
 
-- The current level 1 (`maps/level_01.py`) is a **test arena**: with 3
-  butterflies and 1 angel, the bar never goes past about 25. It does not
-  represent the intended pace yet.
+- **Level 1** (`maps/level_01.py`) is a **test arena**: with 3 butterflies
+  and 1 angel, the bar never goes past about 25.
+- **Level 2** (`maps/level_02.py`) is the first **momentum level**, and the
+  one the game starts on (`START_LEVEL` in `settings.py`):
+  1. A start room with 10 butterflies fills the bar.
+  2. Corridors with small groups keep it up, with a fight every few
+     hundred pixels.
+  3. A plaza and a final arena, each with an angel and butterflies, and
+     pillars for cover.
+  - In total: 39 butterflies, 2 angels and 10 ammo boxes (60 rounds, plus
+    the 12 Merry starts with).
+  - **Simulated run:** the bar passes 80 at about 4 s and stays above 80
+    until the end; the level takes about 35 s. The simulated player does
+    not dodge, so damage was ignored. The real difficulty, mostly around
+    the angels, still needs playtesting.
 
 ## To be confirmed
 
 Things mentioned but not yet defined or remembered:
 
-- **Angel vulnerability up close.** Form 1 avoids getting close to Merry
-  because "that would leave the angel vulnerable". The reason still needs
-  to be recalled.
 - **Eye defense (form 2):** being designed. The one-shot kill is
   intentional; the defense is what will make it hard to land.
 - **Aphrodite's move set:** the specific attacks, their tells and timing,
@@ -257,6 +277,9 @@ Oldest first. The commit shows where the decision was implemented.
 | Adrenaline locked at 100% during the final boss fight | No creatures to sustain it; a full bar helps dodging and punishing | not implemented |
 | Aphrodite's form never changes; phases, if any, only change the move set; her body keeps damage marks | Keep the fight about learning attacks, not about transformations | not implemented |
 | Final boss arena is closed, like a temple, and the camera shows all of it | A giant boss needs the whole space visible to read her tells | not implemented |
+| Up close the angel is weak, because the beam only hits at its tip | Explains why both forms keep their distance | `68cd216` |
+| Enemies sleep until Merry comes within 500 px or shoots them | In a long level every creature would chase her from the start | `25f39e9` |
+| Level 2: a start room that fills the bar, then corridors with small groups, a plaza and a final arena | Build momentum early and run to keep it (pillar 3) | `25f39e9` |
 | Aphrodite has 2500 health; dying restarts the fight; no ammo in the arena, the level before it is full of ammo | A long fight that demands mastery; preparing for it is part of the challenge | not implemented |
 | No checkpoints in any level; saves at the start of each level and of the boss fight restore Merry's state, ammo included; the player can only go back to the level before the boss, from its start | Fast, lethal levels end in a mastery fight; a failed attempt never leaves the next one without ammo | not implemented |
 
