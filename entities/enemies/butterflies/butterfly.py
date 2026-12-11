@@ -30,6 +30,11 @@ class Butterfly(Enemy):
         ) % len(self.skin.frames)
 
 
+    def idle(self, dt):
+        # Hovers in place, flapping its wings.
+        self.animate(dt)
+
+
     def take_damage(self, damage):
         self.health = max(0, self.health - damage)
 

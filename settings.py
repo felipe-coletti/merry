@@ -9,6 +9,9 @@ TEXT_COLOR = (0, 0, 0)
 
 FPS = 60
 
+# Index in `Map.LEVELS` of the level the game starts on.
+START_LEVEL = 1
+
 # Upper limit for dt (in seconds) to avoid huge jumps when the game
 # stalls for a moment (e.g. while dragging the window).
 MAX_DT = 0.05

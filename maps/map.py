@@ -1,9 +1,11 @@
 from maps.level_01 import Level01
+from maps.level_02 import Level02
 
 
 class Map:
     LEVELS = [
         Level01,
+        Level02,
     ]
 
 

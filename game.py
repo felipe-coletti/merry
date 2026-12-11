@@ -4,7 +4,14 @@ from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
 from graphics.camera import Camera
 from maps.map import Map
-from settings import FPS, MAX_DT, SCREEN_SIZE, SCREEN_TITLE, SKY_COLOR
+from settings import (
+    FPS,
+    MAX_DT,
+    SCREEN_SIZE,
+    SCREEN_TITLE,
+    SKY_COLOR,
+    START_LEVEL
+)
 from ui.hud import HUD
 
 
@@ -22,7 +29,7 @@ class Game:
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
 
-        self.current_level = 0
+        self.current_level = START_LEVEL
 
         self.ammo_pickups = []
         self.projectiles = []
@@ -95,6 +102,13 @@ class Game:
 
     def update_enemies(self, dt):
         for enemy in self.enemies:
+            if not enemy.awake:
+                enemy.awake = enemy.notices(self.player)
+
+            if not enemy.awake:
+                enemy.idle(dt)
+                continue
+
             enemy.update(self.player, dt, self.level)
             enemy.attack(self.player, dt)
 
@@ -125,6 +139,7 @@ class Game:
                         return True
 
                 if enemy.rect.colliderect(test_rect):
+                    enemy.awake = True
                     enemy.take_damage(projectile.damage)
                     return True
 
