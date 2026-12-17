@@ -10,6 +10,11 @@ When a decision changes, update the matching section and add a row to the
 [decision log](#decision-log). Update the Portuguese version too: CI fails
 if a commit changes only one of them (see [Translations](#translations)).
 
+**The game in short:** a top-down shooter made of fast, lethal levels with
+no checkpoints, where dying sends the player back to the start of the
+level. It ends in a long boss fight that tests mastery: learn the attacks,
+dodge and strike in the openings.
+
 ## Pillars
 
 Every new mechanic should serve at least one of them and contradict none.
@@ -82,6 +87,13 @@ butterflies in quick succession.
 
 ## Enemies
 
+Code: `entities/enemies/enemy.py`
+
+**Enemies sleep** until Merry comes within 500 px of them (about half the
+screen's diagonal, so they wake up as they come into view) or shoots them.
+From then on they chase her. Without this, every creature in a long level
+would go after her at once.
+
 ### Cyan butterfly
 
 Code: `entities/enemies/butterflies/`
@@ -101,6 +113,10 @@ Code: `entities/enemies/angel/`
 
 An enemy with two forms. Gives 25 adrenaline on death. It flies: it passes
 over obstacles, but does not leave the floor area.
+
+**Weak up close:** the beam only touches the ground at its tip, so it
+cannot hit Merry when she is close to the angel. That is why it keeps its
+distance in both forms.
 
 **Form 1: orbiting swords**
 
@@ -143,9 +159,62 @@ over obstacles, but does not leave the floor area.
   of defense, still being designed. Right now any shot counts as a shot to
   the eye.
 
-### Final boss (planned, not in the code yet)
+### Final boss: Cupid and Aphrodite (planned, not in the code yet)
 
-- A 200-damage hit: kills Merry in a single blow, since she has 100 health.
+**Concept:** Merry reaches the final area and finds Cupid. She shoots him
+three times in the head and he falls. A dramatic pause; then the body starts
+to move, and the real final boss comes out of it: **Aphrodite**, the true
+symbol of love in that world, the incarnation of lust.
+
+**Cupid scene (semi-automatic)**
+
+- The player keeps control of the shot, but not of the outcome.
+- Merry fires **two shots automatically** and Cupid falls.
+- A shoot prompt appears on screen: the **third shot is required** and
+  moves the scene forward.
+- The prompt stays on screen afterwards: Merry fires once for every press,
+  as many times as the player wants.
+
+**Aphrodite**
+
+- **Look:** a giant boss that takes up a large part of the screen. In
+  contrast to Cupid's innocent look, she has a provocative, fan-service art
+  style. She must read as unmistakably adult, which also sharpens the
+  contrast with Cupid.
+- **Health bar** on screen, like a classic boss.
+- **Health: 2500** (starting point, to be tuned in playtests). That is 100
+  shots. At full adrenaline Merry deals at most about 42.5 damage per
+  second, so the fight lasts about 1 minute of nonstop shooting, or close
+  to 3 minutes if the player can attack about 35% of the time.
+- **Dying restarts the fight from the beginning,** even near the end.
+  There are no checkpoints between phases.
+- **No ammo in the arena.** The last level before the boss is full of
+  ammo; a player who did not stock up has to go back for it. The reserve
+  has no limit, so it can hold the 100 rounds the fight needs.
+- **Going back:** the player can only return to the level right before the
+  boss, and replays it from the start.
+- **Ammo after dying:** it goes back to what Merry had at the save at the
+  start of the fight. Running out of ammo in one attempt does not ruin the
+  next one; the player only needs to go back if the stock they arrived
+  with is not enough.
+- **Her form never changes.** If the fight has phases, they are phases of
+  the move set only. At most, her body keeps the marks of the damage taken.
+- **Vulnerable everywhere:** there are no weak points; any hit on her body
+  counts.
+- **Attacks:** almost all physical, classic giant-boss attacks. Each one has
+  a **visible tell and a delay** before it lands.
+- **A 200-damage hit:** kills Merry in a single blow, since she has 100
+  health.
+- **The game's test of mastery:** the player learns her move set and strikes
+  in the openings between attacks. One mistake is enough to lose.
+- **Adrenaline locked at 100%** for the whole fight: there are no creatures
+  to kill to sustain it, and a full bar (top speed, fastest reload) helps
+  the player dodge and punish.
+- **Arena:** a closed space, like a temple. The camera shows the whole
+  arena at once.
+- **Store note:** sexual content must be declared on stores such as Steam
+  and itch.io, and depending on the level declared, the page may be hidden
+  by default for part of the users. Decide early how much the art shows.
 
 ## Level design
 
@@ -153,20 +222,71 @@ over obstacles, but does not leave the floor area.
 to keep the adrenaline bar full for the rest of it (pillar 3). Enemy
 placement should sustain the pace worked out in the adrenaline section.
 
-- The current level 1 (`maps/level_01.py`) is a **test arena**: with 3
-  butterflies and 1 angel, the bar never goes past about 25. It does not
-  represent the intended pace yet.
+- **No level has checkpoints.** Dying restarts the level from the start.
+- **The game saves at the start of each level** and at the start of the
+  final boss fight. Dying brings Merry back with the state of the latest
+  save, ammo included.
+- **Every level ends at an exit, and the exit is always open.** Merry only
+  has to get her feet on it; she never has to clear the level first
+  (pillar 3). The ammo she has when she reaches it carries over to the
+  next level, and dying restarts the level with that same ammo. Code: `exit_area` in
+  `maps/level.py`, `next_level` in `game.py`.
+- **Level end screen:** in the death screen's style, the level dimmed
+  behind centered text: a title, "You killed X creatures" and the keys
+  (Enter continues, Esc goes to the menu). Only the total, never "X of Y", so nobody goes back
+  to hunt the last creatures (pillar 3). A white bar along the bottom
+  counts down 5 s (`LEVEL_END_COUNTDOWN`) and starts the next level when
+  it runs out; nothing pauses it. After the last level the title is "TO
+  BE CONTINUED", there is no countdown and R starts a new game. The save
+  only changes when the next level starts, so going to the menu from
+  here continues the level just finished. Code: `ui/level_end.py`.
+- **Save file:** a single file, `save.json`, in the user's data folder
+  (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
+  macOS, `~/.local/share/merry` on Linux), never in the game folder. It
+  holds the level and Merry's ammo at its start, and is written each time
+  a level starts. The menu's Continue loads it; there is no level
+  select. Finishing the last level deletes it. A missing, broken or
+  older-version file counts as no save and starts a new game. Code:
+  `utils/save.py`.
+- **Menu:** black background, with the title and the options on the
+  left. The selected option is white, like the title; the others are
+  dimmed. Title and options form one block, centered vertically, 80 px
+  from the left edge. Continue (only when there is a save), New game and Quit. Arrows or W/S and Enter, or
+  the mouse. New game overwrites the save without asking. Esc during a
+  level goes back to the menu; nothing is lost beyond the current
+  attempt, since the save holds the level start. Code: `ui/menu.py`.
+- **Gates (planned, waiting for the pixel art):** a gate marks each exit
+  and each entrance. Exits stay open; the entrance closes behind Merry,
+  showing there is no way back. The boss arena entrance is the exception:
+  it stays open, so the player can go back for ammo, and closes only when
+  the fight starts. Until the art exists, the exit is drawn as a yellow
+  rectangle and there is no entrance gate.
+
+- **Level 1** (`maps/level_01.py`) is a **test arena**: with 3 butterflies
+  and 1 angel, the bar never goes past about 25.
+- **Level 2** (`maps/level_02.py`) is the first **momentum level**, and the
+  one the game starts on (`START_LEVEL` in `settings.py`):
+  1. A start room with 10 butterflies fills the bar.
+  2. Corridors with small groups keep it up, with a fight every few
+     hundred pixels.
+  3. A plaza and a final arena, each with an angel and butterflies, and
+     pillars for cover.
+  - In total: 39 butterflies, 2 angels and 10 ammo boxes (60 rounds, plus
+    the 12 Merry starts with).
+  - **Simulated run:** the bar passes 80 at about 4 s and stays above 80
+    until the end; the level takes about 35 s. The simulated player does
+    not dodge, so damage was ignored. The real difficulty, mostly around
+    the angels, still needs playtesting.
 
 ## To be confirmed
 
 Things mentioned but not yet defined or remembered:
 
-- **Angel vulnerability up close.** Form 1 avoids getting close to Merry
-  because "that would leave the angel vulnerable". The reason still needs
-  to be recalled.
 - **Eye defense (form 2):** being designed. The one-shot kill is
   intentional; the defense is what will make it hard to land.
-- **Final boss:** who it is, other attacks, phases.
+- **Aphrodite's move set:** the specific attacks, their tells and timing,
+  and which one deals the 200-damage hit.
+- **Whether Aphrodite's fight has move-set phases.**
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 
 ## Decision log
@@ -186,6 +306,21 @@ Oldest first. The commit shows where the decision was implemented.
 | Adrenaline effects scale continuously, without 20-point steps; it speeds up reloading | A single kill should be felt | `0e9b9eb` |
 | Adrenaline does not increase damage | The magnum is already lethal (pillar 2) | `a656aed` |
 | The beam only deals damage at its tip, within a radius equal to Merry's height | The angel flies; the beam comes down at an angle and only touches the ground at its tip | `68cd216` |
+| Final boss: Cupid falls after three shots and Aphrodite comes out of his body | Contrast between innocence and lust; love as the real enemy | not implemented |
+| Cupid scene is semi-automatic: two automatic shots, a required third one, then the prompt stays and every press fires | The player pulls the trigger without controlling the outcome | not implemented |
+| Aphrodite: giant, health bar, vulnerable everywhere, telegraphed physical attacks, 200-damage hit | A test of mastery: learn the move set and strike in the openings | not implemented |
+| Adrenaline locked at 100% during the final boss fight | No creatures to sustain it; a full bar helps dodging and punishing | not implemented |
+| Aphrodite's form never changes; phases, if any, only change the move set; her body keeps damage marks | Keep the fight about learning attacks, not about transformations | not implemented |
+| Final boss arena is closed, like a temple, and the camera shows all of it | A giant boss needs the whole space visible to read her tells | not implemented |
+| Up close the angel is weak, because the beam only hits at its tip | Explains why both forms keep their distance | `68cd216` |
+| Enemies sleep until Merry comes within 500 px or shoots them | In a long level every creature would chase her from the start | `25f39e9` |
+| Level 2: a start room that fills the bar, then corridors with small groups, a plaza and a final arena | Build momentum early and run to keep it (pillar 3) | `25f39e9` |
+| Aphrodite has 2500 health; dying restarts the fight; no ammo in the arena, the level before it is full of ammo | A long fight that demands mastery; preparing for it is part of the challenge | not implemented |
+| No checkpoints in any level; saves at the start of each level and of the boss fight restore Merry's state, ammo included; the player can only go back to the level before the boss, from its start | Fast, lethal levels end in a mastery fight; a failed attempt never leaves the next one without ammo | not implemented |
+| Every level ends at an always-open exit; the ammo Merry has there carries over and is restored when she dies | Leaving never requires stopping to clear the level (pillar 3); a failed attempt never costs ammo | `7a64f75` |
+| Level end screen in the death screen's style, with the kill total; a 5 s countdown that nothing pauses starts the next level | A pause to see what Merry did without breaking momentum; no "X of Y", so the exit never turns into clearing the level | `2784207` |
+| A single save file in the user's data folder, written at the start of each level; the game continues from where the player stopped, with no level select | Simple to keep and to reason about; a broken file only costs the save, never a crash | `6b63179` |
+| Gates mark exits and entrances; the entrance closes behind Merry, except at the boss arena, which closes when the fight starts | Show there is no way back, while still allowing the trip back for ammo before the boss | not implemented |
 
 ## Translations
 

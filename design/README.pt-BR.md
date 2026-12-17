@@ -11,6 +11,11 @@ linha no [registro de decisões](#registro-de-decisões). Atualize também a
 versão em inglês: o CI falha se um commit mudar só uma das duas (veja
 [Traduções](#traduções)).
 
+**O jogo em resumo:** um tiro com visão de cima feito de fases rápidas e
+letais, sem pontos de retorno, em que morrer manda o jogador de volta ao
+início da fase. Termina numa luta longa contra o chefe que testa o domínio:
+decorar os ataques, desviar e atacar nas brechas.
+
 ## Pilares
 
 Toda mecânica nova deve servir a pelo menos um deles e não contrariar nenhum.
@@ -82,6 +87,13 @@ matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são cerca de
 
 ## Inimigos
 
+Código: `entities/enemies/enemy.py`
+
+**Os inimigos dormem** até a Merry chegar a 500 px deles (cerca de metade
+da diagonal da tela, então acordam ao entrar na visão) ou atirar neles. A
+partir daí, eles a perseguem. Sem isso, todas as criaturas de uma fase
+longa iriam atrás dela ao mesmo tempo.
+
 ### Borboleta ciano
 
 Código: `entities/enemies/butterflies/`
@@ -101,6 +113,10 @@ Código: `entities/enemies/angel/`
 
 Inimigo com duas formas. Dá 25 de adrenalina ao morrer. Voa: atravessa
 obstáculos, mas não sai da área do piso.
+
+**Fraco de perto:** o raio só toca o chão na ponta, então não consegue
+acertar a Merry quando ela está perto do anjo. Por isso ele mantém
+distância nas duas formas.
 
 **Forma 1: espadas em órbita**
 
@@ -142,10 +158,63 @@ obstáculos, mas não sai da área do piso.
 - **Um tiro no olho mata, de propósito.** O olho vai ganhar um tipo de
   defesa, ainda em projeto. Hoje qualquer tiro conta como tiro no olho.
 
-### Chefe final (planejado, ainda não existe no código)
+### Chefe final: Cupido e Afrodite (planejado, ainda não existe no código)
 
-- Golpe de 200 de dano: mata a Merry com um único golpe, já que ela tem 100
-  de vida.
+**Conceito:** a Merry chega à área final e encontra o Cupido. Ela dá três
+tiros na cabeça dele, e ele cai. Uma pausa dramática; então o corpo começa a
+se mexer, e dele sai o verdadeiro chefe final: **Afrodite**, o verdadeiro
+símbolo do amor naquele mundo, a encarnação da luxúria.
+
+**Cena do Cupido (semiautomática)**
+
+- O jogador controla o tiro, mas não o desfecho.
+- A Merry dá **dois tiros automaticamente** e o Cupido cai.
+- Uma instrução de atirar aparece na tela: o **terceiro tiro é
+  obrigatório** e faz a cena seguir.
+- A instrução continua na tela depois disso: a Merry atira uma vez a cada
+  aperto, quantas vezes o jogador quiser.
+
+**Afrodite**
+
+- **Visual:** chefe gigante, que ocupa grande parte da tela. Em contraste
+  com a aparência inocente do Cupido, tem um visual apelativo, no estilo
+  fan service. Deve ser inequivocamente adulta, o que também reforça o
+  contraste com o Cupido.
+- **Barra de vida** na tela, como um chefe clássico.
+- **Vida: 2500** (ponto de partida, a ajustar nos testes). São 100 tiros.
+  Com a adrenalina cheia, a Merry causa no máximo cerca de 42,5 de dano por
+  segundo, então a luta dura cerca de 1 minuto atirando sem parar, ou perto
+  de 3 minutos se o jogador conseguir atacar em cerca de 35% do tempo.
+- **Morrer recomeça a luta do início,** mesmo perto do fim. Não há pontos
+  de retorno entre as fases.
+- **Sem munição na arena.** A última fase antes do chefe é cheia de
+  munição; quem não se abastecer precisa voltar para buscar. A reserva não
+  tem limite, então comporta as 100 balas que a luta exige.
+- **Voltar:** o jogador só pode voltar para a fase imediatamente anterior
+  ao chefe, e a joga de novo desde o início.
+- **Munição depois de morrer:** volta para a que a Merry tinha no save do
+  início da luta. Ficar sem balas numa tentativa não estraga a próxima; o
+  jogador só precisa voltar se o estoque com que chegou não bastar.
+- **A forma dela nunca muda.** Se a luta tiver fases, são fases só do
+  conjunto de ataques. No máximo, o corpo dela mantém as marcas do dano
+  sofrido.
+- **Vulnerável em todos os pontos:** não há pontos fracos; qualquer acerto
+  no corpo conta.
+- **Ataques:** quase todos físicos, clássicos de chefe gigante. Cada um tem
+  um **sinal visível e um atraso** antes de acertar.
+- **Golpe de 200 de dano:** mata a Merry com um único golpe, já que ela tem
+  100 de vida.
+- **O teste de domínio do jogo:** o jogador decora o conjunto de ataques e
+  ataca nas brechas entre eles. Um erro basta para perder.
+- **Adrenalina travada em 100%** durante toda a luta: não há criaturas para
+  matar e manter a barra, e a barra cheia (velocidade máxima, recarga mais
+  rápida) ajuda o jogador a desviar e punir.
+- **Arena:** um espaço fechado, como um templo. A câmera mostra a arena
+  inteira de uma vez.
+- **Nota sobre lojas:** conteúdo sexual precisa ser declarado em lojas como
+  Steam e itch.io e, dependendo do nível declarado, a página pode ficar
+  oculta por padrão para parte dos usuários. Decidir cedo o quanto a arte
+  vai mostrar.
 
 ## Level design
 
@@ -153,20 +222,71 @@ obstáculos, mas não sai da área do piso.
 barra de adrenalina cheia no restante dela (pilar 3). A distribuição dos
 inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 
-- O nível 1 atual (`maps/level_01.py`) é uma **arena de teste**: com 3
-  borboletas e 1 anjo, a barra não passa de cerca de 25. Ainda não
-  representa o ritmo desejado.
+- **Nenhuma fase tem pontos de retorno.** Morrer recomeça a fase do início.
+- **O jogo salva no início de cada fase** e no início da luta contra o
+  chefe final. Ao morrer, a Merry volta com o estado do último save,
+  munição incluída.
+- **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
+  Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
+  munição com que ela chega à saída passa para a fase seguinte, e morrer
+  recomeça a fase com essa mesma munição. Código: `exit_area` em
+  `maps/level.py`, `next_level` em `game.py`.
+- **Tela de fim de fase:** no estilo da tela de morte, a fase escurecida
+  atrás de um texto centralizado: um título, "You killed X creatures" e
+  as teclas (Enter continua, Esc vai ao menu). Só o total, nunca "X de Y", para ninguém voltar para caçar as
+  últimas criaturas (pilar 3). Uma barra branca no rodapé conta 5 s
+  (`LEVEL_END_COUNTDOWN`) e começa a próxima fase quando acaba; nada a
+  pausa. Depois da última fase, o título é "TO BE CONTINUED", não há
+  contagem e R começa um jogo novo. O save só muda quando a próxima fase
+  começa, então ir ao menu daqui continua a fase que acabou de terminar.
+  Código: `ui/level_end.py`.
+- **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
+  usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
+  Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
+  pasta do jogo. Guarda a fase e a munição da Merry no começo dela, e é
+  gravado toda vez que uma fase começa. A opção Continue do menu carrega
+  o save; não há escolha de fases. Terminar a última fase apaga o
+  save. Um arquivo ausente, estragado ou de outra versão conta como sem
+  save e começa um jogo novo. Código: `utils/save.py`.
+- **Menu:** fundo preto, com o título e as opções à esquerda. A opção
+  selecionada fica branca, como o título; as outras ficam com opacidade
+  menor. Título e opções formam um bloco centralizado na vertical, a 80 px
+  da borda esquerda. Continue (só quando existe save), New game e Quit. Setas ou W/S e Enter, ou o mouse. New game
+  sobrescreve o save sem perguntar. Esc durante uma fase volta ao menu;
+  só se perde a tentativa atual, já que o save guarda o começo da fase.
+  Código: `ui/menu.py`.
+- **Portões (planejado, aguardando a pixel art):** um portão marca cada
+  saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
+  da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
+  chefe: ela fica aberta, para o jogador poder voltar e buscar munição, e
+  só se fecha quando a luta começa. Enquanto a arte não existe, a saída é
+  desenhada como um retângulo amarelo e não há portão de entrada.
+
+- O **nível 1** (`maps/level_01.py`) é uma **arena de teste**: com 3
+  borboletas e 1 anjo, a barra não passa de cerca de 25.
+- O **nível 2** (`maps/level_02.py`) é a primeira **fase de embalo**, e é
+  nela que o jogo começa (`START_LEVEL` em `settings.py`):
+  1. Uma sala inicial com 10 borboletas enche a barra.
+  2. Corredores com grupos pequenos a mantêm, com uma luta a cada poucas
+     centenas de pixels.
+  3. Uma praça e uma arena final, cada uma com um anjo e borboletas, e
+     pilares para se proteger.
+  - No total: 39 borboletas, 2 anjos e 10 caixas de munição (60 balas,
+    mais as 12 com que a Merry começa).
+  - **Corrida simulada:** a barra passa de 80 em cerca de 4 s e fica acima
+    de 80 até o fim; a fase leva cerca de 35 s. O jogador simulado não
+    desvia, então o dano foi ignorado. A dificuldade real, principalmente
+    perto dos anjos, ainda precisa ser testada jogando.
 
 ## A confirmar
 
 Coisas mencionadas, mas ainda não definidas ou lembradas:
 
-- **Vulnerabilidade do anjo de perto.** A forma 1 evita ficar perto da Merry
-  porque "isso deixaria o anjo vulnerável". O motivo ainda precisa ser
-  recapitulado.
 - **Defesa do olho (forma 2):** em projeto. O tiro único que mata é
   intencional; a defesa é o que vai dificultar acertá-lo.
-- **Chefe final:** quem é, outros ataques, fases.
+- **Conjunto de ataques de Afrodite:** os ataques em si, seus sinais e
+  tempos, e qual deles causa o golpe de 200.
+- **Se a luta contra Afrodite tem fases de conjunto de ataques.**
 - **Retorno visual da adrenalina** além da barra no HUD.
 
 ## Registro de decisões
@@ -186,6 +306,21 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Adrenalina com efeito contínuo, sem faixas de 20 pontos; acelera a recarga | Uma morte já deve ser sentida | `0e9b9eb` |
 | Adrenalina não aumenta o dano | A magnum já é letal (pilar 2) | `a656aed` |
 | Raio só causa dano na ponta, num raio igual à altura da Merry | O anjo voa; o raio desce inclinado e só toca o chão na ponta | `68cd216` |
+| Chefe final: o Cupido cai com três tiros e Afrodite sai do corpo dele | Contraste entre inocência e luxúria; o amor como o verdadeiro inimigo | não implementado |
+| Cena do Cupido semiautomática: dois tiros automáticos, um terceiro obrigatório, depois a instrução continua e cada aperto atira | O jogador puxa o gatilho sem controlar o desfecho | não implementado |
+| Afrodite: gigante, barra de vida, vulnerável em todos os pontos, ataques físicos com sinal, golpe de 200 | Um teste de domínio: decorar os ataques e atacar nas brechas | não implementado |
+| Adrenalina travada em 100% na luta contra o chefe final | Sem criaturas para mantê-la; a barra cheia ajuda a desviar e punir | não implementado |
+| A forma de Afrodite nunca muda; fases, se houver, só mudam o conjunto de ataques; o corpo mantém as marcas de dano | Manter a luta sobre aprender ataques, não sobre transformações | não implementado |
+| Arena do chefe final fechada, como um templo, e a câmera mostra tudo | Um chefe gigante precisa do espaço inteiro visível para os sinais serem lidos | não implementado |
+| De perto o anjo é fraco, porque o raio só acerta na ponta | Explica por que as duas formas mantêm distância | `68cd216` |
+| Inimigos dormem até a Merry chegar a 500 px ou atirar neles | Numa fase longa, todas as criaturas a perseguiriam desde o início | `25f39e9` |
+| Nível 2: uma sala inicial que enche a barra, depois corredores com grupos pequenos, uma praça e uma arena final | Pegar embalo no começo e correr para mantê-lo (pilar 3) | `25f39e9` |
+| Afrodite tem 2500 de vida; morrer recomeça a luta; sem munição na arena, a fase anterior é cheia de munição | Uma luta longa que exige domínio; se preparar faz parte do desafio | não implementado |
+| Nenhuma fase tem pontos de retorno; saves no início de cada fase e da luta contra o chefe restauram o estado da Merry, munição incluída; o jogador só pode voltar para a fase anterior ao chefe, desde o início | Fases rápidas e letais terminam numa luta de domínio; uma tentativa fracassada nunca deixa a próxima sem munição | não implementado |
+| Toda fase termina numa saída sempre aberta; a munição que a Merry tem ali passa adiante e volta quando ela morre | Sair nunca exige parar para limpar a fase (pilar 3); uma tentativa fracassada nunca custa munição | `7a64f75` |
+| Tela de fim de fase no estilo da tela de morte, com o total de mortes; uma contagem de 5 s, que nada pausa, começa a próxima fase | Uma pausa para ver o que a Merry fez sem quebrar o embalo; sem "X de Y", para a saída nunca virar limpar a fase | `2784207` |
+| Um arquivo de save só, na pasta de dados do usuário, gravado no começo de cada fase; o jogo continua de onde o jogador parou, sem escolha de fases | Simples de manter e de entender; um arquivo estragado só custa o save, nunca trava o jogo | `6b63179` |
+| Portões marcam saídas e entradas; a entrada se fecha atrás da Merry, exceto na arena do chefe, que se fecha quando a luta começa | Mostrar que não tem volta, mas ainda permitir voltar para buscar munição antes do chefe | não implementado |
 
 ## Traduções
 

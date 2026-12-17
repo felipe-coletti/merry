@@ -5,9 +5,16 @@ SCREEN_TITLE = 'Merry'
 
 SKY_COLOR = (163, 212, 255)
 OBSTACLE_COLOR = (240, 240, 240)
+EXIT_COLOR = (255, 200, 60)
 TEXT_COLOR = (0, 0, 0)
 
 FPS = 60
+
+# Index in `Map.LEVELS` of the level the game starts on.
+START_LEVEL = 1
+
+# Seconds the level end screen waits before starting the next level.
+LEVEL_END_COUNTDOWN = 5
 
 # Upper limit for dt (in seconds) to avoid huge jumps when the game
 # stalls for a moment (e.g. while dragging the window).

@@ -4,8 +4,22 @@ from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
 from graphics.camera import Camera
 from maps.map import Map
-from settings import FPS, MAX_DT, SCREEN_SIZE, SCREEN_TITLE, SKY_COLOR
+from settings import (
+    FPS,
+    LEVEL_END_COUNTDOWN,
+    MAX_DT,
+    SCREEN_SIZE,
+    SCREEN_TITLE,
+    SKY_COLOR,
+    START_LEVEL
+)
 from ui.hud import HUD
+from ui.level_end import LevelEndScreen
+from ui.menu import Menu
+from utils.save import delete_save, load_save, write_save
+
+
+CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
 
 class Game:
@@ -18,11 +32,10 @@ class Game:
 
         self.camera = Camera(self.screen.get_size())
         self.hud = HUD()
+        self.menu = Menu(SCREEN_TITLE, self.screen.get_height())
 
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
-
-        self.current_level = 0
 
         self.ammo_pickups = []
         self.projectiles = []
@@ -30,7 +43,7 @@ class Game:
         self.blood = []
         self.dropped_swords = []
 
-        self.restart()
+        self.open_menu()
 
 
     def restart(self):
@@ -44,9 +57,129 @@ class Game:
 
         self.player = Merry(self.level.player_spawn)
 
+        if self.level_start_ammo is not None:
+            weapon = self.player.weapon
+            weapon.ammo, weapon.reserve_ammo = self.level_start_ammo
+
         self.create_level_entities()
 
+        self.kills = 0
+
         self.game_over = False
+        self.level_end = None
+        self.in_menu = False
+
+
+    def open_menu(self):
+        options = []
+
+        if self.saved_progress() is not None:
+            options.append(("Continue", self.continue_game))
+
+        options.append(("New game", self.new_game))
+        options.append(("Quit", self.quit))
+
+        self.menu.set_options(options)
+        self.in_menu = True
+
+
+    def quit(self):
+        self.running = False
+
+
+    @staticmethod
+    def saved_progress():
+        saved = load_save()
+
+        # A save pointing past the last level (levels were removed) is
+        # treated as no save.
+        if saved is None or saved[0] >= Map.level_count():
+            return None
+
+        return saved
+
+
+    def continue_game(self):
+        saved = self.saved_progress()
+
+        if saved is None:
+            self.new_game()
+            return
+
+        # Ammo Merry has at the start of the current level, as
+        # (magazine, reserve). Dying restarts the level with it.
+        self.current_level, self.level_start_ammo = saved
+
+        self.restart()
+
+
+    def new_game(self):
+        self.current_level = START_LEVEL
+
+        # None means a new magnum's default ammo.
+        self.level_start_ammo = None
+
+        self.restart()
+
+        weapon = self.player.weapon
+        self.level_start_ammo = (weapon.ammo, weapon.reserve_ammo)
+
+        self.save_progress()
+
+
+    @property
+    def on_last_level(self):
+        return self.current_level + 1 >= Map.level_count()
+
+
+    def end_level(self):
+        weapon = self.player.weapon
+
+        # Ammo for the next level. The save only changes when that level
+        # starts, so leaving to the menu from here continues this level.
+        self.exit_ammo = (weapon.ammo, weapon.reserve_ammo)
+
+        if self.on_last_level:
+            # No level after this one yet. Next launch starts a new game.
+            self.clear_progress()
+
+            self.level_end = LevelEndScreen(
+                "TO BE CONTINUED",
+                self.kills,
+                "R: play again    Esc: menu"
+            )
+            return
+
+        self.level_end = LevelEndScreen(
+            "LEVEL COMPLETE",
+            self.kills,
+            "Enter: continue    Esc: menu",
+            countdown=LEVEL_END_COUNTDOWN
+        )
+
+
+    def next_level(self):
+        self.level_start_ammo = self.exit_ammo
+        self.current_level += 1
+
+        self.restart()
+        self.save_progress()
+
+
+    def save_progress(self):
+        # Saves at the start of each level. A failed write must not stop
+        # the game: the player only loses the save.
+        try:
+            write_save(self.current_level, self.level_start_ammo)
+        except OSError as error:
+            print(f"Could not save the game: {error}")
+
+
+    def clear_progress(self):
+        try:
+            delete_save()
+        except OSError as error:
+            print(f"Could not delete the save: {error}")
 
 
     def create_level_entities(self):
@@ -65,6 +198,29 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
+            if self.in_menu:
+                action = self.menu.handle_event(event)
+
+                if action:
+                    action()
+
+                continue
+
+            # Leaving mid-level is safe: the save holds the level start.
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                self.open_menu()
+                continue
+
+            if self.level_end:
+                if event.type == pygame.KEYDOWN:
+                    if self.on_last_level:
+                        if event.key == pygame.K_r:
+                            self.new_game()
+                    elif event.key in CONTINUE_KEYS:
+                        self.next_level()
+
+                continue
 
             if self.game_over:
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
@@ -95,6 +251,13 @@ class Game:
 
     def update_enemies(self, dt):
         for enemy in self.enemies:
+            if not enemy.awake:
+                enemy.awake = enemy.notices(self.player)
+
+            if not enemy.awake:
+                enemy.idle(dt)
+                continue
+
             enemy.update(self.player, dt, self.level)
             enemy.attack(self.player, dt)
 
@@ -125,6 +288,7 @@ class Game:
                         return True
 
                 if enemy.rect.colliderect(test_rect):
+                    enemy.awake = True
                     enemy.take_damage(projectile.damage)
                     return True
 
@@ -150,6 +314,7 @@ class Game:
             self.dropped_swords.extend(enemy.pop_released_objects())
 
             self.enemies.remove(enemy)
+            self.kills += 1
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
@@ -160,6 +325,17 @@ class Game:
 
 
     def update(self, dt):
+        if self.in_menu:
+            return
+
+        if self.level_end:
+            self.level_end.update(dt)
+
+            if self.level_end.time_is_up:
+                self.next_level()
+
+            return
+
         if self.game_over:
             self.update_blood(dt)
             return
@@ -171,6 +347,10 @@ class Game:
         self.player.update(keys, self.level, dt)
         self.camera.update(self.player.rect, self.level.size)
         self.player.aim(self.camera, dt)
+
+        if self.level.reached_exit(self.player.rect):
+            self.end_level()
+            return
 
         self.update_ammo_pickups()
         self.update_enemies(dt)
@@ -200,22 +380,23 @@ class Game:
         self.screen.blit(surface, rect)
 
 
-    def draw_game_over(self):
+    def _draw_message(self, title, subtitle):
         overlay = pygame.Surface(self.screen.get_size())
         overlay.set_alpha(180)
         overlay.fill((0, 0, 0))
 
         self.screen.blit(overlay, (0, 0))
 
-        self._draw_centered_text("LOVE WINS", self.game_over_font, -30)
-        self._draw_centered_text(
-            "Press R to try again",
-            self.game_over_small_font,
-            40
-        )
+        self._draw_centered_text(title, self.game_over_font, -30)
+        self._draw_centered_text(subtitle, self.game_over_small_font, 40)
 
 
     def draw(self):
+        if self.in_menu:
+            self.menu.draw(self.screen)
+            pygame.display.flip()
+            return
+
         self.screen.fill(SKY_COLOR)
 
         self.level.draw(self.screen, self.camera)
@@ -234,8 +415,10 @@ class Game:
 
         self.hud.draw(self.screen, self.player)
 
-        if self.game_over:
-            self.draw_game_over()
+        if self.level_end:
+            self.level_end.draw(self.screen)
+        elif self.game_over:
+            self._draw_message("LOVE WINS", "R: try again    Esc: menu")
 
         pygame.display.flip()
 
