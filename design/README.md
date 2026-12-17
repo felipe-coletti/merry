@@ -226,6 +226,19 @@ placement should sustain the pace worked out in the adrenaline section.
 - **The game saves at the start of each level** and at the start of the
   final boss fight. Dying brings Merry back with the state of the latest
   save, ammo included.
+- **Every level ends at an exit, and the exit is always open.** Merry only
+  has to get her feet on it; she never has to clear the level first
+  (pillar 3). The ammo she has when she reaches it carries over to the
+  next level, and dying restarts the level with that same ammo. For now
+  this lives only in memory: saving to a file is not done yet. After the
+  last level, a temporary end screen appears. Code: `exit_area` in
+  `maps/level.py`, `next_level` in `game.py`.
+- **Gates (planned, waiting for the pixel art):** a gate marks each exit
+  and each entrance. Exits stay open; the entrance closes behind Merry,
+  showing there is no way back. The boss arena entrance is the exception:
+  it stays open, so the player can go back for ammo, and closes only when
+  the fight starts. Until the art exists, the exit is drawn as a yellow
+  rectangle and there is no entrance gate.
 
 - **Level 1** (`maps/level_01.py`) is a **test arena**: with 3 butterflies
   and 1 angel, the bar never goes past about 25.
