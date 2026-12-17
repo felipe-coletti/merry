@@ -13,6 +13,7 @@ from settings import (
     START_LEVEL
 )
 from ui.hud import HUD
+from utils.save import delete_save, load_save, write_save
 
 
 class Game:
@@ -29,20 +30,14 @@ class Game:
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
 
-        self.current_level = START_LEVEL
-
-        # Ammo Merry has at the start of the current level, as
-        # (magazine, reserve). Dying restarts the level with it. None means
-        # a new magnum's default ammo.
-        self.level_start_ammo = None
-
         self.ammo_pickups = []
         self.projectiles = []
         self.enemies = []
         self.blood = []
         self.dropped_swords = []
 
-        self.restart()
+        # Until there is a menu, the game always continues from the save.
+        self.continue_game()
 
 
     def restart(self):
@@ -66,11 +61,32 @@ class Game:
         self.finished = False
 
 
+    def continue_game(self):
+        saved = load_save()
+
+        if saved is None or saved[0] >= Map.level_count():
+            self.new_game()
+            return
+
+        # Ammo Merry has at the start of the current level, as
+        # (magazine, reserve). Dying restarts the level with it.
+        self.current_level, self.level_start_ammo = saved
+
+        self.restart()
+
+
     def new_game(self):
         self.current_level = START_LEVEL
+
+        # None means a new magnum's default ammo.
         self.level_start_ammo = None
 
         self.restart()
+
+        weapon = self.player.weapon
+        self.level_start_ammo = (weapon.ammo, weapon.reserve_ammo)
+
+        self.save_progress()
 
 
     def next_level(self):
@@ -80,11 +96,29 @@ class Game:
         self.current_level += 1
 
         if self.current_level >= Map.level_count():
-            # No level after this one yet.
+            # No level after this one yet. Next launch starts a new game.
             self.finished = True
+            self.clear_progress()
             return
 
         self.restart()
+        self.save_progress()
+
+
+    def save_progress(self):
+        # Saves at the start of each level. A failed write must not stop
+        # the game: the player only loses the save.
+        try:
+            write_save(self.current_level, self.level_start_ammo)
+        except OSError as error:
+            print(f"Could not save the game: {error}")
+
+
+    def clear_progress(self):
+        try:
+            delete_save()
+        except OSError as error:
+            print(f"Could not delete the save: {error}")
 
 
     def create_level_entities(self):

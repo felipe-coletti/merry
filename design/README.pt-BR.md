@@ -229,10 +229,17 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
   Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
   munição com que ela chega à saída passa para a fase seguinte, e morrer
-  recomeça a fase com essa mesma munição. Por enquanto isso fica só na
-  memória: salvar em arquivo ainda não foi feito. Depois da última fase,
-  aparece uma tela de fim provisória. Código: `exit_area` em
+  recomeça a fase com essa mesma munição. Depois da última fase, aparece
+  uma tela de fim provisória. Código: `exit_area` em
   `maps/level.py`, `next_level` em `game.py`.
+- **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
+  usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
+  Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
+  pasta do jogo. Guarda a fase e a munição da Merry no começo dela, e é
+  gravado toda vez que uma fase começa. Abrir o jogo continua de onde o
+  jogador parou; não há escolha de fases. Terminar a última fase apaga o
+  save. Um arquivo ausente, estragado ou de outra versão conta como sem
+  save e começa um jogo novo. Código: `utils/save.py`.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
