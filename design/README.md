@@ -317,6 +317,10 @@ Oldest first. The commit shows where the decision was implemented.
 | Level 2: a start room that fills the bar, then corridors with small groups, a plaza and a final arena | Build momentum early and run to keep it (pillar 3) | `25f39e9` |
 | Aphrodite has 2500 health; dying restarts the fight; no ammo in the arena, the level before it is full of ammo | A long fight that demands mastery; preparing for it is part of the challenge | not implemented |
 | No checkpoints in any level; saves at the start of each level and of the boss fight restore Merry's state, ammo included; the player can only go back to the level before the boss, from its start | Fast, lethal levels end in a mastery fight; a failed attempt never leaves the next one without ammo | not implemented |
+| Every level ends at an always-open exit; the ammo Merry has there carries over and is restored when she dies | Leaving never requires stopping to clear the level (pillar 3); a failed attempt never costs ammo | `7a64f75` |
+| Level end screen in the death screen's style, with the kill total; a 5 s countdown that nothing pauses starts the next level | A pause to see what Merry did without breaking momentum; no "X of Y", so the exit never turns into clearing the level | `2784207` |
+| A single save file in the user's data folder, written at the start of each level; the game continues from where the player stopped, with no level select | Simple to keep and to reason about; a broken file only costs the save, never a crash | `6b63179` |
+| Gates mark exits and entrances; the entrance closes behind Merry, except at the boss arena, which closes when the fight starts | Show there is no way back, while still allowing the trip back for ammo before the boss | not implemented |
 
 ## Translations
 
