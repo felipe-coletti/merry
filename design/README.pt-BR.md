@@ -317,6 +317,10 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Nível 2: uma sala inicial que enche a barra, depois corredores com grupos pequenos, uma praça e uma arena final | Pegar embalo no começo e correr para mantê-lo (pilar 3) | `25f39e9` |
 | Afrodite tem 2500 de vida; morrer recomeça a luta; sem munição na arena, a fase anterior é cheia de munição | Uma luta longa que exige domínio; se preparar faz parte do desafio | não implementado |
 | Nenhuma fase tem pontos de retorno; saves no início de cada fase e da luta contra o chefe restauram o estado da Merry, munição incluída; o jogador só pode voltar para a fase anterior ao chefe, desde o início | Fases rápidas e letais terminam numa luta de domínio; uma tentativa fracassada nunca deixa a próxima sem munição | não implementado |
+| Toda fase termina numa saída sempre aberta; a munição que a Merry tem ali passa adiante e volta quando ela morre | Sair nunca exige parar para limpar a fase (pilar 3); uma tentativa fracassada nunca custa munição | `684b361` |
+| Tela de fim de fase no estilo da tela de morte, com o total de mortes; uma contagem de 5 s, que nada pausa, começa a próxima fase | Uma pausa para ver o que a Merry fez sem quebrar o embalo; sem "X de Y", para a saída nunca virar limpar a fase | `c1b0e01` |
+| Um arquivo de save só, na pasta de dados do usuário, gravado no começo de cada fase; o jogo continua de onde o jogador parou, sem escolha de fases | Simples de manter e de entender; um arquivo estragado só custa o save, nunca trava o jogo | `2dda340` |
+| Portões marcam saídas e entradas; a entrada se fecha atrás da Merry, exceto na arena do chefe, que se fecha quando a luta começa | Mostrar que não tem volta, mas ainda permitir voltar para buscar munição antes do chefe | não implementado |
 
 ## Traduções
 
