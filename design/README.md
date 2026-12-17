@@ -229,9 +229,17 @@ placement should sustain the pace worked out in the adrenaline section.
 - **Every level ends at an exit, and the exit is always open.** Merry only
   has to get her feet on it; she never has to clear the level first
   (pillar 3). The ammo she has when she reaches it carries over to the
-  next level, and dying restarts the level with that same ammo. After the
-  last level, a temporary end screen appears. Code: `exit_area` in
+  next level, and dying restarts the level with that same ammo. Code: `exit_area` in
   `maps/level.py`, `next_level` in `game.py`.
+- **Level end screen:** in the death screen's style, the level dimmed
+  behind centered text: a title, "You killed X creatures" and the keys
+  (Enter continues, Esc goes to the menu). Only the total, never "X of Y", so nobody goes back
+  to hunt the last creatures (pillar 3). A white bar along the bottom
+  counts down 5 s (`LEVEL_END_COUNTDOWN`) and starts the next level when
+  it runs out; nothing pauses it. After the last level the title is "TO
+  BE CONTINUED", there is no countdown and R starts a new game. The save
+  only changes when the next level starts, so going to the menu from
+  here continues the level just finished. Code: `ui/level_end.py`.
 - **Save file:** a single file, `save.json`, in the user's data folder
   (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
   macOS, `~/.local/share/merry` on Linux), never in the game folder. It

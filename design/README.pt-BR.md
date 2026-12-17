@@ -229,9 +229,17 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
   Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
   munição com que ela chega à saída passa para a fase seguinte, e morrer
-  recomeça a fase com essa mesma munição. Depois da última fase, aparece
-  uma tela de fim provisória. Código: `exit_area` em
+  recomeça a fase com essa mesma munição. Código: `exit_area` em
   `maps/level.py`, `next_level` em `game.py`.
+- **Tela de fim de fase:** no estilo da tela de morte, a fase escurecida
+  atrás de um texto centralizado: um título, "You killed X creatures" e
+  as teclas (Enter continua, Esc vai ao menu). Só o total, nunca "X de Y", para ninguém voltar para caçar as
+  últimas criaturas (pilar 3). Uma barra branca no rodapé conta 5 s
+  (`LEVEL_END_COUNTDOWN`) e começa a próxima fase quando acaba; nada a
+  pausa. Depois da última fase, o título é "TO BE CONTINUED", não há
+  contagem e R começa um jogo novo. O save só muda quando a próxima fase
+  começa, então ir ao menu daqui continua a fase que acabou de terminar.
+  Código: `ui/level_end.py`.
 - **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
