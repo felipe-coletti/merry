@@ -2,7 +2,7 @@ from itertools import pairwise
 
 import pygame
 
-from settings import OBSTACLE_COLOR
+from settings import EXIT_COLOR, OBSTACLE_COLOR
 from utils.assets import load_image
 
 
@@ -56,7 +56,8 @@ class Level:
         floor_areas,
         obstacles,
         enemies,
-        ammo
+        ammo,
+        exit_area
     ):
         self.size = size
         self.player_spawn = player_spawn
@@ -66,6 +67,10 @@ class Level:
 
         self.enemies = enemies
         self.ammo = ammo
+
+        # Reaching it ends the level. It is always open: the player never
+        # has to stop and clear the level to leave (pillar 3).
+        self.exit_area = exit_area
 
         self.bounds = pygame.Rect((0, 0), self.size)
 
@@ -123,8 +128,17 @@ class Level:
         return movement_rect.collidelist(self.obstacles) == -1
 
 
+    def reached_exit(self, rect):
+        # Same feet rule as the scenery: the exit counts once the feet are
+        # on it.
+        return self.exit_area.collidepoint(rect.midbottom)
+
+
     def draw(self, screen, camera):
         screen.blit(self.floor_surface, camera.apply(self.bounds))
+
+        # Placeholder until the gate pixel art exists.
+        pygame.draw.rect(screen, EXIT_COLOR, camera.apply(self.exit_area))
 
         for obstacle in self.obstacles:
             pygame.draw.rect(screen, OBSTACLE_COLOR, camera.apply(obstacle))

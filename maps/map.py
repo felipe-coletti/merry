@@ -12,3 +12,8 @@ class Map:
     @classmethod
     def get_level(cls, index):
         return cls.LEVELS[index]()
+
+
+    @classmethod
+    def level_count(cls):
+        return len(cls.LEVELS)

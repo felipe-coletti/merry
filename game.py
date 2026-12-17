@@ -31,6 +31,11 @@ class Game:
 
         self.current_level = START_LEVEL
 
+        # Ammo Merry has at the start of the current level, as
+        # (magazine, reserve). Dying restarts the level with it. None means
+        # a new magnum's default ammo.
+        self.level_start_ammo = None
+
         self.ammo_pickups = []
         self.projectiles = []
         self.enemies = []
@@ -51,9 +56,35 @@ class Game:
 
         self.player = Merry(self.level.player_spawn)
 
+        if self.level_start_ammo is not None:
+            weapon = self.player.weapon
+            weapon.ammo, weapon.reserve_ammo = self.level_start_ammo
+
         self.create_level_entities()
 
         self.game_over = False
+        self.finished = False
+
+
+    def new_game(self):
+        self.current_level = START_LEVEL
+        self.level_start_ammo = None
+
+        self.restart()
+
+
+    def next_level(self):
+        weapon = self.player.weapon
+        self.level_start_ammo = (weapon.ammo, weapon.reserve_ammo)
+
+        self.current_level += 1
+
+        if self.current_level >= Map.level_count():
+            # No level after this one yet.
+            self.finished = True
+            return
+
+        self.restart()
 
 
     def create_level_entities(self):
@@ -72,6 +103,12 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
+            if self.finished:
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                    self.new_game()
+
+                continue
 
             if self.game_over:
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
@@ -175,6 +212,9 @@ class Game:
 
 
     def update(self, dt):
+        if self.finished:
+            return
+
         if self.game_over:
             self.update_blood(dt)
             return
@@ -186,6 +226,10 @@ class Game:
         self.player.update(keys, self.level, dt)
         self.camera.update(self.player.rect, self.level.size)
         self.player.aim(self.camera, dt)
+
+        if self.level.reached_exit(self.player.rect):
+            self.next_level()
+            return
 
         self.update_ammo_pickups()
         self.update_enemies(dt)
@@ -215,19 +259,15 @@ class Game:
         self.screen.blit(surface, rect)
 
 
-    def draw_game_over(self):
+    def _draw_message(self, title, subtitle):
         overlay = pygame.Surface(self.screen.get_size())
         overlay.set_alpha(180)
         overlay.fill((0, 0, 0))
 
         self.screen.blit(overlay, (0, 0))
 
-        self._draw_centered_text("LOVE WINS", self.game_over_font, -30)
-        self._draw_centered_text(
-            "Press R to try again",
-            self.game_over_small_font,
-            40
-        )
+        self._draw_centered_text(title, self.game_over_font, -30)
+        self._draw_centered_text(subtitle, self.game_over_small_font, 40)
 
 
     def draw(self):
@@ -249,8 +289,10 @@ class Game:
 
         self.hud.draw(self.screen, self.player)
 
-        if self.game_over:
-            self.draw_game_over()
+        if self.finished:
+            self._draw_message("TO BE CONTINUED", "Press R to play again")
+        elif self.game_over:
+            self._draw_message("LOVE WINS", "Press R to try again")
 
         pygame.display.flip()
 

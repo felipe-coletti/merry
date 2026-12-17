@@ -34,5 +34,7 @@ class Level01(Level):
             ammo=[
                 (MagnumAmmo, (100, 100)),
                 (MagnumAmmo, (1000, 400)),
-            ]
+            ],
+
+            exit_area=pygame.Rect(1300, 330, 100, 140)
         )

@@ -226,6 +226,19 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **O jogo salva no início de cada fase** e no início da luta contra o
   chefe final. Ao morrer, a Merry volta com o estado do último save,
   munição incluída.
+- **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
+  Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
+  munição com que ela chega à saída passa para a fase seguinte, e morrer
+  recomeça a fase com essa mesma munição. Por enquanto isso fica só na
+  memória: salvar em arquivo ainda não foi feito. Depois da última fase,
+  aparece uma tela de fim provisória. Código: `exit_area` em
+  `maps/level.py`, `next_level` em `game.py`.
+- **Portões (planejado, aguardando a pixel art):** um portão marca cada
+  saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
+  da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
+  chefe: ela fica aberta, para o jogador poder voltar e buscar munição, e
+  só se fecha quando a luta começa. Enquanto a arte não existe, a saída é
+  desenhada como um retângulo amarelo e não há portão de entrada.
 
 - O **nível 1** (`maps/level_01.py`) é uma **arena de teste**: com 3
   borboletas e 1 anjo, a barra não passa de cerca de 25.

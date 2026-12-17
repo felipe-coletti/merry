@@ -15,7 +15,8 @@ class Level02(Level):
     2. East corridor: small groups, one fight every 400 px or so.
     3. Plaza: an angel and four butterflies, with pillars for cover.
     4. South and west corridors: more small groups.
-    5. Final arena: an angel surrounded by butterflies.
+    5. Final arena: an angel surrounded by butterflies, with the exit on
+       its west wall.
 
     Ammo is placed along the route, about one box every four kills.
     '''
@@ -128,5 +129,8 @@ class Level02(Level):
                 (MagnumAmmo, (2450, 2200)),
                 (MagnumAmmo, (1400, 2150)),
                 (MagnumAmmo, (400, 2150)),
-            ]
+            ],
+
+            # West wall of the final arena, north of the last ammo box.
+            exit_area=pygame.Rect(300, 1920, 100, 140)
         )
