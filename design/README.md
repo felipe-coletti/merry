@@ -229,10 +229,17 @@ placement should sustain the pace worked out in the adrenaline section.
 - **Every level ends at an exit, and the exit is always open.** Merry only
   has to get her feet on it; she never has to clear the level first
   (pillar 3). The ammo she has when she reaches it carries over to the
-  next level, and dying restarts the level with that same ammo. For now
-  this lives only in memory: saving to a file is not done yet. After the
+  next level, and dying restarts the level with that same ammo. After the
   last level, a temporary end screen appears. Code: `exit_area` in
   `maps/level.py`, `next_level` in `game.py`.
+- **Save file:** a single file, `save.json`, in the user's data folder
+  (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
+  macOS, `~/.local/share/merry` on Linux), never in the game folder. It
+  holds the level and Merry's ammo at its start, and is written each time
+  a level starts. Launching the game continues from it; there is no level
+  select. Finishing the last level deletes it. A missing, broken or
+  older-version file counts as no save and starts a new game. Code:
+  `utils/save.py`.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
