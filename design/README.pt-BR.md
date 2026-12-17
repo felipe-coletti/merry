@@ -236,10 +236,17 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
   pasta do jogo. Guarda a fase e a munição da Merry no começo dela, e é
-  gravado toda vez que uma fase começa. Abrir o jogo continua de onde o
-  jogador parou; não há escolha de fases. Terminar a última fase apaga o
+  gravado toda vez que uma fase começa. A opção Continue do menu carrega
+  o save; não há escolha de fases. Terminar a última fase apaga o
   save. Um arquivo ausente, estragado ou de outra versão conta como sem
   save e começa um jogo novo. Código: `utils/save.py`.
+- **Menu:** fundo preto, com o título e as opções à esquerda. A opção
+  selecionada fica branca, como o título; as outras ficam com opacidade
+  menor. Título e opções formam um bloco centralizado na vertical, a 80 px
+  da borda esquerda. Continue (só quando existe save), New game e Quit. Setas ou W/S e Enter, ou o mouse. New game
+  sobrescreve o save sem perguntar. Esc durante uma fase volta ao menu;
+  só se perde a tentativa atual, já que o save guarda o começo da fase.
+  Código: `ui/menu.py`.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do

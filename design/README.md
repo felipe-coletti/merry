@@ -236,10 +236,17 @@ placement should sustain the pace worked out in the adrenaline section.
   (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
   macOS, `~/.local/share/merry` on Linux), never in the game folder. It
   holds the level and Merry's ammo at its start, and is written each time
-  a level starts. Launching the game continues from it; there is no level
+  a level starts. The menu's Continue loads it; there is no level
   select. Finishing the last level deletes it. A missing, broken or
   older-version file counts as no save and starts a new game. Code:
   `utils/save.py`.
+- **Menu:** black background, with the title and the options on the
+  left. The selected option is white, like the title; the others are
+  dimmed. Title and options form one block, centered vertically, 80 px
+  from the left edge. Continue (only when there is a save), New game and Quit. Arrows or W/S and Enter, or
+  the mouse. New game overwrites the save without asking. Esc during a
+  level goes back to the menu; nothing is lost beyond the current
+  attempt, since the save holds the level start. Code: `ui/menu.py`.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
