@@ -13,6 +13,7 @@ from settings import (
     START_LEVEL
 )
 from ui.hud import HUD
+from ui.menu import Menu
 from utils.save import delete_save, load_save, write_save
 
 
@@ -26,6 +27,7 @@ class Game:
 
         self.camera = Camera(self.screen.get_size())
         self.hud = HUD()
+        self.menu = Menu(SCREEN_TITLE, self.screen.get_height())
 
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
@@ -36,8 +38,7 @@ class Game:
         self.blood = []
         self.dropped_swords = []
 
-        # Until there is a menu, the game always continues from the save.
-        self.continue_game()
+        self.open_menu()
 
 
     def restart(self):
@@ -59,12 +60,42 @@ class Game:
 
         self.game_over = False
         self.finished = False
+        self.in_menu = False
+
+
+    def open_menu(self):
+        options = []
+
+        if self.saved_progress() is not None:
+            options.append(("Continue", self.continue_game))
+
+        options.append(("New game", self.new_game))
+        options.append(("Quit", self.quit))
+
+        self.menu.set_options(options)
+        self.in_menu = True
+
+
+    def quit(self):
+        self.running = False
+
+
+    @staticmethod
+    def saved_progress():
+        saved = load_save()
+
+        # A save pointing past the last level (levels were removed) is
+        # treated as no save.
+        if saved is None or saved[0] >= Map.level_count():
+            return None
+
+        return saved
 
 
     def continue_game(self):
-        saved = load_save()
+        saved = self.saved_progress()
 
-        if saved is None or saved[0] >= Map.level_count():
+        if saved is None:
             self.new_game()
             return
 
@@ -137,6 +168,19 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
+            if self.in_menu:
+                action = self.menu.handle_event(event)
+
+                if action:
+                    action()
+
+                continue
+
+            # Leaving mid-level is safe: the save holds the level start.
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                self.open_menu()
+                continue
 
             if self.finished:
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
@@ -246,7 +290,7 @@ class Game:
 
 
     def update(self, dt):
-        if self.finished:
+        if self.in_menu or self.finished:
             return
 
         if self.game_over:
@@ -305,6 +349,11 @@ class Game:
 
 
     def draw(self):
+        if self.in_menu:
+            self.menu.draw(self.screen)
+            pygame.display.flip()
+            return
+
         self.screen.fill(SKY_COLOR)
 
         self.level.draw(self.screen, self.camera)
@@ -324,9 +373,12 @@ class Game:
         self.hud.draw(self.screen, self.player)
 
         if self.finished:
-            self._draw_message("TO BE CONTINUED", "Press R to play again")
+            self._draw_message(
+                "TO BE CONTINUED",
+                "R: play again    Esc: menu"
+            )
         elif self.game_over:
-            self._draw_message("LOVE WINS", "Press R to try again")
+            self._draw_message("LOVE WINS", "R: try again    Esc: menu")
 
         pygame.display.flip()
 
