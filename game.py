@@ -6,6 +6,7 @@ from graphics.camera import Camera
 from maps.map import Map
 from settings import (
     FPS,
+    LEVEL_END_COUNTDOWN,
     MAX_DT,
     SCREEN_SIZE,
     SCREEN_TITLE,
@@ -13,8 +14,12 @@ from settings import (
     START_LEVEL
 )
 from ui.hud import HUD
+from ui.level_end import LevelEndScreen
 from ui.menu import Menu
 from utils.save import delete_save, load_save, write_save
+
+
+CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
 
 class Game:
@@ -58,8 +63,10 @@ class Game:
 
         self.create_level_entities()
 
+        self.kills = 0
+
         self.game_over = False
-        self.finished = False
+        self.level_end = None
         self.in_menu = False
 
 
@@ -120,17 +127,40 @@ class Game:
         self.save_progress()
 
 
-    def next_level(self):
+    @property
+    def on_last_level(self):
+        return self.current_level + 1 >= Map.level_count()
+
+
+    def end_level(self):
         weapon = self.player.weapon
-        self.level_start_ammo = (weapon.ammo, weapon.reserve_ammo)
 
-        self.current_level += 1
+        # Ammo for the next level. The save only changes when that level
+        # starts, so leaving to the menu from here continues this level.
+        self.exit_ammo = (weapon.ammo, weapon.reserve_ammo)
 
-        if self.current_level >= Map.level_count():
+        if self.on_last_level:
             # No level after this one yet. Next launch starts a new game.
-            self.finished = True
             self.clear_progress()
+
+            self.level_end = LevelEndScreen(
+                "TO BE CONTINUED",
+                self.kills,
+                "R: play again    Esc: menu"
+            )
             return
+
+        self.level_end = LevelEndScreen(
+            "LEVEL COMPLETE",
+            self.kills,
+            "Enter: continue    Esc: menu",
+            countdown=LEVEL_END_COUNTDOWN
+        )
+
+
+    def next_level(self):
+        self.level_start_ammo = self.exit_ammo
+        self.current_level += 1
 
         self.restart()
         self.save_progress()
@@ -182,9 +212,13 @@ class Game:
                 self.open_menu()
                 continue
 
-            if self.finished:
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-                    self.new_game()
+            if self.level_end:
+                if event.type == pygame.KEYDOWN:
+                    if self.on_last_level:
+                        if event.key == pygame.K_r:
+                            self.new_game()
+                    elif event.key in CONTINUE_KEYS:
+                        self.next_level()
 
                 continue
 
@@ -280,6 +314,7 @@ class Game:
             self.dropped_swords.extend(enemy.pop_released_objects())
 
             self.enemies.remove(enemy)
+            self.kills += 1
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
@@ -290,7 +325,15 @@ class Game:
 
 
     def update(self, dt):
-        if self.in_menu or self.finished:
+        if self.in_menu:
+            return
+
+        if self.level_end:
+            self.level_end.update(dt)
+
+            if self.level_end.time_is_up:
+                self.next_level()
+
             return
 
         if self.game_over:
@@ -306,7 +349,7 @@ class Game:
         self.player.aim(self.camera, dt)
 
         if self.level.reached_exit(self.player.rect):
-            self.next_level()
+            self.end_level()
             return
 
         self.update_ammo_pickups()
@@ -372,11 +415,8 @@ class Game:
 
         self.hud.draw(self.screen, self.player)
 
-        if self.finished:
-            self._draw_message(
-                "TO BE CONTINUED",
-                "R: play again    Esc: menu"
-            )
+        if self.level_end:
+            self.level_end.draw(self.screen)
         elif self.game_over:
             self._draw_message("LOVE WINS", "R: try again    Esc: menu")
 

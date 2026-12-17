@@ -13,6 +13,9 @@ FPS = 60
 # Index in `Map.LEVELS` of the level the game starts on.
 START_LEVEL = 1
 
+# Seconds the level end screen waits before starting the next level.
+LEVEL_END_COUNTDOWN = 5
+
 # Upper limit for dt (in seconds) to avoid huge jumps when the game
 # stalls for a moment (e.g. while dragging the window).
 MAX_DT = 0.05
