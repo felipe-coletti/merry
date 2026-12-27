@@ -19,6 +19,7 @@ from settings import (
     SKY_COLOR,
     START_LEVEL
 )
+from ui.canvas import Canvas, Font, set_scale, to_units
 from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
@@ -47,23 +48,17 @@ class Game:
         self.settings = load_settings()
         set_language(self.settings["language"])
 
-        # SCALED: the game is always drawn at SCREEN_SIZE and scaled to the
-        # window or the screen, mouse included, so a bigger window or
-        # fullscreen shows the same game, only larger.
-        self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED)
-        self.window = pygame.Window.from_display_module()
+        self.menu = Menu(SCREEN_TITLE, SCREEN_SIZE)
         pygame.display.set_caption(SCREEN_TITLE)
         self.apply_display()
 
         self.clock = pygame.time.Clock()
         self.running = True
 
-        self.camera = Camera(self.screen.get_size())
         self.hud = HUD()
-        self.menu = Menu(SCREEN_TITLE, self.screen.get_size())
 
-        self.game_over_font = pygame.font.Font(None, 72)
-        self.game_over_small_font = pygame.font.Font(None, 32)
+        self.game_over_font = Font(72)
+        self.game_over_small_font = Font(32)
 
         self.ammo_pickups = []
         self.projectiles = []
@@ -208,15 +203,33 @@ class Game:
 
 
     def apply_display(self):
-        if self.settings["fullscreen"]:
-            # The desktop's own resolution: no change of video mode, and
-            # the game is scaled to fit, with bars where the shape differs.
-            self.window.set_fullscreen(desktop=True)
-            return
+        '''
+        Opens the window, or fullscreen at the screen's own resolution, and
+        sizes the game to it.
 
-        self.window.set_windowed()
-        self.window.size = self.window_size()
-        self.window.position = pygame.WINDOWPOS_CENTERED
+        The world is drawn on self.screen, always SCREEN_HEIGHT tall, and
+        enlarged to the display: its pixel art stays pixel art. On a screen
+        wider than 4:3 it is wider too, so fullscreen has no bars and shows
+        more of the level to the sides, never less. The interface is drawn
+        on self.canvas at the display's real resolution, so text is sharp.
+        '''
+        if self.settings["fullscreen"]:
+            self.display = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        else:
+            self.display = pygame.display.set_mode(self.window_size())
+            pygame.Window.from_display_module().position = (
+                pygame.WINDOWPOS_CENTERED
+            )
+
+        width, height = self.display.get_size()
+        world_size = (round(SCREEN_SIZE[1] * width / height), SCREEN_SIZE[1])
+
+        set_scale(height / SCREEN_SIZE[1])
+
+        self.screen = pygame.Surface(world_size)
+        self.canvas = Canvas(self.display)
+        self.camera = Camera(world_size)
+        self.menu.resize(world_size)
 
 
     def change_setting(self, key, value):
@@ -447,6 +460,14 @@ class Game:
                 self.running = False
 
             if self.in_menu:
+                # The menu is laid out in units, like everything drawn on
+                # the canvas.
+                if hasattr(event, "pos"):
+                    event = pygame.event.Event(
+                        event.type,
+                        {**event.dict, "pos": to_units(event.pos)}
+                    )
+
                 action = self.menu.handle_event(event)
 
                 if action:
@@ -708,22 +729,14 @@ class Game:
     def _draw_centered_text(self, text, font, offset_y):
         surface = font.render(text, True, (255, 255, 255))
 
-        rect = surface.get_rect(
-            center=(
-                self.screen.get_width() // 2,
-                self.screen.get_height() // 2 + offset_y
-            )
-        )
-
-        self.screen.blit(surface, rect)
+        self.canvas.blit(surface, (
+            (self.canvas.get_width() - surface.get_width()) / 2,
+            (self.canvas.get_height() - surface.get_height()) / 2 + offset_y
+        ))
 
 
     def _draw_message(self, title, subtitle):
-        overlay = pygame.Surface(self.screen.get_size())
-        overlay.set_alpha(180)
-        overlay.fill((0, 0, 0))
-
-        self.screen.blit(overlay, (0, 0))
+        self.canvas.fill((0, 0, 0), alpha=180)
 
         self._draw_centered_text(title, self.game_over_font, -30)
         self._draw_centered_text(subtitle, self.game_over_small_font, 40)
@@ -731,7 +744,7 @@ class Game:
 
     def draw(self):
         if self.in_menu:
-            self.menu.draw(self.screen)
+            self.menu.draw(self.canvas)
             pygame.display.flip()
             return
 
@@ -753,11 +766,19 @@ class Game:
         for drawable in drawables:
             drawable.draw(self.screen, self.camera)
 
-        self.hud.draw(self.screen, self.player)
-        self.dialogue.draw(self.screen)
+        # The world, enlarged to the display; the interface goes on top,
+        # at the display's own resolution.
+        pygame.transform.scale(
+            self.screen,
+            self.display.get_size(),
+            self.display
+        )
+
+        self.hud.draw(self.canvas, self.player)
+        self.dialogue.draw(self.canvas)
 
         if self.level_end:
-            self.level_end.draw(self.screen)
+            self.level_end.draw(self.canvas)
         elif self.game_over:
             self._draw_message(
                 tr("LOVE WINS"),

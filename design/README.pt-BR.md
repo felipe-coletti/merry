@@ -330,10 +330,15 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   tela do jogador, escondido na tela cheia), Volume (de 0 a 100%, de 10
   em 10, tocando um tiro para o jogador ouvir) e Language (idioma). As setas para os lados
   (ou A/D) mudam o valor e param nas pontas; Enter ou um clique avança e
-  recomeça depois do último. Esc ou Back volta ao menu. O jogo é sempre
-  desenhado em 800 × 600 e ampliado, então todo tamanho mostra o mesmo
-  jogo; a tela cheia mantém a resolução da tela e põe faixas onde o
-  formato difere. Há um só volume, já que não há música. Fica em
+  recomeça depois do último. Esc ou Back volta ao menu. O mundo é
+  desenhado com 600 de altura e ampliado, então a pixel art continua
+  pixel art; a interface é desenhada na resolução real da tela, então o
+  texto fica nítido em qualquer tamanho. A janela é 4:3 e mostra os mesmos
+  800 × 600 da fase em todo tamanho. A tela cheia usa a resolução da
+  própria tela, sem faixas: numa tela mais larga, a visão mantém a
+  altura e se alarga (cerca de 1067 de largura em 16:9), então mostra
+  mais da fase dos lados, nunca menos. Há um só volume, já que não há
+  música. Fica em
   `settings.json`, ao lado do save, e nunca é apagado.
 - **Idiomas:** inglês, português e espanhol, cada um listado no próprio
   idioma. A primeira vez que o jogo abre, usa o idioma do computador, se
@@ -457,6 +462,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `d95c10a` |
 | Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
 | Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
+| A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `DISPLAY_COMMIT` |
 
 ## Traduções
 

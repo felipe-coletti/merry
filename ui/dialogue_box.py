@@ -1,5 +1,7 @@
 import pygame
 
+from ui.canvas import Font
+
 
 class DialogueBox:
     '''
@@ -38,8 +40,8 @@ class DialogueBox:
 
 
     def __init__(self):
-        self.name_font = pygame.font.Font(None, self.NAME_SIZE)
-        self.text_font = pygame.font.Font(None, self.TEXT_SIZE)
+        self.name_font = Font(self.NAME_SIZE)
+        self.text_font = Font(self.TEXT_SIZE)
 
         # Lines still to show, as (speaker, text, seconds); the first is
         # on screen. ids holds, for each, the id of the lines it belongs
@@ -185,10 +187,7 @@ class DialogueBox:
         )
         box.bottom = screen.get_height() - self.MARGIN
 
-        background = pygame.Surface(box.size)
-        background.set_alpha(self.BOX_ALPHA)
-        background.fill(self.BOX_COLOR)
-        screen.blit(background, box)
+        screen.fill(self.BOX_COLOR, box, alpha=self.BOX_ALPHA)
 
         x = box.left + self.PADDING
         y = box.top + self.PADDING

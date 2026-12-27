@@ -330,9 +330,13 @@ placement should sustain the pace worked out in the adrenaline section.
   playing a shot so the player hears it) and Language. The left and right arrows (or
   A/D) change a value and stop at the ends; Enter or a click moves it
   forward and starts over past the last one. Esc or Back returns to the
-  menu. The game is always drawn at 800 × 600 and scaled, so every size
-  shows the same game; fullscreen keeps the screen's resolution and adds
-  bars where the shape differs. There is one volume, since there is no
+  menu. The world is drawn 600 tall and enlarged, so its pixel art stays
+  pixel art; the interface is drawn at the screen's real resolution, so
+  text is sharp at any size. A window is 4:3 and shows the same 800 ×
+  600 of the level at every size. Fullscreen uses the screen's own
+  resolution with no bars: on a wider screen the view keeps its height
+  and widens (about 1067 across on 16:9), so it shows more of the level
+  to the sides, never less. There is one volume, since there is no
   music. Kept in
   `settings.json`, next to the save, and never reset.
 - **Languages:** English, Portuguese and Spanish, each listed in its own
@@ -455,6 +459,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `d95c10a` |
 | Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
 | A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
+| Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `DISPLAY_COMMIT` |
 
 ## Translations
 

@@ -1,5 +1,4 @@
-import pygame
-
+from ui.canvas import Font
 from utils.i18n import tr
 
 
@@ -40,8 +39,8 @@ class LevelEndScreen:
         self.countdown = countdown
         self.time_left = countdown
 
-        self.title_font = pygame.font.Font(None, self.TITLE_SIZE)
-        self.text_font = pygame.font.Font(None, self.TEXT_SIZE)
+        self.title_font = Font(self.TITLE_SIZE)
+        self.text_font = Font(self.TEXT_SIZE)
 
 
     @property
@@ -63,11 +62,7 @@ class LevelEndScreen:
 
 
     def draw(self, screen):
-        overlay = pygame.Surface(screen.get_size())
-        overlay.set_alpha(self.OVERLAY_ALPHA)
-        overlay.fill(self.OVERLAY_COLOR)
-
-        screen.blit(overlay, (0, 0))
+        screen.fill(self.OVERLAY_COLOR, alpha=self.OVERLAY_ALPHA)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)
         kills = self.text_font.render(self.kill_text, True, self.TEXT_COLOR)
@@ -94,10 +89,15 @@ class LevelEndScreen:
             y += surface.get_height() + gap
 
         if self.countdown is not None:
-            width = round(screen.get_width() * self.time_left / self.countdown)
+            width = screen.get_width() * self.time_left / self.countdown
 
-            bar = pygame.Rect(0, 0, width, self.BAR_HEIGHT)
-            bar.bottom = screen.get_height()
-
-            pygame.draw.rect(screen, self.TEXT_COLOR, bar)
+            screen.fill(
+                self.TEXT_COLOR,
+                (
+                    0,
+                    screen.get_height() - self.BAR_HEIGHT,
+                    width,
+                    self.BAR_HEIGHT
+                )
+            )
 

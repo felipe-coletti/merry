@@ -1,6 +1,7 @@
 import pygame
 
 from entities.projectiles.projectile import Projectile
+from ui.canvas import to_units
 from utils.assets import load_image
 
 
@@ -149,7 +150,8 @@ class Weapon:
 
     def update(self, owner_center, camera_position, dt):
         mouse_position = (
-            pygame.Vector2(pygame.mouse.get_pos()) + camera_position
+            pygame.Vector2(to_units(pygame.mouse.get_pos()))
+            + camera_position
         )
 
         direction = mouse_position - owner_center
