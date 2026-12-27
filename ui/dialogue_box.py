@@ -1,0 +1,179 @@
+import pygame
+
+
+class DialogueBox:
+    '''
+    Lines, one at a time, in a box along the bottom of the screen, with the
+    name of who speaks above the text.
+
+    The text is typed in, a letter at a time, with short pauses after
+    punctuation, so "..." comes one dot at a time. A line's time on screen
+    only starts once it is fully typed, so typing never cuts into reading.
+
+    The box always has room for at least two lines of text and grows when
+    a line wraps into more. It never pauses the game: each line stays for
+    its time and then the next one comes, while the level goes on.
+    '''
+    TEXT_COLOR = (255, 255, 255)
+    BOX_COLOR = (0, 0, 0)
+    BOX_ALPHA = 200
+
+    # Opacity of the speaker's name (0 to 255), so the line reads first.
+    NAME_ALPHA = 160
+
+    NAME_SIZE = 26
+    TEXT_SIZE = 32
+
+    MIN_TEXT_LINES = 2
+
+    MARGIN = 20
+    PADDING = 16
+    NAME_GAP = 6
+
+    # Typing speed, in letters per second.
+    LETTERS_PER_SECOND = 40
+
+    # Extra seconds after a letter, to read like a voice pausing.
+    PAUSES = {".": 0.3, "!": 0.3, "?": 0.3, ",": 0.15}
+
+
+    def __init__(self):
+        self.name_font = pygame.font.Font(None, self.NAME_SIZE)
+        self.text_font = pygame.font.Font(None, self.TEXT_SIZE)
+
+        # Lines still to show, as (speaker, text, seconds); the first is
+        # on screen.
+        self.queue = []
+
+        # Seconds since the line on screen started, and when each of its
+        # letters appears.
+        self.elapsed = 0
+        self.letter_times = []
+
+
+    @property
+    def active(self):
+        return bool(self.queue)
+
+
+    def say(self, lines):
+        was_idle = not self.queue
+
+        self.queue.extend(lines)
+
+        if was_idle:
+            self._start_line()
+
+
+    def clear(self):
+        self.queue.clear()
+
+
+    def _start_line(self):
+        self.elapsed = 0
+        self.letter_times = []
+
+        time = 0
+
+        for letter in self.queue[0][1]:
+            time += 1 / self.LETTERS_PER_SECOND
+            self.letter_times.append(time)
+            time += self.PAUSES.get(letter, 0)
+
+
+    @property
+    def typed_time(self):
+        # When the last letter appears; the line's own time starts then.
+        return self.letter_times[-1] if self.letter_times else 0
+
+
+    @property
+    def visible_letters(self):
+        return sum(1 for time in self.letter_times if time <= self.elapsed)
+
+
+    def update(self, dt):
+        if not self.queue:
+            return
+
+        self.elapsed += dt
+
+        if self.elapsed >= self.typed_time + self.queue[0][2]:
+            self.queue.pop(0)
+
+            if self.queue:
+                self._start_line()
+
+
+    def _wrap(self, text, width):
+        # Breaks the text into lines that fit, at spaces.
+        lines = []
+        current = ""
+
+        for word in text.split():
+            candidate = f"{current} {word}" if current else word
+
+            if current and self.text_font.size(candidate)[0] > width:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+
+        lines.append(current)
+
+        return lines
+
+
+    def draw(self, screen):
+        if not self.queue:
+            return
+
+        speaker, text, _ = self.queue[0]
+
+        box_width = screen.get_width() - 2 * self.MARGIN
+        text_lines = self._wrap(text, box_width - 2 * self.PADDING)
+
+        line_height = self.text_font.get_linesize()
+        text_height = line_height * max(len(text_lines), self.MIN_TEXT_LINES)
+
+        box = pygame.Rect(
+            self.MARGIN,
+            0,
+            box_width,
+            self.PADDING
+            + self.name_font.get_height()
+            + self.NAME_GAP
+            + text_height
+            + self.PADDING
+        )
+        box.bottom = screen.get_height() - self.MARGIN
+
+        background = pygame.Surface(box.size)
+        background.set_alpha(self.BOX_ALPHA)
+        background.fill(self.BOX_COLOR)
+        screen.blit(background, box)
+
+        x = box.left + self.PADDING
+        y = box.top + self.PADDING
+
+        name = self.name_font.render(speaker, True, self.TEXT_COLOR)
+        name.set_alpha(self.NAME_ALPHA)
+        screen.blit(name, (x, y))
+        y += name.get_height() + self.NAME_GAP
+
+        # The whole text is wrapped first, so a word being typed never
+        # jumps to the next line.
+        letters_left = self.visible_letters
+
+        for line in text_lines:
+            shown = line[:letters_left]
+
+            if shown:
+                screen.blit(
+                    self.text_font.render(shown, True, self.TEXT_COLOR),
+                    (x, y)
+                )
+
+            # The space the wrap removed between lines was also typed.
+            letters_left = max(0, letters_left - len(line) - 1)
+            y += line_height

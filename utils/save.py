@@ -2,8 +2,10 @@
 Files kept in the user's data folder, outside the game folder, so they
 are never committed and survive game updates. Both are JSON.
 
-- save.json: the progress, the level Merry is on and her ammo at its
-  start. Deleted when the game is finished.
+- save.json: the progress of one playthrough: the level Merry is on, her
+  ammo at its start and which of her lines were already said (each is
+  said once per playthrough). Replaced on New game, deleted when the game
+  is finished.
 - unlocks.json: what finishing the game unlocks. Kept when the game ends
   and on New game.
 '''
@@ -63,9 +65,10 @@ def _is_count(value):
 
 def load_save():
     '''
-    Returns (level, (magazine, reserve)), or None when there is no usable
-    save: missing, unreadable, from another version or malformed. A bad
-    file is treated as no save instead of crashing the game.
+    Returns (level, (magazine, reserve), lines said), or None when there
+    is no usable save: missing, unreadable, from another version or
+    malformed. A bad file is treated as no save instead of crashing the
+    game.
     '''
     try:
         data = json.loads(save_path().read_text(encoding="utf-8"))
@@ -76,22 +79,31 @@ def load_save():
         level = data["level"]
         magazine = data["ammo"]["magazine"]
         reserve = data["ammo"]["reserve"]
+
+        # Saves from before lines were tracked have none said.
+        said = data.get("lines_said", [])
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         return None
 
     if not all(_is_count(value) for value in (level, magazine, reserve)):
         return None
 
-    return level, (magazine, reserve)
+    if not isinstance(said, list):
+        said = []
+
+    lines = {line for line in said if isinstance(line, str)}
+
+    return level, (magazine, reserve), lines
 
 
-def write_save(level, ammo):
+def write_save(level, ammo, lines_said):
     magazine, reserve = ammo
 
     _write_json(save_path(), {
         "version": SAVE_VERSION,
         "level": level,
         "ammo": {"magazine": magazine, "reserve": reserve},
+        "lines_said": sorted(lines_said),
     })
 
 
@@ -99,25 +111,31 @@ def delete_save():
     save_path().unlink(missing_ok=True)
 
 
-def observer_unlocked():
-    '''
-    True once the game has been finished. A missing or broken file counts
-    as nothing unlocked.
-    '''
+def _load_unlocks():
+    # A missing or broken file counts as nothing unlocked.
     try:
         data = json.loads(unlocks_path().read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return False
+        return {}
 
-    return (
-        isinstance(data, dict)
-        and data.get("version") == UNLOCKS_VERSION
-        and data.get("observer") is True
-    )
+    if not isinstance(data, dict) or data.get("version") != UNLOCKS_VERSION:
+        return {}
+
+    return data
+
+
+def _write_unlocks(data):
+    _write_json(unlocks_path(), {**data, "version": UNLOCKS_VERSION})
+
+
+def observer_unlocked():
+    '''True once the game has been finished.'''
+    return _load_unlocks().get("observer") is True
 
 
 def unlock_observer():
-    _write_json(unlocks_path(), {
-        "version": UNLOCKS_VERSION,
-        "observer": True,
-    })
+    data = _load_unlocks()
+    data["observer"] = True
+
+    _write_unlocks(data)
+

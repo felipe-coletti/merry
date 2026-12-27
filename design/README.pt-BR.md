@@ -234,8 +234,17 @@ Apenas está ali.
   olhos, e não pisca.
 - **Com o tempo,** ela talvez se acostume com a companhia dele,
   justamente porque ele não parece querer nada dela.
-- **A Merry fala com ele, com legendas,** no meio das primeiras fases
-  em que ele aparece, enquanto a fase continua. Ele nunca responde.
+- **A Merry fala com ele, com legendas,** enquanto a fase continua. Ele
+  nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
+  por jogo: morrer ou usar Continue não a repete, New game repete. A
+  caixa no rodapé da tela mostra quem fala acima do texto, tem espaço
+  para pelo menos duas linhas de texto e nunca pausa o jogo. O texto é
+  digitado, 40 letras por segundo, com pausas curtas depois da
+  pontuação, então "..." aparece um ponto de cada vez; o tempo da fala na
+  tela só começa quando ela termina de ser digitada, para a digitação
+  nunca roubar tempo de leitura.
+- **Primeira fala:** a primeira vez que o jogador atira nele. A bala
+  atravessa e, logo depois, a Merry diz "..." e então "What are you?".
 - **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,
   e aí a adrenalina cai como em qualquer outra parada: o jogo não pede
   essa pausa, só deixa que ela custe alguma coisa (pilar 1).
@@ -256,9 +265,14 @@ Apenas está ali.
 - **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
   do save. Ao contrário do save, ele é mantido quando o jogo termina e em
   New game. A partir daí, o Observer está em todas as fases.
-- **Ainda não está no código:** as tentativas da Merry de entendê-lo,
-  as falas dela com legenda e as cutscenes. Elas esperam as animações
-  dela, um sistema de legendas e os pontos em aberto abaixo.
+- **Falas no código:** a caixa fica em `ui/dialogue_box.py`; as falas,
+  por gatilho, ficam em `dialogue/lines.py`, em inglês, prontas para
+  receber traduções com os mesmos ids. Cada fala é (quem fala, texto,
+  segundos na tela). Quais falas já foram ditas fica no save, junto com
+  o jogo em andamento.
+- **Ainda não está no código:** as outras tentativas da Merry de
+  entendê-lo, as outras falas e as cutscenes. Elas esperam as animações
+  dela e os pontos em aberto abaixo.
 
 ## Level design
 
@@ -287,8 +301,9 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
-  pasta do jogo. Guarda a fase e a munição da Merry no começo dela, e é
-  gravado toda vez que uma fase começa. A opção Continue do menu carrega
+  pasta do jogo. Guarda a fase, a munição da Merry no começo dela e
+  quais falas já foram ditas, e é gravado toda vez que uma fase começa
+  ou uma fala é dita; New game o substitui. A opção Continue do menu carrega
   o save; não há escolha de fases. Terminar a última fase apaga o
   save. Um arquivo ausente, estragado ou de outra versão conta como sem
   save e começa um jogo novo. Código: `utils/save.py`.
@@ -327,6 +342,32 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
     desvia, então o dano foi ignorado. A dificuldade real, principalmente
     perto dos anjos, ainda precisa ser testada jogando.
 
+## Som
+
+- **Feito em código, sem música.** Todo som é sintetizado quando o jogo
+  abre (`audio/`), com as mesmas ondas e o mesmo ruído dos sons do
+  Humanity Simulator. Não há música: o silêncio em volta dos tiros é o
+  que dá peso a eles.
+- **O tiro é o som mais forte do jogo.** Ele é feito como um tiro de
+  verdade soa: o clique do cão, o estalo do ar, o estampido da boca do
+  cano (ruído em todas as frequências, que some em centésimos de
+  segundo), um corpo grave e abafado, alguns ecos nas paredes e uma
+  cauda longa e escura, e depois saturado, para bater o mais forte
+  possível sem estourar. Nenhum tom desliza nele: um tom que desliza
+  soa como laser.
+- **Os outros ficam bem abaixo dele:** o clique sem bala, o tambor
+  abrindo e fechando na recarga, as balas recolhidas, a bala acertando
+  uma criatura ou uma espada bloqueando, uma criatura morrendo, a Merry
+  sendo ferida e morrendo.
+- **A dor da Merry não é suavizada.** Ser ferida é um golpe na carne, um
+  respingo e um gemido abafado; morrer é um golpe mais pesado, um grito
+  cortado, sangue caindo no chão, um último fôlego gorgolejante e o corpo
+  caindo. O mundo da Merry é escancaradamente brutal, e os sons dela
+  dizem isso. O dano contínuo de um raio não tem som, para
+  não tocar a cada quadro.
+- **Ainda não está no código:** os sons dos próprios inimigos (asas, o
+  raio dos anjos) e um ajuste de volume.
+
 ## A confirmar
 
 Coisas mencionadas, mas ainda não definidas ou lembradas:
@@ -338,8 +379,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 - **Se a luta contra Afrodite tem fases de conjunto de ataques.**
 - **Retorno visual da adrenalina** além da barra no HUD.
 - **Observer:** como aparece que ela se acostumou (ideia: as
-  tentativas ficam mais raras até ela só parar ao lado dele); o que a
-  Merry diz e em quais fases.
+  tentativas ficam mais raras até ela só parar ao lado dele); as outras
+  falas da Merry e o gatilho de cada uma.
 
 ## Registro de decisões
 
@@ -379,6 +420,8 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
+| Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
+| Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
 
 ## Traduções
 

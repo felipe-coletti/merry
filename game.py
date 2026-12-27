@@ -2,6 +2,8 @@ from datetime import date
 
 import pygame
 
+from audio.sound import Audio
+from dialogue.lines import LINES
 from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
 from entities.characters.observer import Observer
@@ -17,6 +19,7 @@ from settings import (
     SKY_COLOR,
     START_LEVEL
 )
+from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
@@ -55,6 +58,12 @@ class Game:
 
         self.observer_unlocked = observer_unlocked()
 
+        self.dialogue = DialogueBox()
+        self.audio = Audio()
+
+        # Ids of the lines Merry already said in this playthrough.
+        self.lines_said = set()
+
         self.open_menu()
 
 
@@ -85,6 +94,8 @@ class Game:
             )
 
         self.kills = 0
+
+        self.dialogue.clear()
 
         self.game_over = False
         self.level_end = None
@@ -138,7 +149,7 @@ class Game:
 
         # Ammo Merry has at the start of the current level, as
         # (magazine, reserve). Dying restarts the level with it.
-        self.current_level, self.level_start_ammo = saved
+        self.current_level, self.level_start_ammo, self.lines_said = saved
 
         self.restart()
 
@@ -148,6 +159,9 @@ class Game:
 
         # None means a new magnum's default ammo.
         self.level_start_ammo = None
+
+        # A new playthrough: Merry's lines can be said again.
+        self.lines_said = set()
 
         self.restart()
 
@@ -198,10 +212,15 @@ class Game:
 
 
     def save_progress(self):
-        # Saves at the start of each level. A failed write must not stop
-        # the game: the player only loses the save.
+        # Saves at the start of each level, and when Merry says a line. A
+        # failed write must not stop the game: the player only loses the
+        # save.
         try:
-            write_save(self.current_level, self.level_start_ammo)
+            write_save(
+                self.current_level,
+                self.level_start_ammo,
+                self.lines_said
+            )
         except OSError as error:
             print(f"Could not save the game: {error}")
 
@@ -273,13 +292,23 @@ class Game:
                 event.type == pygame.MOUSEBUTTONDOWN
                 and event.button == pygame.BUTTON_LEFT
             ):
-                projectile = self.player.weapon.shoot()
+                weapon = self.player.weapon
+                projectile = weapon.shoot()
 
                 if projectile:
                     self.projectiles.append(projectile)
+                    self.audio.play("shot")
+                elif weapon.ammo <= 0 and not weapon.reloading:
+                    self.audio.play("empty")
 
             if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-                self.player.weapon.reload()
+                weapon = self.player.weapon
+                was_reloading = weapon.reloading
+
+                weapon.reload()
+
+                if weapon.reloading and not was_reloading:
+                    self.audio.play("reload")
 
 
     def update_ammo_pickups(self):
@@ -288,6 +317,7 @@ class Game:
                 self.player.weapon.add_ammo(pickup.AMMO_AMOUNT)
 
                 self.ammo_pickups.remove(pickup)
+                self.audio.play("pickup")
 
 
     def update_enemies(self, dt):
@@ -326,19 +356,56 @@ class Game:
 
                 for blocker in enemy.projectile_blockers:
                     if blocker.collides_with(test_rect, projectile.mask):
+                        self.audio.play("block")
                         return True
 
                 if enemy.rect.colliderect(test_rect):
                     enemy.awake = True
                     enemy.take_damage(projectile.damage)
+
+                    # The kill sound comes when it is removed.
+                    if not enemy.dead:
+                        self.audio.play("hit")
+
                     return True
 
         return False
 
 
+    def say(self, line_id):
+        '''
+        Merry says a trigger's lines, only the first time it happens in a
+        playthrough.
+        '''
+        if line_id in self.lines_said:
+            return
+
+        self.lines_said.add(line_id)
+        self.dialogue.say(LINES[line_id])
+
+        # The level and its starting ammo stay the same; only the line is
+        # added, so it is not said again after dying or on Continue.
+        self.save_progress()
+
+
+    def shot_through_observer(self, projectile):
+        if not self.observer:
+            return False
+
+        body = self.observer.body_rect
+
+        return any(
+            body.colliderect(rect) for rect in projectile.swept_rects()
+        )
+
+
     def update_projectiles(self, dt):
         for projectile in self.projectiles[:]:
             projectile.update(dt)
+
+            # The bullet goes on through it; it only makes Merry speak.
+            if self.shot_through_observer(projectile):
+                self.say("observer_shot")
 
             if (
                 self.projectile_hit(projectile)
@@ -356,6 +423,7 @@ class Game:
 
             self.enemies.remove(enemy)
             self.kills += 1
+            self.audio.play("kill")
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
@@ -386,6 +454,11 @@ class Game:
 
             return
 
+        # To hear what changed this frame: a hit on Merry and the end of
+        # a reload.
+        last_damage = self.player.last_damage
+        was_reloading = self.player.weapon.reloading
+
         keys = pygame.key.get_pressed()
 
         # The player moves first; the camera follows in the same frame,
@@ -405,15 +478,23 @@ class Game:
         self.update_enemies(dt)
         self.update_dropped_swords(dt)
         self.update_projectiles(dt)
+        self.dialogue.update(dt)
         self.remove_dead_enemies()
         self.update_blood(dt)
 
         self.player.update_adrenaline()
 
+        if was_reloading and not self.player.weapon.reloading:
+            self.audio.play("reload_done")
+
         if self.player.dead:
             self.create_blood(self.player.rect.midbottom)
+            self.audio.play("death")
 
             self.game_over = True
+        elif self.player.last_damage != last_damage:
+            # Only impacts: a beam's steady damage would play every frame.
+            self.audio.play("hurt")
 
 
     def _draw_centered_text(self, text, font, offset_y):
@@ -465,6 +546,7 @@ class Game:
             drawable.draw(self.screen, self.camera)
 
         self.hud.draw(self.screen, self.player)
+        self.dialogue.draw(self.screen)
 
         if self.level_end:
             self.level_end.draw(self.screen)
