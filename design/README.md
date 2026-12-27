@@ -237,7 +237,9 @@ just there.
   does not seem to want anything from her.
 - **Merry talks to it, with subtitles,** while the level goes on. It
   never answers. Each line has its own trigger and is said once per
-  playthrough: dying or Continue does not repeat it, New game does. The
+  playthrough: dying or Continue does not repeat it, New game does. A
+  line only counts as said once the box has shown it in full; if dying
+  or leaving cuts it off, its trigger brings it again. The
   box at the bottom of the screen shows who speaks above the text, has
   room for at least two lines of text and never pauses the game. The
   text is typed in, 40 letters per second, with short pauses after
@@ -378,6 +380,11 @@ placement should sustain the pace worked out in the adrenaline section.
   a low, muffled body, a few echoes off the walls and a long dark tail,
   then saturated so it hits as hard as possible without cracking. No
   tone slides in it: a sliding tone sounds like a laser.
+- **No sound repeats exactly.** Each has 4 versions, each with its own
+  noise and a slightly different pitch (within 4% for the shot, so it
+  stays the same gun; up to 8% for Merry's voice), and each play is up
+  to 10% quieter, at random. The same version never plays twice in a
+  row.
 - **The others stay well below it:** the empty click, the cylinder
   opening and closing on a reload, rounds picked up, a bullet hitting a
   creature or a sword blocking it, a creature dying, Merry being hurt
@@ -446,6 +453,8 @@ Oldest first. The commit shows where the decision was implemented.
 | Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
 | The menu gets a Settings page, centered, starting from Humanity Simulator's: screen, window size and a single volume; the game is drawn at 800 × 600 and scaled | The same settings players of the other game know, minus music, which this game does not have; the main menu stays on the left for Merry's image | `61e0ca4` |
 | The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `d95c10a` |
+| Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
+| A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
 
 ## Translations
 

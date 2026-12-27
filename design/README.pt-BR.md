@@ -236,7 +236,9 @@ Apenas está ali.
   justamente porque ele não parece querer nada dela.
 - **A Merry fala com ele, com legendas,** enquanto a fase continua. Ele
   nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
-  por jogo: morrer ou usar Continue não a repete, New game repete. A
+  por jogo: morrer ou usar Continue não a repete, New game repete. Uma
+  fala só conta como dita depois que a caixa a mostra por inteiro; se
+  morrer ou sair do jogo a interrompe, o gatilho a traz de novo. A
   caixa no rodapé da tela mostra quem fala acima do texto, tem espaço
   para pelo menos duas linhas de texto e nunca pausa o jogo. O texto é
   digitado, 40 letras por segundo, com pausas curtas depois da
@@ -379,6 +381,11 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   cauda longa e escura, e depois saturado, para bater o mais forte
   possível sem estourar. Nenhum tom desliza nele: um tom que desliza
   soa como laser.
+- **Nenhum som se repete exatamente.** Cada um tem 4 versões, cada uma
+  com o próprio ruído e um tom um pouco diferente (até 4% no tiro, para
+  continuar sendo a mesma arma; até 8% na voz da Merry), e cada vez que
+  toca sai até 10% mais baixo, ao acaso. A mesma versão nunca toca duas
+  vezes seguidas.
 - **Os outros ficam bem abaixo dele:** o clique sem bala, o tambor
   abrindo e fechando na recarga, as balas recolhidas, a bala acertando
   uma criatura ou uma espada bloqueando, uma criatura morrendo, a Merry
@@ -448,6 +455,8 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
 | O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `61e0ca4` |
 | O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `d95c10a` |
+| Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
+| Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
 
 ## Traduções
 
