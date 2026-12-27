@@ -23,6 +23,7 @@ from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
+from utils.i18n import LANGUAGES, set_language, tr
 from utils.save import (
     WINDOW_SCALES,
     delete_save,
@@ -44,6 +45,7 @@ VOLUME_STEP = 0.1
 class Game:
     def __init__(self):
         self.settings = load_settings()
+        set_language(self.settings["language"])
 
         # SCALED: the game is always drawn at SCREEN_SIZE and scaled to the
         # window or the screen, mouse included, so a bigger window or
@@ -120,11 +122,11 @@ class Game:
         options = []
 
         if self.saved_progress() is not None:
-            options.append(("Continue", self.continue_game))
+            options.append((tr("Continue"), self.continue_game))
 
-        options.append(("New game", self.new_game))
-        options.append(("Settings", self.open_settings))
-        options.append(("Quit", self.quit))
+        options.append((tr("New game"), self.new_game))
+        options.append((tr("Settings"), self.open_settings))
+        options.append((tr("Quit"), self.quit))
 
         self.menu.title = self.menu_title(date.today())
         self.menu.set_options(options, selected=selected)
@@ -134,8 +136,11 @@ class Game:
     def open_settings(self, selected=0):
         settings = self.settings
         options = [(
-            lambda: "Screen:  < {} >".format(
-                "Fullscreen" if settings["fullscreen"] else "Window"
+            lambda: tr(
+                "Screen:  < {value} >",
+                value=tr(
+                    "Fullscreen" if settings["fullscreen"] else "Window"
+                )
             ),
             None,
             self.change_fullscreen
@@ -144,21 +149,35 @@ class Game:
         # The window's size means nothing in fullscreen.
         if not settings["fullscreen"]:
             options.append((
-                lambda: "Window size:  < {} × {} >".format(
-                    *self.window_size()
+                lambda: tr(
+                    "Window size:  < {width} × {height} >",
+                    width=self.window_size()[0],
+                    height=self.window_size()[1]
                 ),
                 None,
                 self.change_window_scale
             ))
 
         options.append((
-            lambda: f"Volume:  < {round(settings['volume'] * 100)}% >",
+            lambda: tr(
+                "Volume:  < {percent}% >",
+                percent=round(settings["volume"] * 100)
+            ),
             None,
             self.change_volume
         ))
-        options.append(("Back", self.close_settings))
+        options.append((
+            # Each language in its own name, so anyone can find theirs.
+            lambda: tr(
+                "Language:  < {value} >",
+                value=LANGUAGES[settings["language"]]
+            ),
+            None,
+            self.change_language
+        ))
+        options.append((tr("Back"), self.close_settings))
 
-        self.menu.title = "Settings"
+        self.menu.title = tr("Settings")
         self.menu.set_options(
             options,
             back=self.close_settings,
@@ -252,6 +271,22 @@ class Game:
         self.apply_display()
 
 
+    def change_language(self, step, wrap):
+        codes = list(LANGUAGES)
+        index = codes.index(self.settings["language"]) + step
+
+        if wrap:
+            index %= len(codes)
+
+        index = min(len(codes) - 1, max(0, index))
+
+        self.change_setting("language", codes[index])
+        set_language(codes[index])
+
+        # Rebuilt, so Back and the title change too, on Language.
+        self.open_settings(selected=len(self.menu.options) - 2)
+
+
     def change_volume(self, step, wrap):
         volume = round(self.settings["volume"] + step * VOLUME_STEP, 2)
 
@@ -341,16 +376,16 @@ class Game:
             self.record_observer_unlock()
 
             self.level_end = LevelEndScreen(
-                "TO BE CONTINUED",
+                tr("TO BE CONTINUED"),
                 self.kills,
-                "R: play again    Esc: menu"
+                tr("R: play again    Esc: menu")
             )
             return
 
         self.level_end = LevelEndScreen(
-            "LEVEL COMPLETE",
+            tr("LEVEL COMPLETE"),
             self.kills,
-            "Enter: continue    Esc: menu",
+            tr("Enter: continue    Esc: menu"),
             countdown=LEVEL_END_COUNTDOWN
         )
 
@@ -533,7 +568,11 @@ class Game:
             return
 
         self.lines_said.add(line_id)
-        self.dialogue.say(LINES[line_id])
+        # Translated as she says them: the typing follows the text shown.
+        self.dialogue.say([
+            (speaker, tr(text), seconds)
+            for speaker, text, seconds in LINES[line_id]
+        ])
 
         # The level and its starting ammo stay the same; only the line is
         # added, so it is not said again after dying or on Continue.
@@ -703,7 +742,10 @@ class Game:
         if self.level_end:
             self.level_end.draw(self.screen)
         elif self.game_over:
-            self._draw_message("LOVE WINS", "R: try again    Esc: menu")
+            self._draw_message(
+                tr("LOVE WINS"),
+                tr("R: try again    Esc: menu")
+            )
 
         pygame.display.flip()
 

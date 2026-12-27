@@ -2,6 +2,8 @@ import math
 
 import pygame
 
+from utils.i18n import tr
+
 
 class HUD:
     MARGIN = 20
@@ -59,7 +61,7 @@ class HUD:
         # Round up: the player only sees 0 when they are actually dead.
         self._draw_text(
             screen,
-            f"HP: {math.ceil(player.health)}",
+            tr("HP: {hp}", hp=math.ceil(player.health)),
             (position[0] + 8, position[1] - 2),
             self.font
         )
@@ -79,7 +81,7 @@ class HUD:
 
         self._draw_text(
             screen,
-            f"Adrenaline: {int(player.adrenaline)}",
+            tr("Adrenaline: {value}", value=int(player.adrenaline)),
             (position[0] + 8, position[1] - 2),
             self.font
         )
@@ -101,7 +103,7 @@ class HUD:
 
         self._draw_right_aligned_text(
             screen,
-            f"Reserve: {weapon.reserve_ammo}",
+            tr("Reserve: {count}", count=weapon.reserve_ammo),
             y,
             self.small_font
         )
@@ -109,7 +111,7 @@ class HUD:
         if weapon.reloading:
             self._draw_right_aligned_text(
                 screen,
-                "Reloading...",
+                tr("Reloading..."),
                 y + 25,
                 self.small_font
             )

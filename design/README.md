@@ -324,15 +324,25 @@ placement should sustain the pace worked out in the adrenaline section.
   it has no image beside it. It starts from Humanity Simulator's
   settings: Screen (Window or Fullscreen), Window size (800 × 600,
   1200 × 900 or 1600 × 1200, only the sizes that fit the player's
-  screen, hidden in fullscreen) and Volume (0 to 100%, in steps of 10,
-  playing a shot so the player hears it). The left and right arrows (or
+  screen, hidden in fullscreen), Volume (0 to 100%, in steps of 10,
+  playing a shot so the player hears it) and Language. The left and right arrows (or
   A/D) change a value and stop at the ends; Enter or a click moves it
   forward and starts over past the last one. Esc or Back returns to the
   menu. The game is always drawn at 800 × 600 and scaled, so every size
   shows the same game; fullscreen keeps the screen's resolution and adds
   bars where the shape differs. There is one volume, since there is no
-  music. Language joins it with the translations. Kept in
+  music. Kept in
   `settings.json`, next to the save, and never reset.
+- **Languages:** English, Portuguese and Spanish, each listed in its own
+  name. The first launch uses the computer's language, if the game has
+  it, and English otherwise. Every text is written in English in the
+  code and translated through a catalog per language in `locales/`
+  (`utils/i18n.py`, from Humanity Simulator's); a text a catalog lacks
+  stays in English. Merry's lines are translated as she says them, and
+  "LOVE WINS" too ("O AMOR VENCEU", "EL AMOR VENCIÓ"). The game's name,
+  the Christmas title and Merry's name stay in English in every
+  language. The two catalogs are a translated pair, so
+  CI fails if only one changes.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
@@ -435,6 +445,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
 | Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
 | The menu gets a Settings page, centered, starting from Humanity Simulator's: screen, window size and a single volume; the game is drawn at 800 × 600 and scaled | The same settings players of the other game know, minus music, which this game does not have; the main menu stays on the left for Merry's image | `61e0ca4` |
+| The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `I18N_COMMIT` |
 
 ## Translations
 

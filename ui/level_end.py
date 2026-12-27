@@ -1,5 +1,7 @@
 import pygame
 
+from utils.i18n import tr
+
 
 class LevelEndScreen:
     '''
@@ -44,8 +46,10 @@ class LevelEndScreen:
 
     @property
     def kill_text(self):
-        noun = "creature" if self.kills == 1 else "creatures"
-        return f"You killed {self.kills} {noun}"
+        if self.kills == 1:
+            return tr("You killed {count} creature", count=self.kills)
+
+        return tr("You killed {count} creatures", count=self.kills)
 
 
     @property

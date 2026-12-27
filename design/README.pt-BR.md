@@ -325,15 +325,24 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   centralizada, já que não tem imagem ao lado. Parte das configurações
   do Humanity Simulator: Screen (janela ou tela cheia), Window size
   (800 × 600, 1200 × 900 ou 1600 × 1200, só os tamanhos que cabem na
-  tela do jogador, escondido na tela cheia) e Volume (de 0 a 100%, de 10
-  em 10, tocando um tiro para o jogador ouvir). As setas para os lados
+  tela do jogador, escondido na tela cheia), Volume (de 0 a 100%, de 10
+  em 10, tocando um tiro para o jogador ouvir) e Language (idioma). As setas para os lados
   (ou A/D) mudam o valor e param nas pontas; Enter ou um clique avança e
   recomeça depois do último. Esc ou Back volta ao menu. O jogo é sempre
   desenhado em 800 × 600 e ampliado, então todo tamanho mostra o mesmo
   jogo; a tela cheia mantém a resolução da tela e põe faixas onde o
-  formato difere. Há um só volume, já que não há música. O idioma entra
-  junto com as traduções. Fica em `settings.json`, ao lado do save, e
-  nunca é apagado.
+  formato difere. Há um só volume, já que não há música. Fica em
+  `settings.json`, ao lado do save, e nunca é apagado.
+- **Idiomas:** inglês, português e espanhol, cada um listado no próprio
+  idioma. A primeira vez que o jogo abre, usa o idioma do computador, se
+  o jogo o tiver, e inglês se não. Todo texto é escrito em inglês no
+  código e traduzido por um catálogo por idioma em `locales/`
+  (`utils/i18n.py`, a partir do do Humanity Simulator); um texto que
+  falta no catálogo continua em inglês. As falas da Merry são traduzidas
+  na hora em que ela as diz, e "LOVE WINS" também ("O AMOR VENCEU", "EL
+  AMOR VENCIÓ"). O nome do jogo, o título de Natal e o nome da Merry
+  continuam em inglês em todos os idiomas. Os dois
+  catálogos são um par traduzido, então o CI falha se só um mudar.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -438,6 +447,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
 | O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `61e0ca4` |
+| O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `I18N_COMMIT` |
 
 ## Traduções
 

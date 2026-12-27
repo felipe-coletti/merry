@@ -15,6 +15,8 @@ import os
 import sys
 from pathlib import Path
 
+from utils.i18n import LANGUAGES, system_language
+
 
 SAVE_VERSION = 1
 SAVE_FILE_NAME = "save.json"
@@ -33,6 +35,9 @@ DEFAULT_SETTINGS = {
     "fullscreen": False,
     "window_scale": 1,
     "volume": 1.0,
+
+    # None until the first launch picks the computer's language.
+    "language": None,
 }
 
 
@@ -162,8 +167,18 @@ def unlock_observer():
 def load_settings():
     '''
     The saved settings, with the default for anything missing or not
-    understood, so a broken file never stops the game.
+    understood, so a broken file never stops the game. Without a saved
+    language, the computer's is used.
     '''
+    settings = _read_settings()
+
+    if settings["language"] is None:
+        settings["language"] = system_language()
+
+    return settings
+
+
+def _read_settings():
     settings = dict(DEFAULT_SETTINGS)
 
     try:
@@ -184,6 +199,9 @@ def load_settings():
 
     if isinstance(volume, (int, float)) and not isinstance(volume, bool):
         settings["volume"] = min(1.0, max(0.0, float(volume)))
+
+    if data.get("language") in LANGUAGES:
+        settings["language"] = data["language"]
 
     return settings
 
