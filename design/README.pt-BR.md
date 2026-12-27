@@ -216,7 +216,9 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
   oculta por padrão para parte dos usuários. Decidir cedo o quanto a arte
   vai mostrar.
 
-### Observer (planejado, ainda não existe no código)
+### Observer (em parte no código)
+
+Código: `entities/characters/observer.py`
 
 **Conceito:** depois de zerar o jogo uma vez, uma pequena figura branca
 passa a acompanhar a Merry. É o Observer do Humanity Simulator, mas o jogo
@@ -243,8 +245,14 @@ Apenas está ali.
   por direção, na escala 2 da Merry (32 × 32 na tela). Flutua com o mesmo
   sobe e desce de lá, uma onda senoidal de 2 pixels nativos com
   `BOB_SPEED` 2,5 (cerca de 2,5 s por ciclo), e ignora o terreno.
-- **Desbloqueio:** precisa de um registro próprio, mantido quando o jogo
-  termina e em New game, porque o save de progresso é apagado no fim.
+  Flutua 40 px acima do seu ponto no chão, fica a 70 px dos pés da
+  Merry, diminuindo a distância um pouco a cada quadro, para ficar para
+  trás quando ela corre, e sempre olha para ela.
+- **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
+  do save. Ao contrário do save, ele é mantido quando o jogo termina e em
+  New game. A partir daí, o Observer está em todas as fases.
+- **Ainda não está no código:** as tentativas da Merry de entendê-lo.
+  Elas esperam as animações dela e os pontos em aberto abaixo.
 
 ## Level design
 

@@ -2,6 +2,7 @@ import pygame
 
 from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
+from entities.characters.observer import Observer
 from graphics.camera import Camera
 from maps.map import Map
 from settings import (
@@ -16,7 +17,13 @@ from settings import (
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
-from utils.save import delete_save, load_save, write_save
+from utils.save import (
+    delete_save,
+    load_save,
+    observer_unlocked,
+    unlock_observer,
+    write_save
+)
 
 
 CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
@@ -43,6 +50,8 @@ class Game:
         self.blood = []
         self.dropped_swords = []
 
+        self.observer_unlocked = observer_unlocked()
+
         self.open_menu()
 
 
@@ -62,6 +71,15 @@ class Game:
             weapon.ammo, weapon.reserve_ammo = self.level_start_ammo
 
         self.create_level_entities()
+
+        self.observer = None
+
+        if self.observer_unlocked:
+            # Starts beside Merry, at the distance it keeps from her.
+            feet = self.player.rect.midbottom
+            self.observer = Observer(
+                (feet[0] - Observer.FOLLOW_DISTANCE, feet[1])
+            )
 
         self.kills = 0
 
@@ -142,6 +160,7 @@ class Game:
         if self.on_last_level:
             # No level after this one yet. Next launch starts a new game.
             self.clear_progress()
+            self.record_observer_unlock()
 
             self.level_end = LevelEndScreen(
                 "TO BE CONTINUED",
@@ -173,6 +192,16 @@ class Game:
             write_save(self.current_level, self.level_start_ammo)
         except OSError as error:
             print(f"Could not save the game: {error}")
+
+
+    def record_observer_unlock(self):
+        # Finishing the game unlocks the Observer for every later run.
+        self.observer_unlocked = True
+
+        try:
+            unlock_observer()
+        except OSError as error:
+            print(f"Could not save the unlock: {error}")
 
 
     def clear_progress(self):
@@ -338,6 +367,11 @@ class Game:
 
         if self.game_over:
             self.update_blood(dt)
+
+            # It stays where it is, still floating, after Merry dies.
+            if self.observer:
+                self.observer.update(self.player, dt)
+
             return
 
         keys = pygame.key.get_pressed()
@@ -347,6 +381,9 @@ class Game:
         self.player.update(keys, self.level, dt)
         self.camera.update(self.player.rect, self.level.size)
         self.player.aim(self.camera, dt)
+
+        if self.observer:
+            self.observer.update(self.player, dt)
 
         if self.level.reached_exit(self.player.rect):
             self.end_level()
@@ -407,6 +444,8 @@ class Game:
             + [self.player]
             + self.enemies
             + self.dropped_swords
+            # It floats, so it is drawn above everything on the ground.
+            + ([self.observer] if self.observer else [])
             + self.projectiles
         )
 

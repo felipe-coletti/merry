@@ -216,7 +216,9 @@ symbol of love in that world, the incarnation of lust.
   and itch.io, and depending on the level declared, the page may be hidden
   by default for part of the users. Decide early how much the art shows.
 
-### Observer (planned, not in the code yet)
+### Observer (partly in the code)
+
+Code: `entities/characters/observer.py`
 
 **Concept:** after the game is finished once, a small white figure starts
 following Merry. It is the Observer from Humanity Simulator, but the game
@@ -244,8 +246,14 @@ just there.
   one per direction, at Merry's scale of 2 (32 × 32 on screen). It floats
   with the same bob as there, a sine wave of 2 native pixels at
   `BOB_SPEED` 2.5 (about 2.5 s per cycle), and ignores the terrain.
-- **Unlock:** needs its own record, kept when the game ends and on New
-  game, since the progress save is deleted at the end.
+  It floats 40 px above its point on the ground, keeps 70 px from
+  Merry's feet, closing the gap a little every frame so it trails behind
+  when she runs, and always faces her.
+- **Unlock:** finishing the last level writes `unlocks.json`, next to the
+  save. Unlike the save, it is kept when the game ends and on New game.
+  From then on the Observer is in every level.
+- **Not in the code yet:** Merry's attempts to understand it. They wait
+  for her animations and for the open points below.
 
 ## Level design
 

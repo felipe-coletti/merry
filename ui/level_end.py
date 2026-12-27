@@ -92,9 +92,8 @@ class LevelEndScreen:
         if self.countdown is not None:
             width = round(screen.get_width() * self.time_left / self.countdown)
 
-            pygame.draw.rect(
-                screen,
-                self.TEXT_COLOR,
-                (0, screen.get_height() - self.BAR_HEIGHT, width, self.BAR_HEIGHT)
-            )
+            bar = pygame.Rect(0, 0, width, self.BAR_HEIGHT)
+            bar.bottom = screen.get_height()
+
+            pygame.draw.rect(screen, self.TEXT_COLOR, bar)
 
