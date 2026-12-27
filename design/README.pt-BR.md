@@ -234,10 +234,14 @@ Apenas está ali.
   olhos, e não pisca.
 - **Com o tempo,** ela talvez se acostume com a companhia dele,
   justamente porque ele não parece querer nada dela.
-- **Parar custa adrenalina:** olhar para ele é o único motivo que o jogo
-  dá para parar, e a barra cai enquanto isso (pilar 1).
-- **Sem diálogo, sem habilidades, sem explicação oficial.** O nome fica
-  só Observer. A verdadeira motivação dele pertence ao jogador.
+- **A Merry fala com ele, com legendas,** no meio das primeiras fases
+  em que ele aparece, enquanto a fase continua. Ele nunca responde.
+- **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,
+  e aí a adrenalina cai como em qualquer outra parada: o jogo não pede
+  essa pausa, só deixa que ela custe alguma coisa (pilar 1).
+- **Cutscenes breves** podem vir depois, como um sistema futuro.
+- **Nenhum diálogo dele, sem habilidades, sem explicação oficial.** O
+  nome fica só Observer. A verdadeira motivação dele pertence ao jogador.
 - **Atirar nele não faz nada:** a bala atravessa sem atingi-lo,
   danificá-lo ou interferir no comportamento dele.
 - **Visual:** o mesmo sprite do Humanity Simulator
@@ -252,8 +256,9 @@ Apenas está ali.
 - **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
   do save. Ao contrário do save, ele é mantido quando o jogo termina e em
   New game. A partir daí, o Observer está em todas as fases.
-- **Ainda não está no código:** as tentativas da Merry de entendê-lo.
-  Elas esperam as animações dela e os pontos em aberto abaixo.
+- **Ainda não está no código:** as tentativas da Merry de entendê-lo,
+  as falas dela com legenda e as cutscenes. Elas esperam as animações
+  dela, um sistema de legendas e os pontos em aberto abaixo.
 
 ## Level design
 
@@ -290,10 +295,13 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Menu:** fundo preto, com o título e as opções à esquerda. A opção
   selecionada fica branca, como o título; as outras ficam com opacidade
   menor. Título e opções formam um bloco centralizado na vertical, a 80 px
-  da borda esquerda. Continue (só quando existe save), New game e Quit. Setas ou W/S e Enter, ou o mouse. New game
-  sobrescreve o save sem perguntar. Esc durante uma fase volta ao menu;
+  da borda esquerda. Continue (só quando existe save), New game e Quit.
+  Setas ou W/S e Enter, ou o mouse. New game sobrescreve o save sem
+  perguntar. Esc durante uma fase volta ao menu;
   só se perde a tentativa atual, já que o save guarda o começo da fase.
-  Código: `ui/menu.py`.
+  O espaço vazio à direita fica para uma arte planejada para o futuro;
+  nenhum sprite do jogo aparece no menu, então o Observer nunca é
+  mostrado lá. Código: `ui/menu.py`.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -328,9 +336,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 - **Se a luta contra Afrodite tem fases de conjunto de ataques.**
 - **Retorno visual da adrenalina** além da barra no HUD.
 - **Observer:** como aparece que ela se acostumou (ideia: as
-  tentativas ficam mais raras até ela só parar ao lado dele); como o
-  jogador aciona as tentativas; se ele aparece no menu depois do
-  desbloqueio.
+  tentativas ficam mais raras até ela só parar ao lado dele); o que a
+  Merry diz e em quais fases.
 
 ## Registro de decisões
 
@@ -367,6 +374,8 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Depois de zerar, o Observer do Humanity Simulator acompanha a Merry, sem vantagem mecânica, sem diálogo e sem explicação | O único ser que acompanha a Merry sem razão aparente; a motivação dele pertence ao jogador | `52be852` |
 | A bala atravessa o Observer sem atingi-lo, danificá-lo ou interferir no comportamento dele | A mesma falta de resposta a tudo o que a Merry tenta, violência incluída | `52be852` |
 | O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | `52be852` |
+| O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
+| O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 
 ## Traduções
 
