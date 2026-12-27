@@ -335,7 +335,9 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   recomeça depois do último. Esc ou Back volta ao menu. O mundo é
   desenhado com 600 de altura e ampliado, então a pixel art continua
   pixel art; a interface é desenhada na resolução real da tela, então o
-  texto fica nítido em qualquer tamanho. A janela é 4:3 e mostra os mesmos
+  texto fica nítido em qualquer tamanho. Todo texto usa a DejaVu Sans
+  Bold, que vai junto com o jogo em `assets/fonts/`, com a própria
+  licença livre, para ficar igual em todo computador. A janela é 4:3 e mostra os mesmos
   800 × 600 da fase em todo tamanho. A tela cheia usa a resolução da
   própria tela, sem faixas: numa tela mais larga, a visão mantém a
   altura e se alarga (cerca de 1067 de largura em 16:9), então mostra
@@ -466,6 +468,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
 | A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `882b0fb` |
 | O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `bd9ecea` |
+| Todo texto usa a DejaVu Sans Bold, que vai junto com o jogo | A fonte do pygame parecia pixelada mesmo na resolução da tela; a DejaVu continua limpa em tamanhos pequenos, como no HUD | `FONT_COMMIT` |
 
 ## Traduções
 

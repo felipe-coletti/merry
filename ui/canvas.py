@@ -10,6 +10,16 @@ rendered at the real size, never enlarged from a small one.
 '''
 import pygame
 
+from utils.assets import asset_path
+
+
+# The game's font, bundled so it looks the same on every computer.
+FONT_PATH = asset_path("fonts", "DejaVuSans-Bold.ttf")
+
+# Sizes in the code were set for pygame's own font, which is smaller at
+# the same size: this gives DejaVu the same height of capitals, so every
+# layout keeps its proportions.
+FONT_SIZE_FACTOR = 0.69
 
 # Real pixels per unit. Set by set_scale whenever the display changes.
 _scale = 1.0
@@ -33,7 +43,10 @@ def _real_font(size):
     key = (size, _scale)
 
     if key not in _fonts:
-        _fonts[key] = pygame.font.Font(None, max(1, round(size * _scale)))
+        _fonts[key] = pygame.font.Font(
+            FONT_PATH,
+            max(1, round(size * FONT_SIZE_FACTOR * _scale))
+        )
 
     return _fonts[key]
 

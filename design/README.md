@@ -333,7 +333,9 @@ placement should sustain the pace worked out in the adrenaline section.
   forward and starts over past the last one. Esc or Back returns to the
   menu. The world is drawn 600 tall and enlarged, so its pixel art stays
   pixel art; the interface is drawn at the screen's real resolution, so
-  text is sharp at any size. A window is 4:3 and shows the same 800 ×
+  text is sharp at any size. All text uses DejaVu Sans Bold, bundled in
+  `assets/fonts/` under its own free license, so it looks the same on
+  every computer. A window is 4:3 and shows the same 800 ×
   600 of the level at every size. Fullscreen uses the screen's own
   resolution with no bars: on a wider screen the view keeps its height
   and widens (about 1067 across on 16:9), so it shows more of the level
@@ -462,6 +464,7 @@ Oldest first. The commit shows where the decision was implemented.
 | A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
 | Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `882b0fb` |
 | The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `bd9ecea` |
+| All text uses DejaVu Sans Bold, bundled with the game | pygame's own font looked pixelated even at the screen's resolution; DejaVu stays clean at small sizes, like the HUD | `FONT_COMMIT` |
 
 ## Translations
 
