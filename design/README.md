@@ -461,7 +461,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
 | A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
 | Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `882b0fb` |
-| The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `OBS_COMMIT` |
+| The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `bd9ecea` |
 
 ## Translations
 

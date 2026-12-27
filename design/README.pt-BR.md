@@ -465,7 +465,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
 | Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
 | A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `882b0fb` |
-| O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `OBS_COMMIT` |
+| O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `bd9ecea` |
 
 ## Traduções
 
