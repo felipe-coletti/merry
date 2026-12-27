@@ -15,7 +15,8 @@ class Menu:
     # Opacity of unselected options (0 to 255).
     DIM_ALPHA = 110
 
-    TITLE_SIZE = 96
+    # Same size as the death screen title, so the screens match.
+    TITLE_SIZE = 72
     OPTION_SIZE = 40
 
     MARGIN = 80
