@@ -420,7 +420,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The menu's empty space is kept for future art; no game sprite appears in the menu | Leaves room for the art and keeps the Observer a surprise for those who have not finished the game | not implemented |
 | On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `e66b245` |
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
-| Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `4378435` |
+| Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
 
 ## Translations
 

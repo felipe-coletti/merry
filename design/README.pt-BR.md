@@ -421,7 +421,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
-| Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `4378435` |
+| Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
 
 ## Traduções
 
