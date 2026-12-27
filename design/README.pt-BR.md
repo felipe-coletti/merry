@@ -234,8 +234,8 @@ Apenas está ali.
   olhos, e não pisca.
 - **Com o tempo,** ela talvez se acostume com a companhia dele,
   justamente porque ele não parece querer nada dela.
-- **A Merry fala com ele, com legendas,** enquanto a fase continua. Ele
-  nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
+- **A Merry fala com ele, com legendas,** enquanto a fase continua. A
+  única resposta dele é o silêncio: "...", na caixa. Cada fala tem um gatilho próprio e acontece uma vez
   por jogo: morrer ou usar Continue não a repete, New game repete. Uma
   fala só conta como dita depois que a caixa a mostra por inteiro; se
   morrer ou sair do jogo a interrompe, o gatilho a traz de novo. A
@@ -247,11 +247,13 @@ Apenas está ali.
   nunca roubar tempo de leitura.
 - **Primeira fala:** a primeira vez que o jogador atira nele. A bala
   atravessa e, logo depois, a Merry diz "..." e então "What are you?".
+  Ele responde "...". Na caixa ele é sempre "???", por enquanto, para o
+  jogador saber que algo respondeu sem saber o quê.
 - **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,
   e aí a adrenalina cai como em qualquer outra parada: o jogo não pede
   essa pausa, só deixa que ela custe alguma coisa (pilar 1).
 - **Cutscenes breves** podem vir depois, como um sistema futuro.
-- **Nenhum diálogo dele, sem habilidades, sem explicação oficial.** O
+- **Nenhuma palavra dele, sem habilidades, sem explicação oficial.** O
   nome fica só Observer. A verdadeira motivação dele pertence ao jogador.
 - **Atirar nele não faz nada:** a bala atravessa sem atingi-lo,
   danificá-lo ou interferir no comportamento dele.
@@ -333,7 +335,9 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   recomeça depois do último. Esc ou Back volta ao menu. O mundo é
   desenhado com 600 de altura e ampliado, então a pixel art continua
   pixel art; a interface é desenhada na resolução real da tela, então o
-  texto fica nítido em qualquer tamanho. A janela é 4:3 e mostra os mesmos
+  texto fica nítido em qualquer tamanho. Todo texto usa a DejaVu Sans
+  Bold, que vai junto com o jogo em `assets/fonts/`, com a própria
+  licença livre, para ficar igual em todo computador. A janela é 4:3 e mostra os mesmos
   800 × 600 da fase em todo tamanho. A tela cheia usa a resolução da
   própria tela, sem faixas: numa tela mais larga, a visão mantém a
   altura e se alarga (cerca de 1067 de largura em 16:9), então mostra
@@ -463,6 +467,8 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
 | Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
 | A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `882b0fb` |
+| O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `bd9ecea` |
+| Todo texto usa a DejaVu Sans Bold, que vai junto com o jogo | A fonte do pygame parecia pixelada mesmo na resolução da tela; a DejaVu continua limpa em tamanhos pequenos, como no HUD | `e62f3f2` |
 
 ## Traduções
 
