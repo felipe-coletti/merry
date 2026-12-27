@@ -310,15 +310,30 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Menu:** fundo preto, com o título e as opções à esquerda. A opção
   selecionada fica branca, como o título; as outras ficam com opacidade
   menor. Título e opções formam um bloco centralizado na vertical, a 80 px
-  da borda esquerda. Continue (só quando existe save), New game e Quit.
+  da borda esquerda. Continue (só quando existe save), New game,
+  Settings e Quit.
   Setas ou W/S e Enter, ou o mouse. New game sobrescreve o save sem
   perguntar. Esc durante uma fase volta ao menu;
   só se perde a tentativa atual, já que o save guarda o começo da fase.
-  O espaço vazio à direita fica para uma arte planejada para o futuro;
+  O espaço vazio à direita fica para uma imagem da Merry, planejada para
+  o futuro;
   nenhum sprite do jogo aparece no menu, então o Observer nunca é
   mostrado lá. No dia 25 de dezembro, pelo relógio do computador do
   jogador, o título vira "Merry Christmas" (`CHRISTMAS_TITLE`); nada mais
   muda, e o título da janela continua "Merry". Código: `ui/menu.py`.
+- **Configurações:** uma página do menu, no mesmo estilo, mas
+  centralizada, já que não tem imagem ao lado. Parte das configurações
+  do Humanity Simulator: Screen (janela ou tela cheia), Window size
+  (800 × 600, 1200 × 900 ou 1600 × 1200, só os tamanhos que cabem na
+  tela do jogador, escondido na tela cheia) e Volume (de 0 a 100%, de 10
+  em 10, tocando um tiro para o jogador ouvir). As setas para os lados
+  (ou A/D) mudam o valor e param nas pontas; Enter ou um clique avança e
+  recomeça depois do último. Esc ou Back volta ao menu. O jogo é sempre
+  desenhado em 800 × 600 e ampliado, então todo tamanho mostra o mesmo
+  jogo; a tela cheia mantém a resolução da tela e põe faixas onde o
+  formato difere. Há um só volume, já que não há música. O idioma entra
+  junto com as traduções. Fica em `settings.json`, ao lado do save, e
+  nunca é apagado.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -366,7 +381,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   dizem isso. O dano contínuo de um raio não tem som, para
   não tocar a cada quadro.
 - **Ainda não está no código:** os sons dos próprios inimigos (asas, o
-  raio dos anjos) e um ajuste de volume.
+  raio dos anjos).
 
 ## A confirmar
 
@@ -422,6 +437,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
+| O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `MENU_COMMIT` |
 
 ## Traduções
 

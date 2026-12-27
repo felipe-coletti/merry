@@ -213,11 +213,10 @@ def _effects():
 
 
 class Audio:
-    # Volume of every effect, from 0 to 1. A setting, once settings exist.
-    EFFECTS_VOLUME = 1.0
-
-
     def __init__(self):
+        # Volume of every effect, from 0 to 1: the Volume setting.
+        self.volume = 1.0
+
         try:
             # pygame.init may have opened the mixer in a format of its
             # own; the sounds are made in this one.
@@ -241,10 +240,10 @@ class Audio:
 
 
     def play(self, name):
-        if not self.enabled:
+        if not self.enabled or self.volume <= 0:
             return
 
         channel = self.effects[name].play()
 
         if channel is not None:
-            channel.set_volume(self.EFFECTS_VOLUME)
+            channel.set_volume(self.volume)

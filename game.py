@@ -24,28 +24,41 @@ from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
 from utils.save import (
+    WINDOW_SCALES,
     delete_save,
     load_save,
+    load_settings,
     observer_unlocked,
     unlock_observer,
-    write_save
+    write_save,
+    write_settings
 )
 
 
 CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
+# The Volume setting changes by this, in a step.
+VOLUME_STEP = 0.1
+
 
 class Game:
     def __init__(self):
-        self.screen = pygame.display.set_mode(SCREEN_SIZE)
+        self.settings = load_settings()
+
+        # SCALED: the game is always drawn at SCREEN_SIZE and scaled to the
+        # window or the screen, mouse included, so a bigger window or
+        # fullscreen shows the same game, only larger.
+        self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED)
+        self.window = pygame.Window.from_display_module()
         pygame.display.set_caption(SCREEN_TITLE)
+        self.apply_display()
 
         self.clock = pygame.time.Clock()
         self.running = True
 
         self.camera = Camera(self.screen.get_size())
         self.hud = HUD()
-        self.menu = Menu(SCREEN_TITLE, self.screen.get_height())
+        self.menu = Menu(SCREEN_TITLE, self.screen.get_size())
 
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
@@ -60,6 +73,7 @@ class Game:
 
         self.dialogue = DialogueBox()
         self.audio = Audio()
+        self.audio.volume = self.settings["volume"]
 
         # Ids of the lines Merry already said in this playthrough.
         self.lines_said = set()
@@ -102,18 +116,156 @@ class Game:
         self.in_menu = False
 
 
-    def open_menu(self):
+    def open_menu(self, selected=0):
         options = []
 
         if self.saved_progress() is not None:
             options.append(("Continue", self.continue_game))
 
         options.append(("New game", self.new_game))
+        options.append(("Settings", self.open_settings))
         options.append(("Quit", self.quit))
 
         self.menu.title = self.menu_title(date.today())
-        self.menu.set_options(options)
+        self.menu.set_options(options, selected=selected)
         self.in_menu = True
+
+
+    def open_settings(self, selected=0):
+        settings = self.settings
+        options = [(
+            lambda: "Screen:  < {} >".format(
+                "Fullscreen" if settings["fullscreen"] else "Window"
+            ),
+            None,
+            self.change_fullscreen
+        )]
+
+        # The window's size means nothing in fullscreen.
+        if not settings["fullscreen"]:
+            options.append((
+                lambda: "Window size:  < {} × {} >".format(
+                    *self.window_size()
+                ),
+                None,
+                self.change_window_scale
+            ))
+
+        options.append((
+            lambda: f"Volume:  < {round(settings['volume'] * 100)}% >",
+            None,
+            self.change_volume
+        ))
+        options.append(("Back", self.close_settings))
+
+        self.menu.title = "Settings"
+        self.menu.set_options(
+            options,
+            back=self.close_settings,
+            selected=selected,
+            centered=True
+        )
+
+
+    def close_settings(self):
+        # Back to the main menu, on Settings.
+        self.open_menu(selected=self.settings_index)
+
+
+    @property
+    def settings_index(self):
+        return 1 if self.saved_progress() is None else 2
+
+
+    def window_size(self):
+        scale = self.settings["window_scale"]
+
+        # A size saved on a bigger screen falls back to the largest that
+        # fits this one.
+        if scale not in self.window_scales():
+            scale = self.window_scales()[-1]
+
+        return round(SCREEN_SIZE[0] * scale), round(SCREEN_SIZE[1] * scale)
+
+
+    def apply_display(self):
+        if self.settings["fullscreen"]:
+            # The desktop's own resolution: no change of video mode, and
+            # the game is scaled to fit, with bars where the shape differs.
+            self.window.set_fullscreen(desktop=True)
+            return
+
+        self.window.set_windowed()
+        self.window.size = self.window_size()
+        self.window.position = pygame.WINDOWPOS_CENTERED
+
+
+    def change_setting(self, key, value):
+        self.settings[key] = value
+
+        # A failed write must not stop the game: the setting only lasts
+        # until it closes.
+        try:
+            write_settings(self.settings)
+        except OSError as error:
+            print(f"Could not save the settings: {error}")
+
+
+    def change_fullscreen(self, step, wrap):
+        self.change_setting("fullscreen", not self.settings["fullscreen"])
+        self.apply_display()
+
+        # The Window size option comes and goes with it.
+        self.open_settings(selected=0)
+
+
+    @staticmethod
+    def window_scales():
+        '''
+        The window sizes that fit the player's screen, with some room for
+        the taskbar and the window's frame. The smallest is always there.
+        '''
+        width, height = pygame.display.get_desktop_sizes()[0]
+
+        return [
+            scale for scale in WINDOW_SCALES
+            if scale == WINDOW_SCALES[0] or (
+                SCREEN_SIZE[0] * scale <= width * 0.9
+                and SCREEN_SIZE[1] * scale <= height * 0.9
+            )
+        ]
+
+
+    def change_window_scale(self, step, wrap):
+        scales = self.window_scales()
+        current = self.settings["window_scale"]
+        index = scales.index(current) if current in scales else 0
+        index += step
+
+        if wrap:
+            index %= len(scales)
+
+        index = min(len(scales) - 1, max(0, index))
+        scale = scales[index]
+
+        self.change_setting("window_scale", scale)
+        self.apply_display()
+
+
+    def change_volume(self, step, wrap):
+        volume = round(self.settings["volume"] + step * VOLUME_STEP, 2)
+
+        # Picked past 100%, it starts again at 0.
+        if wrap and volume > 1 + 1e-9:
+            volume = 0.0
+
+        volume = min(1.0, max(0.0, volume))
+
+        self.change_setting("volume", volume)
+        self.audio.volume = volume
+
+        # Lets the player hear the new volume.
+        self.audio.play("shot")
 
 
     @staticmethod

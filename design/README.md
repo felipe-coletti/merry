@@ -311,15 +311,28 @@ placement should sustain the pace worked out in the adrenaline section.
 - **Menu:** black background, with the title and the options on the
   left. The selected option is white, like the title; the others are
   dimmed. Title and options form one block, centered vertically, 80 px
-  from the left edge. Continue (only when there is a save), New game and
-  Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
+  from the left edge. Continue (only when there is a save), New game,
+  Settings and Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
   level goes back to the menu; nothing is lost beyond the current
   attempt, since the save holds the level start. The empty space on the
-  right is kept for art planned for the future; no game sprite appears
+  right is kept for an image of Merry, planned for the future; no game sprite appears
   in the menu, so the Observer is never shown there. On December 25, by
   the player's computer clock, the title reads "Merry Christmas"
   (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
   "Merry". Code: `ui/menu.py`.
+- **Settings:** a page of the menu, in the same style but centered, since
+  it has no image beside it. It starts from Humanity Simulator's
+  settings: Screen (Window or Fullscreen), Window size (800 × 600,
+  1200 × 900 or 1600 × 1200, only the sizes that fit the player's
+  screen, hidden in fullscreen) and Volume (0 to 100%, in steps of 10,
+  playing a shot so the player hears it). The left and right arrows (or
+  A/D) change a value and stop at the ends; Enter or a click moves it
+  forward and starts over past the last one. Esc or Back returns to the
+  menu. The game is always drawn at 800 × 600 and scaled, so every size
+  shows the same game; fullscreen keeps the screen's resolution and adds
+  bars where the shape differs. There is one volume, since there is no
+  music. Language joins it with the translations. Kept in
+  `settings.json`, next to the save, and never reset.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
@@ -365,7 +378,7 @@ placement should sustain the pace worked out in the adrenaline section.
   Merry's world is openly brutal, and her sounds say so. A beam's steady damage has no sound, so it does not play
   every frame.
 - **Not in the code yet:** sounds of the enemies themselves (wings, the
-  angels' beam), and a volume setting.
+  angels' beam).
 
 ## To be confirmed
 
@@ -421,6 +434,7 @@ Oldest first. The commit shows where the decision was implemented.
 | On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `e66b245` |
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
 | Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
+| The menu gets a Settings page, centered, starting from Humanity Simulator's: screen, window size and a single volume; the game is drawn at 800 × 600 and scaled | The same settings players of the other game know, minus music, which this game does not have; the main menu stays on the left for Merry's image | `MENU_COMMIT` |
 
 ## Translations
 
