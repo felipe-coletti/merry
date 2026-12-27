@@ -561,21 +561,37 @@ class Game:
 
     def say(self, line_id):
         '''
-        Merry says a trigger's lines, only the first time it happens in a
-        playthrough.
+        Merry says a trigger's lines, until they have once been shown in
+        full in a playthrough.
         '''
-        if line_id in self.lines_said:
+        if line_id in self.lines_said or self.dialogue.pending(line_id):
             return
 
-        self.lines_said.add(line_id)
         # Translated as she says them: the typing follows the text shown.
-        self.dialogue.say([
-            (speaker, tr(text), seconds)
-            for speaker, text, seconds in LINES[line_id]
-        ])
+        self.dialogue.say(
+            [
+                (speaker, tr(text), seconds)
+                for speaker, text, seconds in LINES[line_id]
+            ],
+            line_id
+        )
 
-        # The level and its starting ammo stay the same; only the line is
-        # added, so it is not said again after dying or on Continue.
+
+    def record_lines_shown(self):
+        '''
+        A trigger's lines count as said only once the box has shown them
+        in full: cut off by dying or leaving, they come again next time.
+        '''
+        shown = self.dialogue.take_shown()
+
+        if not shown:
+            return
+
+        self.lines_said.update(shown)
+
+        # The level and its starting ammo stay the same; only the lines
+        # are added, so they are not said again after dying or on
+        # Continue.
         self.save_progress()
 
 
@@ -670,6 +686,7 @@ class Game:
         self.update_dropped_swords(dt)
         self.update_projectiles(dt)
         self.dialogue.update(dt)
+        self.record_lines_shown()
         self.remove_dead_enemies()
         self.update_blood(dt)
 
