@@ -183,6 +183,31 @@ def voice(
     return lowpass(samples, cutoff)
 
 
+def pitch(samples, factor):
+    '''
+    The same sound played faster (factor above 1: higher and shorter) or
+    slower (below 1: lower and longer), like a tape.
+    '''
+    length = max(1, int(len(samples) / factor))
+    last = len(samples) - 1
+    out = []
+
+    for i in range(length):
+        position = i * factor
+        index = int(position)
+
+        if index >= last:
+            out.append(samples[last])
+            continue
+
+        weight = position - index
+        out.append(
+            samples[index] * (1 - weight) + samples[index + 1] * weight
+        )
+
+    return out
+
+
 def saturate(samples, drive):
     '''
     Soft clipping: pushes the sound into a curve that flattens near the
