@@ -3,11 +3,18 @@ import pygame
 
 class Menu:
     '''
-    Main menu: black background, title and options on the left.
+    The menu's pages: black background, with the title and the options
+    on the left (the main menu, leaving room for Merry's image on the
+    right) or centered (the settings).
 
     The selected option is white, like the title; the others are dimmed.
     Arrow keys or W/S move the selection, Enter or Space picks it. The
     mouse selects by hovering and picks by clicking.
+
+    A setting is an option with a value, shown as "Volume:  < 80% >": the
+    left and right arrows (or A/D) change it, and picking it moves it one
+    step forward. Esc goes back, on pages that have somewhere to go back
+    to.
     '''
     BACKGROUND_COLOR = (0, 0, 0)
     TEXT_COLOR = (255, 255, 255)
@@ -19,6 +26,7 @@ class Menu:
     TITLE_SIZE = 72
     OPTION_SIZE = 40
 
+    # Distance from the left edge, on left-aligned pages.
     MARGIN = 80
 
     # Space between the title and the first option.
@@ -31,11 +39,13 @@ class Menu:
     UP_KEYS = (pygame.K_UP, pygame.K_w)
     DOWN_KEYS = (pygame.K_DOWN, pygame.K_s)
     CONFIRM_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
+    LEFT_KEYS = (pygame.K_LEFT, pygame.K_a)
+    RIGHT_KEYS = (pygame.K_RIGHT, pygame.K_d)
 
 
-    def __init__(self, title, screen_height):
+    def __init__(self, title, screen_size):
         self.title = title
-        self.screen_height = screen_height
+        self.screen_width, self.screen_height = screen_size
 
         self.title_font = pygame.font.Font(None, self.TITLE_SIZE)
         self.option_font = pygame.font.Font(None, self.OPTION_SIZE)
@@ -46,15 +56,59 @@ class Menu:
 
         self.options = []
         self.selected = 0
+        self.back = None
+        self.centered = False
 
 
-    def set_options(self, options):
+    def set_options(self, options, back=None, selected=0, centered=False):
         '''
-        options: list of (label, action). The action is what
-        `handle_event` returns when the option is picked.
+        options: list of (label, action) or (label, action, change).
+
+        The label is text, or a function that gives it, for a value that
+        changes. The action is what `handle_event` returns when the option
+        is picked. change(step, wrap), with step -1 or 1, changes a
+        setting and makes it one; its action may be None. wrap is True
+        when the option was picked: past the last value, it starts over.
+        The arrows stop at the ends instead.
+
+        back is what `handle_event` returns on Esc, if anything. centered
+        puts the title and the options in the middle of the screen;
+        otherwise they are on the left.
         '''
         self.options = options
-        self.selected = 0
+        self.selected = selected
+        self.back = back
+        self.centered = centered
+
+
+    def _left(self, width):
+        # Where a line of text of this width starts.
+        if self.centered:
+            return (self.screen_width - width) // 2
+
+        return self.MARGIN
+
+
+    def _label(self, index):
+        label = self.options[index][0]
+
+        return label() if callable(label) else label
+
+
+    def _change(self, index):
+        option = self.options[index]
+
+        return option[2] if len(option) > 2 else None
+
+
+    def _pick(self, index):
+        change = self._change(index)
+        action = self.options[index][1]
+
+        if action is None and change is not None:
+            change(1, wrap=True)
+
+        return action
 
 
     def _title_top(self):
@@ -80,10 +134,10 @@ class Menu:
         )
 
         text_height = self.option_font.get_height()
-        width = self.option_font.size(self.options[index][0])[0]
+        width = self.option_font.size(self._label(index))[0]
 
         return pygame.Rect(
-            self.MARGIN,
+            self._left(width),
             top - (self.option_step - text_height) // 2,
             width,
             self.option_step
@@ -106,7 +160,17 @@ class Menu:
             elif event.key in self.DOWN_KEYS:
                 self.selected = (self.selected + 1) % len(self.options)
             elif event.key in self.CONFIRM_KEYS:
-                return self.options[self.selected][1]
+                return self._pick(self.selected)
+            elif event.key in self.LEFT_KEYS + self.RIGHT_KEYS:
+                change = self._change(self.selected)
+
+                if change is not None:
+                    change(
+                        -1 if event.key in self.LEFT_KEYS else 1,
+                        wrap=False
+                    )
+            elif event.key == pygame.K_ESCAPE:
+                return self.back
 
         if event.type == pygame.MOUSEMOTION:
             index = self._option_at(event.pos)
@@ -121,7 +185,7 @@ class Menu:
             index = self._option_at(event.pos)
 
             if index is not None:
-                return self.options[index][1]
+                return self._pick(index)
 
         return None
 
@@ -130,10 +194,17 @@ class Menu:
         screen.fill(self.BACKGROUND_COLOR)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)
-        screen.blit(title, (self.MARGIN, self._title_top()))
+        screen.blit(
+            title,
+            (self._left(title.get_width()), self._title_top())
+        )
 
-        for index, (label, _) in enumerate(self.options):
-            surface = self.option_font.render(label, True, self.TEXT_COLOR)
+        for index in range(len(self.options)):
+            surface = self.option_font.render(
+                self._label(index),
+                True,
+                self.TEXT_COLOR
+            )
 
             if index != self.selected:
                 surface.set_alpha(self.DIM_ALPHA)

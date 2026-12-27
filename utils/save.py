@@ -1,6 +1,6 @@
 '''
 Files kept in the user's data folder, outside the game folder, so they
-are never committed and survive game updates. Both are JSON.
+are never committed and survive game updates. All are JSON.
 
 - save.json: the progress of one playthrough: the level Merry is on, her
   ammo at its start and which of her lines were already said (each is
@@ -8,11 +8,14 @@ are never committed and survive game updates. Both are JSON.
   is finished.
 - unlocks.json: what finishing the game unlocks. Kept when the game ends
   and on New game.
+- settings.json: the player's settings, from the menu. Kept always.
 '''
 import json
 import os
 import sys
 from pathlib import Path
+
+from utils.i18n import LANGUAGES, system_language
 
 
 SAVE_VERSION = 1
@@ -20,6 +23,22 @@ SAVE_FILE_NAME = "save.json"
 
 UNLOCKS_VERSION = 1
 UNLOCKS_FILE_NAME = "unlocks.json"
+
+SETTINGS_VERSION = 1
+SETTINGS_FILE_NAME = "settings.json"
+
+# Window sizes offered, as times the game's size (800 × 600). The game
+# is always drawn at its own size and scaled, so it looks the same.
+WINDOW_SCALES = (1, 1.5, 2)
+
+DEFAULT_SETTINGS = {
+    "fullscreen": False,
+    "window_scale": 1,
+    "volume": 1.0,
+
+    # None until the first launch picks the computer's language.
+    "language": None,
+}
 
 
 def save_dir():
@@ -40,6 +59,10 @@ def save_path():
 
 def unlocks_path():
     return save_dir() / UNLOCKS_FILE_NAME
+
+
+def settings_path():
+    return save_dir() / SETTINGS_FILE_NAME
 
 
 def _write_json(path, data):
@@ -139,3 +162,49 @@ def unlock_observer():
 
     _write_unlocks(data)
 
+
+
+def load_settings():
+    '''
+    The saved settings, with the default for anything missing or not
+    understood, so a broken file never stops the game. Without a saved
+    language, the computer's is used.
+    '''
+    settings = _read_settings()
+
+    if settings["language"] is None:
+        settings["language"] = system_language()
+
+    return settings
+
+
+def _read_settings():
+    settings = dict(DEFAULT_SETTINGS)
+
+    try:
+        data = json.loads(settings_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return settings
+
+    if not isinstance(data, dict) or data.get("version") != SETTINGS_VERSION:
+        return settings
+
+    if isinstance(data.get("fullscreen"), bool):
+        settings["fullscreen"] = data["fullscreen"]
+
+    if data.get("window_scale") in WINDOW_SCALES:
+        settings["window_scale"] = data["window_scale"]
+
+    volume = data.get("volume")
+
+    if isinstance(volume, (int, float)) and not isinstance(volume, bool):
+        settings["volume"] = min(1.0, max(0.0, float(volume)))
+
+    if data.get("language") in LANGUAGES:
+        settings["language"] = data["language"]
+
+    return settings
+
+
+def write_settings(settings):
+    _write_json(settings_path(), {**settings, "version": SETTINGS_VERSION})

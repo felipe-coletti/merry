@@ -2,3 +2,4 @@
 # same push or pull request. One pair per line, paths separated by spaces.
 # Lines starting with # are ignored.
 design/README.md design/README.pt-BR.md
+locales/pt.json locales/es.json

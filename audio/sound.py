@@ -3,15 +3,16 @@ The game's sounds, all made in code (see synth). There is no music: the
 silence around them is what makes the magnum heavy. Without a sound
 device the game runs silent.
 '''
-import pygame
-
 import random
+
+import pygame
 
 from audio.synth import (
     RATE,
     lowpass,
     mix,
     noise,
+    pitch,
     saturate,
     to_bytes,
     tone,
@@ -21,8 +22,23 @@ from audio.synth import (
 
 CHANNELS = 16
 
+# Versions of each sound, so a sound heard many times in a row does not
+# repeat exactly: each has its own noise and a slightly different pitch.
+VARIATIONS = 4
 
-def _shot():
+# How far each version's pitch goes from the first, as a fraction. Small
+# for the shot, so it stays the same gun; larger for voices.
+PITCH_SPREAD = {"shot": 0.04, "hurt": 0.08, "death": 0.06}
+DEFAULT_PITCH_SPREAD = 0.06
+
+# Pitch of each version, in units of its sound's spread.
+PITCH_STEPS = (0, -1, 1, -0.5)
+
+# Each play is a little quieter or not, at random, down to this.
+MIN_PLAY_VOLUME = 0.9
+
+
+def _shot(offset):
     '''
     The magnum, built like a real shot sounds:
 
@@ -37,9 +53,9 @@ def _shot():
 
     Saturated, so it hits as hard as it can without cracking.
     '''
-    blast = noise(0.09, volume=1.0, decay=45, release=0.02, seed=1)
+    blast = noise(0.09, volume=1.0, decay=45, release=0.02, seed=1 + offset)
     body = lowpass(
-        noise(0.3, volume=1.0, decay=14, release=0.05, seed=2),
+        noise(0.3, volume=1.0, decay=14, release=0.05, seed=2 + offset),
         350
     )
 
@@ -54,12 +70,19 @@ def _shot():
     ]
 
     tail = lowpass(
-        noise(0.9, volume=0.5, attack=0.02, decay=4.5, release=0.3, seed=3),
+        noise(
+            0.9,
+            volume=0.5,
+            attack=0.02,
+            decay=4.5,
+            release=0.3,
+            seed=3 + offset
+        ),
         500
     )
 
     return saturate(mix(
-        _click(2200, seed=4, volume=0.25),
+        _click(2200, seed=4 + offset, volume=0.25),
         (0.012, [1.0, 1.0, -1.0, -0.8, -0.5]),
         (0.012, blast),
         (0.012, [value * 2.2 for value in body]),
@@ -108,13 +131,13 @@ def _splatter(seconds, drops, volume, seed):
     return mix(*parts)
 
 
-def _hurt():
+def _hurt(offset):
     '''
     Merry is hit: the impact, then a short choked grunt through her
     teeth, falling in pitch.
     '''
     return saturate(mix(
-        _impact(0.8, seed=50),
+        _impact(0.8, seed=50 + offset),
         (0.02, voice(
             290,
             0.22,
@@ -123,19 +146,19 @@ def _hurt():
             rasp=0.45,
             cutoff=1100,
             decay=6,
-            seed=51
+            seed=51 + offset
         )),
-        (0.03, _splatter(0.1, 3, 0.35, seed=52)),
+        (0.03, _splatter(0.1, 3, 0.35, seed=52 + offset)),
     ), drive=1.8)
 
 
-def _death():
+def _death(offset):
     '''
     Merry dies: a heavier impact, a cry cut short, blood spattering, a
     wet, failing breath, and her body hitting the floor.
     '''
     return saturate(mix(
-        _impact(1.0, seed=60),
+        _impact(1.0, seed=60 + offset),
         (0.02, voice(
             320,
             0.35,
@@ -144,9 +167,9 @@ def _death():
             rasp=0.5,
             cutoff=1200,
             release=0.03,
-            seed=61
+            seed=61 + offset
         )),
-        (0.04, _splatter(0.45, 9, 0.45, seed=62)),
+        (0.04, _splatter(0.45, 9, 0.45, seed=62 + offset)),
 
         # The last breath: weak, low and gurgling, fading out.
         (0.4, voice(
@@ -159,65 +182,83 @@ def _death():
             attack=0.05,
             release=0.3,
             decay=2.5,
-            seed=63
+            seed=63 + offset
         )),
 
         # The body falls.
         (0.55, tone(55, 0.3, wave="sine", volume=0.9, slide=0.5, decay=12)),
-        (0.55, lowpass(noise(0.15, volume=0.6, decay=25, seed=64), 500)),
+        (0.55, lowpass(
+            noise(0.15, volume=0.6, decay=25, seed=64 + offset),
+            500
+        )),
     ), drive=1.8)
 
 
-def _effects():
-    '''Every effect, as samples.'''
+def _effects(offset=0):
+    '''
+    Every effect, as samples. offset moves every seed, so each variation
+    has its own noise.
+    '''
     return {
-        "shot": _shot(),
+        "shot": _shot(offset),
 
         # The hammer falls on an empty chamber.
-        "empty": _click(1800, seed=10, volume=0.4),
+        "empty": _click(1800, seed=10 + offset, volume=0.4),
 
         # The cylinder swings open, then snaps shut when the reload ends.
-        "reload": mix(_click(900, seed=11), (0.06, _click(700, seed=12))),
+        "reload": mix(
+            _click(900, seed=11 + offset),
+            (0.06, _click(700, seed=12 + offset)),
+        ),
         "reload_done": mix(
-            _click(1200, seed=13, volume=0.45),
-            (0.05, noise(0.06, volume=0.3, smooth=0.5, decay=60, seed=14)),
+            _click(1200, seed=13 + offset, volume=0.45),
+            (0.05, noise(
+                0.06,
+                volume=0.3,
+                smooth=0.5,
+                decay=60,
+                seed=14 + offset
+            )),
         ),
 
         # Rounds rattling into a pocket.
         "pickup": mix(*[
-            (i * 0.04, _click(2000 - i * 250, seed=20 + i, volume=0.25))
+            (i * 0.04, _click(
+                2000 - i * 250,
+                seed=20 + offset + i,
+                volume=0.25
+            ))
             for i in range(3)
         ]),
 
         # A bullet hits a creature, or a sword blocks it.
         "hit": mix(
-            noise(0.08, volume=0.5, smooth=0.7, decay=40, seed=30),
+            noise(0.08, volume=0.5, smooth=0.7, decay=40, seed=30 + offset),
             tone(90, 0.08, wave="sine", volume=0.4, decay=30),
         ),
         "block": mix(
             tone(2400, 0.18, wave="triangle", volume=0.3, decay=25),
             tone(3600, 0.12, wave="triangle", volume=0.15, decay=35),
-            noise(0.01, volume=0.3, decay=300, seed=31),
+            noise(0.01, volume=0.3, decay=300, seed=31 + offset),
         ),
 
         # A creature dies.
         "kill": mix(
-            noise(0.25, volume=0.5, smooth=0.5, decay=14, seed=40),
+            noise(0.25, volume=0.5, smooth=0.5, decay=14, seed=40 + offset),
             tone(300, 0.25, wave="sine", volume=0.3, slide=0.4, decay=10),
         ),
 
         # Merry is hurt, and Merry dies.
-        "hurt": _hurt(),
-        "death": _death(),
+        "hurt": _hurt(offset),
+        "death": _death(offset),
     }
 
 
 class Audio:
-    # Volume of every effect, from 0 to 1. A setting, once settings exist.
-    EFFECTS_VOLUME = 1.0
-
-
     def __init__(self):
+        # Volume of every effect, from 0 to 1: the Volume setting.
+        self.volume = 1.0
+
         try:
             # pygame.init may have opened the mixer in a format of its
             # own; the sounds are made in this one.
@@ -234,17 +275,36 @@ class Audio:
 
         pygame.mixer.set_num_channels(CHANNELS)
 
-        self.effects = {
-            name: pygame.mixer.Sound(buffer=to_bytes(samples))
-            for name, samples in _effects().items()
-        }
+        self.effects = {}
+
+        for variation, step in zip(range(VARIATIONS), PITCH_STEPS):
+            for name, samples in _effects(offset=variation * 1000).items():
+                spread = PITCH_SPREAD.get(name, DEFAULT_PITCH_SPREAD)
+                samples = pitch(samples, 1 + step * spread)
+
+                self.effects.setdefault(name, []).append(
+                    pygame.mixer.Sound(buffer=to_bytes(samples))
+                )
+
+        # The version each sound played last, so the next one differs.
+        self.last = {}
+        self.rng = random.Random()
 
 
     def play(self, name):
-        if not self.enabled:
+        if not self.enabled or self.volume <= 0:
             return
 
-        channel = self.effects[name].play()
+        versions = self.effects[name]
+        choices = [
+            index for index in range(len(versions))
+            if index != self.last.get(name)
+        ]
+        index = self.rng.choice(choices)
+        self.last[name] = index
+
+        channel = versions[index].play()
 
         if channel is not None:
-            channel.set_volume(self.EFFECTS_VOLUME)
+            level = self.rng.uniform(MIN_PLAY_VOLUME, 1.0)
+            channel.set_volume(self.volume * level)

@@ -23,29 +23,44 @@ from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
+from utils.i18n import LANGUAGES, set_language, tr
 from utils.save import (
+    WINDOW_SCALES,
     delete_save,
     load_save,
+    load_settings,
     observer_unlocked,
     unlock_observer,
-    write_save
+    write_save,
+    write_settings
 )
 
 
 CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
+# The Volume setting changes by this, in a step.
+VOLUME_STEP = 0.1
+
 
 class Game:
     def __init__(self):
-        self.screen = pygame.display.set_mode(SCREEN_SIZE)
+        self.settings = load_settings()
+        set_language(self.settings["language"])
+
+        # SCALED: the game is always drawn at SCREEN_SIZE and scaled to the
+        # window or the screen, mouse included, so a bigger window or
+        # fullscreen shows the same game, only larger.
+        self.screen = pygame.display.set_mode(SCREEN_SIZE, pygame.SCALED)
+        self.window = pygame.Window.from_display_module()
         pygame.display.set_caption(SCREEN_TITLE)
+        self.apply_display()
 
         self.clock = pygame.time.Clock()
         self.running = True
 
         self.camera = Camera(self.screen.get_size())
         self.hud = HUD()
-        self.menu = Menu(SCREEN_TITLE, self.screen.get_height())
+        self.menu = Menu(SCREEN_TITLE, self.screen.get_size())
 
         self.game_over_font = pygame.font.Font(None, 72)
         self.game_over_small_font = pygame.font.Font(None, 32)
@@ -60,6 +75,7 @@ class Game:
 
         self.dialogue = DialogueBox()
         self.audio = Audio()
+        self.audio.volume = self.settings["volume"]
 
         # Ids of the lines Merry already said in this playthrough.
         self.lines_said = set()
@@ -102,18 +118,189 @@ class Game:
         self.in_menu = False
 
 
-    def open_menu(self):
+    def open_menu(self, selected=0):
         options = []
 
         if self.saved_progress() is not None:
-            options.append(("Continue", self.continue_game))
+            options.append((tr("Continue"), self.continue_game))
 
-        options.append(("New game", self.new_game))
-        options.append(("Quit", self.quit))
+        options.append((tr("New game"), self.new_game))
+        options.append((tr("Settings"), self.open_settings))
+        options.append((tr("Quit"), self.quit))
 
         self.menu.title = self.menu_title(date.today())
-        self.menu.set_options(options)
+        self.menu.set_options(options, selected=selected)
         self.in_menu = True
+
+
+    def open_settings(self, selected=0):
+        settings = self.settings
+        options = [(
+            lambda: tr(
+                "Screen:  < {value} >",
+                value=tr(
+                    "Fullscreen" if settings["fullscreen"] else "Window"
+                )
+            ),
+            None,
+            self.change_fullscreen
+        )]
+
+        # The window's size means nothing in fullscreen.
+        if not settings["fullscreen"]:
+            options.append((
+                lambda: tr(
+                    "Window size:  < {width} × {height} >",
+                    width=self.window_size()[0],
+                    height=self.window_size()[1]
+                ),
+                None,
+                self.change_window_scale
+            ))
+
+        options.append((
+            lambda: tr(
+                "Volume:  < {percent}% >",
+                percent=round(settings["volume"] * 100)
+            ),
+            None,
+            self.change_volume
+        ))
+        options.append((
+            # Each language in its own name, so anyone can find theirs.
+            lambda: tr(
+                "Language:  < {value} >",
+                value=LANGUAGES[settings["language"]]
+            ),
+            None,
+            self.change_language
+        ))
+        options.append((tr("Back"), self.close_settings))
+
+        self.menu.title = tr("Settings")
+        self.menu.set_options(
+            options,
+            back=self.close_settings,
+            selected=selected,
+            centered=True
+        )
+
+
+    def close_settings(self):
+        # Back to the main menu, on Settings.
+        self.open_menu(selected=self.settings_index)
+
+
+    @property
+    def settings_index(self):
+        return 1 if self.saved_progress() is None else 2
+
+
+    def window_size(self):
+        scale = self.settings["window_scale"]
+
+        # A size saved on a bigger screen falls back to the largest that
+        # fits this one.
+        if scale not in self.window_scales():
+            scale = self.window_scales()[-1]
+
+        return round(SCREEN_SIZE[0] * scale), round(SCREEN_SIZE[1] * scale)
+
+
+    def apply_display(self):
+        if self.settings["fullscreen"]:
+            # The desktop's own resolution: no change of video mode, and
+            # the game is scaled to fit, with bars where the shape differs.
+            self.window.set_fullscreen(desktop=True)
+            return
+
+        self.window.set_windowed()
+        self.window.size = self.window_size()
+        self.window.position = pygame.WINDOWPOS_CENTERED
+
+
+    def change_setting(self, key, value):
+        self.settings[key] = value
+
+        # A failed write must not stop the game: the setting only lasts
+        # until it closes.
+        try:
+            write_settings(self.settings)
+        except OSError as error:
+            print(f"Could not save the settings: {error}")
+
+
+    def change_fullscreen(self, step, wrap):
+        self.change_setting("fullscreen", not self.settings["fullscreen"])
+        self.apply_display()
+
+        # The Window size option comes and goes with it.
+        self.open_settings(selected=0)
+
+
+    @staticmethod
+    def window_scales():
+        '''
+        The window sizes that fit the player's screen, with some room for
+        the taskbar and the window's frame. The smallest is always there.
+        '''
+        width, height = pygame.display.get_desktop_sizes()[0]
+
+        return [
+            scale for scale in WINDOW_SCALES
+            if scale == WINDOW_SCALES[0] or (
+                SCREEN_SIZE[0] * scale <= width * 0.9
+                and SCREEN_SIZE[1] * scale <= height * 0.9
+            )
+        ]
+
+
+    def change_window_scale(self, step, wrap):
+        scales = self.window_scales()
+        current = self.settings["window_scale"]
+        index = scales.index(current) if current in scales else 0
+        index += step
+
+        if wrap:
+            index %= len(scales)
+
+        index = min(len(scales) - 1, max(0, index))
+        scale = scales[index]
+
+        self.change_setting("window_scale", scale)
+        self.apply_display()
+
+
+    def change_language(self, step, wrap):
+        codes = list(LANGUAGES)
+        index = codes.index(self.settings["language"]) + step
+
+        if wrap:
+            index %= len(codes)
+
+        index = min(len(codes) - 1, max(0, index))
+
+        self.change_setting("language", codes[index])
+        set_language(codes[index])
+
+        # Rebuilt, so Back and the title change too, on Language.
+        self.open_settings(selected=len(self.menu.options) - 2)
+
+
+    def change_volume(self, step, wrap):
+        volume = round(self.settings["volume"] + step * VOLUME_STEP, 2)
+
+        # Picked past 100%, it starts again at 0.
+        if wrap and volume > 1 + 1e-9:
+            volume = 0.0
+
+        volume = min(1.0, max(0.0, volume))
+
+        self.change_setting("volume", volume)
+        self.audio.volume = volume
+
+        # Lets the player hear the new volume.
+        self.audio.play("shot")
 
 
     @staticmethod
@@ -189,16 +376,16 @@ class Game:
             self.record_observer_unlock()
 
             self.level_end = LevelEndScreen(
-                "TO BE CONTINUED",
+                tr("TO BE CONTINUED"),
                 self.kills,
-                "R: play again    Esc: menu"
+                tr("R: play again    Esc: menu")
             )
             return
 
         self.level_end = LevelEndScreen(
-            "LEVEL COMPLETE",
+            tr("LEVEL COMPLETE"),
             self.kills,
-            "Enter: continue    Esc: menu",
+            tr("Enter: continue    Esc: menu"),
             countdown=LEVEL_END_COUNTDOWN
         )
 
@@ -374,17 +561,37 @@ class Game:
 
     def say(self, line_id):
         '''
-        Merry says a trigger's lines, only the first time it happens in a
-        playthrough.
+        Merry says a trigger's lines, until they have once been shown in
+        full in a playthrough.
         '''
-        if line_id in self.lines_said:
+        if line_id in self.lines_said or self.dialogue.pending(line_id):
             return
 
-        self.lines_said.add(line_id)
-        self.dialogue.say(LINES[line_id])
+        # Translated as she says them: the typing follows the text shown.
+        self.dialogue.say(
+            [
+                (speaker, tr(text), seconds)
+                for speaker, text, seconds in LINES[line_id]
+            ],
+            line_id
+        )
 
-        # The level and its starting ammo stay the same; only the line is
-        # added, so it is not said again after dying or on Continue.
+
+    def record_lines_shown(self):
+        '''
+        A trigger's lines count as said only once the box has shown them
+        in full: cut off by dying or leaving, they come again next time.
+        '''
+        shown = self.dialogue.take_shown()
+
+        if not shown:
+            return
+
+        self.lines_said.update(shown)
+
+        # The level and its starting ammo stay the same; only the lines
+        # are added, so they are not said again after dying or on
+        # Continue.
         self.save_progress()
 
 
@@ -479,6 +686,7 @@ class Game:
         self.update_dropped_swords(dt)
         self.update_projectiles(dt)
         self.dialogue.update(dt)
+        self.record_lines_shown()
         self.remove_dead_enemies()
         self.update_blood(dt)
 
@@ -551,7 +759,10 @@ class Game:
         if self.level_end:
             self.level_end.draw(self.screen)
         elif self.game_over:
-            self._draw_message("LOVE WINS", "R: try again    Esc: menu")
+            self._draw_message(
+                tr("LOVE WINS"),
+                tr("R: try again    Esc: menu")
+            )
 
         pygame.display.flip()
 

@@ -237,7 +237,9 @@ just there.
   does not seem to want anything from her.
 - **Merry talks to it, with subtitles,** while the level goes on. It
   never answers. Each line has its own trigger and is said once per
-  playthrough: dying or Continue does not repeat it, New game does. The
+  playthrough: dying or Continue does not repeat it, New game does. A
+  line only counts as said once the box has shown it in full; if dying
+  or leaving cuts it off, its trigger brings it again. The
   box at the bottom of the screen shows who speaks above the text, has
   room for at least two lines of text and never pauses the game. The
   text is typed in, 40 letters per second, with short pauses after
@@ -311,15 +313,38 @@ placement should sustain the pace worked out in the adrenaline section.
 - **Menu:** black background, with the title and the options on the
   left. The selected option is white, like the title; the others are
   dimmed. Title and options form one block, centered vertically, 80 px
-  from the left edge. Continue (only when there is a save), New game and
-  Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
+  from the left edge. Continue (only when there is a save), New game,
+  Settings and Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
   level goes back to the menu; nothing is lost beyond the current
   attempt, since the save holds the level start. The empty space on the
-  right is kept for art planned for the future; no game sprite appears
+  right is kept for an image of Merry, planned for the future; no game sprite appears
   in the menu, so the Observer is never shown there. On December 25, by
   the player's computer clock, the title reads "Merry Christmas"
   (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
   "Merry". Code: `ui/menu.py`.
+- **Settings:** a page of the menu, in the same style but centered, since
+  it has no image beside it. It starts from Humanity Simulator's
+  settings: Screen (Window or Fullscreen), Window size (800 × 600,
+  1200 × 900 or 1600 × 1200, only the sizes that fit the player's
+  screen, hidden in fullscreen), Volume (0 to 100%, in steps of 10,
+  playing a shot so the player hears it) and Language. The left and right arrows (or
+  A/D) change a value and stop at the ends; Enter or a click moves it
+  forward and starts over past the last one. Esc or Back returns to the
+  menu. The game is always drawn at 800 × 600 and scaled, so every size
+  shows the same game; fullscreen keeps the screen's resolution and adds
+  bars where the shape differs. There is one volume, since there is no
+  music. Kept in
+  `settings.json`, next to the save, and never reset.
+- **Languages:** English, Portuguese and Spanish, each listed in its own
+  name. The first launch uses the computer's language, if the game has
+  it, and English otherwise. Every text is written in English in the
+  code and translated through a catalog per language in `locales/`
+  (`utils/i18n.py`, from Humanity Simulator's); a text a catalog lacks
+  stays in English. Merry's lines are translated as she says them, and
+  "LOVE WINS" too ("O AMOR VENCEU", "EL AMOR VENCIÓ"). The game's name,
+  the Christmas title and Merry's name stay in English in every
+  language. The two catalogs are a translated pair, so
+  CI fails if only one changes.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
@@ -355,6 +380,11 @@ placement should sustain the pace worked out in the adrenaline section.
   a low, muffled body, a few echoes off the walls and a long dark tail,
   then saturated so it hits as hard as possible without cracking. No
   tone slides in it: a sliding tone sounds like a laser.
+- **No sound repeats exactly.** Each has 4 versions, each with its own
+  noise and a slightly different pitch (within 4% for the shot, so it
+  stays the same gun; up to 8% for Merry's voice), and each play is up
+  to 10% quieter, at random. The same version never plays twice in a
+  row.
 - **The others stay well below it:** the empty click, the cylinder
   opening and closing on a reload, rounds picked up, a bullet hitting a
   creature or a sword blocking it, a creature dying, Merry being hurt
@@ -365,7 +395,7 @@ placement should sustain the pace worked out in the adrenaline section.
   Merry's world is openly brutal, and her sounds say so. A beam's steady damage has no sound, so it does not play
   every frame.
 - **Not in the code yet:** sounds of the enemies themselves (wings, the
-  angels' beam), and a volume setting.
+  angels' beam).
 
 ## To be confirmed
 
@@ -421,6 +451,10 @@ Oldest first. The commit shows where the decision was implemented.
 | On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `e66b245` |
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
 | Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
+| The menu gets a Settings page, centered, starting from Humanity Simulator's: screen, window size and a single volume; the game is drawn at 800 × 600 and scaled | The same settings players of the other game know, minus music, which this game does not have; the main menu stays on the left for Merry's image | `61e0ca4` |
+| The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `d95c10a` |
+| Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
+| A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
 
 ## Translations
 

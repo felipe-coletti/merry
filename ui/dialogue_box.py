@@ -42,8 +42,14 @@ class DialogueBox:
         self.text_font = pygame.font.Font(None, self.TEXT_SIZE)
 
         # Lines still to show, as (speaker, text, seconds); the first is
-        # on screen.
+        # on screen. ids holds, for each, the id of the lines it belongs
+        # to, if any.
         self.queue = []
+        self.ids = []
+
+        # Ids whose lines were all fully shown, not yet taken by the game.
+        self.shown = []
+        self.reported = False
 
         # Seconds since the line on screen started, and when each of its
         # letters appears.
@@ -56,22 +62,44 @@ class DialogueBox:
         return bool(self.queue)
 
 
-    def say(self, lines):
+    def say(self, lines, line_id=None):
+        '''
+        Queues the lines. With a line_id, it is reported by take_shown once
+        the last of them has been fully typed.
+        '''
         was_idle = not self.queue
 
         self.queue.extend(lines)
+        self.ids.extend([line_id] * len(lines))
 
         if was_idle:
             self._start_line()
 
 
+    def pending(self, line_id):
+        '''Whether the lines of this id are queued or on screen.'''
+        return line_id in self.ids
+
+
+    def take_shown(self):
+        '''The ids fully shown since the last call.'''
+        shown = self.shown
+        self.shown = []
+
+        return shown
+
+
     def clear(self):
+        # Lines cut off this way were never fully shown, so their ids are
+        # not reported.
         self.queue.clear()
+        self.ids.clear()
 
 
     def _start_line(self):
         self.elapsed = 0
         self.letter_times = []
+        self.reported = False
 
         time = 0
 
@@ -98,8 +126,17 @@ class DialogueBox:
 
         self.elapsed += dt
 
+        # The last line of an id, fully typed: the player has seen it all.
+        if not self.reported and self.elapsed >= self.typed_time:
+            self.reported = True
+            line_id = self.ids[0]
+
+            if line_id is not None and line_id not in self.ids[1:]:
+                self.shown.append(line_id)
+
         if self.elapsed >= self.typed_time + self.queue[0][2]:
             self.queue.pop(0)
+            self.ids.pop(0)
 
             if self.queue:
                 self._start_line()

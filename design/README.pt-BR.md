@@ -236,7 +236,9 @@ Apenas está ali.
   justamente porque ele não parece querer nada dela.
 - **A Merry fala com ele, com legendas,** enquanto a fase continua. Ele
   nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
-  por jogo: morrer ou usar Continue não a repete, New game repete. A
+  por jogo: morrer ou usar Continue não a repete, New game repete. Uma
+  fala só conta como dita depois que a caixa a mostra por inteiro; se
+  morrer ou sair do jogo a interrompe, o gatilho a traz de novo. A
   caixa no rodapé da tela mostra quem fala acima do texto, tem espaço
   para pelo menos duas linhas de texto e nunca pausa o jogo. O texto é
   digitado, 40 letras por segundo, com pausas curtas depois da
@@ -310,15 +312,39 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Menu:** fundo preto, com o título e as opções à esquerda. A opção
   selecionada fica branca, como o título; as outras ficam com opacidade
   menor. Título e opções formam um bloco centralizado na vertical, a 80 px
-  da borda esquerda. Continue (só quando existe save), New game e Quit.
+  da borda esquerda. Continue (só quando existe save), New game,
+  Settings e Quit.
   Setas ou W/S e Enter, ou o mouse. New game sobrescreve o save sem
   perguntar. Esc durante uma fase volta ao menu;
   só se perde a tentativa atual, já que o save guarda o começo da fase.
-  O espaço vazio à direita fica para uma arte planejada para o futuro;
+  O espaço vazio à direita fica para uma imagem da Merry, planejada para
+  o futuro;
   nenhum sprite do jogo aparece no menu, então o Observer nunca é
   mostrado lá. No dia 25 de dezembro, pelo relógio do computador do
   jogador, o título vira "Merry Christmas" (`CHRISTMAS_TITLE`); nada mais
   muda, e o título da janela continua "Merry". Código: `ui/menu.py`.
+- **Configurações:** uma página do menu, no mesmo estilo, mas
+  centralizada, já que não tem imagem ao lado. Parte das configurações
+  do Humanity Simulator: Screen (janela ou tela cheia), Window size
+  (800 × 600, 1200 × 900 ou 1600 × 1200, só os tamanhos que cabem na
+  tela do jogador, escondido na tela cheia), Volume (de 0 a 100%, de 10
+  em 10, tocando um tiro para o jogador ouvir) e Language (idioma). As setas para os lados
+  (ou A/D) mudam o valor e param nas pontas; Enter ou um clique avança e
+  recomeça depois do último. Esc ou Back volta ao menu. O jogo é sempre
+  desenhado em 800 × 600 e ampliado, então todo tamanho mostra o mesmo
+  jogo; a tela cheia mantém a resolução da tela e põe faixas onde o
+  formato difere. Há um só volume, já que não há música. Fica em
+  `settings.json`, ao lado do save, e nunca é apagado.
+- **Idiomas:** inglês, português e espanhol, cada um listado no próprio
+  idioma. A primeira vez que o jogo abre, usa o idioma do computador, se
+  o jogo o tiver, e inglês se não. Todo texto é escrito em inglês no
+  código e traduzido por um catálogo por idioma em `locales/`
+  (`utils/i18n.py`, a partir do do Humanity Simulator); um texto que
+  falta no catálogo continua em inglês. As falas da Merry são traduzidas
+  na hora em que ela as diz, e "LOVE WINS" também ("O AMOR VENCEU", "EL
+  AMOR VENCIÓ"). O nome do jogo, o título de Natal e o nome da Merry
+  continuam em inglês em todos os idiomas. Os dois
+  catálogos são um par traduzido, então o CI falha se só um mudar.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -355,6 +381,11 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   cauda longa e escura, e depois saturado, para bater o mais forte
   possível sem estourar. Nenhum tom desliza nele: um tom que desliza
   soa como laser.
+- **Nenhum som se repete exatamente.** Cada um tem 4 versões, cada uma
+  com o próprio ruído e um tom um pouco diferente (até 4% no tiro, para
+  continuar sendo a mesma arma; até 8% na voz da Merry), e cada vez que
+  toca sai até 10% mais baixo, ao acaso. A mesma versão nunca toca duas
+  vezes seguidas.
 - **Os outros ficam bem abaixo dele:** o clique sem bala, o tambor
   abrindo e fechando na recarga, as balas recolhidas, a bala acertando
   uma criatura ou uma espada bloqueando, uma criatura morrendo, a Merry
@@ -366,7 +397,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   dizem isso. O dano contínuo de um raio não tem som, para
   não tocar a cada quadro.
 - **Ainda não está no código:** os sons dos próprios inimigos (asas, o
-  raio dos anjos) e um ajuste de volume.
+  raio dos anjos).
 
 ## A confirmar
 
@@ -422,6 +453,10 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
+| O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `61e0ca4` |
+| O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `d95c10a` |
+| Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
+| Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
 
 ## Traduções
 
