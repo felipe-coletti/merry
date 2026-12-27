@@ -363,9 +363,9 @@ Oldest first. The commit shows where the decision was implemented.
 | Level end screen in the death screen's style, with the kill total; a 5 s countdown that nothing pauses starts the next level | A pause to see what Merry did without breaking momentum; no "X of Y", so the exit never turns into clearing the level | `2784207` |
 | A single save file in the user's data folder, written at the start of each level; the game continues from where the player stopped, with no level select | Simple to keep and to reason about; a broken file only costs the save, never a crash | `6b63179` |
 | Gates mark exits and entrances; the entrance closes behind Merry, except at the boss arena, which closes when the fight starts | Show there is no way back, while still allowing the trip back for ammo before the boss | not implemented |
-| After the game is finished, the Observer from Humanity Simulator follows Merry, with no mechanical advantage, no dialogue and no explanation | The only being that follows Merry for no apparent reason; its motivation belongs to the player | not implemented |
-| Bullets go through the Observer without hitting it, damaging it or changing its behavior | The same lack of answer as to everything else Merry tries, violence included | not implemented |
-| The Observer uses Humanity Simulator's sprite and bob | Recognizable to those who played the other game, without explaining its origin | not implemented |
+| After the game is finished, the Observer from Humanity Simulator follows Merry, with no mechanical advantage, no dialogue and no explanation | The only being that follows Merry for no apparent reason; its motivation belongs to the player | `52be852` |
+| Bullets go through the Observer without hitting it, damaging it or changing its behavior | The same lack of answer as to everything else Merry tries, violence included | `52be852` |
+| The Observer uses Humanity Simulator's sprite and bob | Recognizable to those who played the other game, without explaining its origin | `52be852` |
 
 ## Translations
 

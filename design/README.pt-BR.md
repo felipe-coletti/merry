@@ -363,9 +363,9 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Tela de fim de fase no estilo da tela de morte, com o total de mortes; uma contagem de 5 s, que nada pausa, começa a próxima fase | Uma pausa para ver o que a Merry fez sem quebrar o embalo; sem "X de Y", para a saída nunca virar limpar a fase | `2784207` |
 | Um arquivo de save só, na pasta de dados do usuário, gravado no começo de cada fase; o jogo continua de onde o jogador parou, sem escolha de fases | Simples de manter e de entender; um arquivo estragado só custa o save, nunca trava o jogo | `6b63179` |
 | Portões marcam saídas e entradas; a entrada se fecha atrás da Merry, exceto na arena do chefe, que se fecha quando a luta começa | Mostrar que não tem volta, mas ainda permitir voltar para buscar munição antes do chefe | não implementado |
-| Depois de zerar, o Observer do Humanity Simulator acompanha a Merry, sem vantagem mecânica, sem diálogo e sem explicação | O único ser que acompanha a Merry sem razão aparente; a motivação dele pertence ao jogador | não implementado |
-| A bala atravessa o Observer sem atingi-lo, danificá-lo ou interferir no comportamento dele | A mesma falta de resposta a tudo o que a Merry tenta, violência incluída | não implementado |
-| O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | não implementado |
+| Depois de zerar, o Observer do Humanity Simulator acompanha a Merry, sem vantagem mecânica, sem diálogo e sem explicação | O único ser que acompanha a Merry sem razão aparente; a motivação dele pertence ao jogador | `52be852` |
+| A bala atravessa o Observer sem atingi-lo, danificá-lo ou interferir no comportamento dele | A mesma falta de resposta a tudo o que a Merry tenta, violência incluída | `52be852` |
+| O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | `52be852` |
 
 ## Traduções
 
