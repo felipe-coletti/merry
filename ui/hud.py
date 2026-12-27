@@ -1,7 +1,6 @@
 import math
 
-import pygame
-
+from ui.canvas import Font
 from utils.i18n import tr
 
 
@@ -17,8 +16,8 @@ class HUD:
 
 
     def __init__(self):
-        self.font = pygame.font.Font(None, 28)
-        self.small_font = pygame.font.Font(None, 22)
+        self.font = Font(28)
+        self.small_font = Font(22)
 
 
     def draw(self, screen, player):
@@ -126,18 +125,16 @@ class HUD:
         background_color,
         fill_color
     ):
-        background = pygame.Rect(position, (self.BAR_WIDTH, self.BAR_HEIGHT))
+        x, y = position
 
-        pygame.draw.rect(screen, background_color, background)
+        screen.fill(background_color, (x, y, self.BAR_WIDTH, self.BAR_HEIGHT))
 
         if maximum <= 0:
             return
 
         ratio = max(0, min(value / maximum, 1))
 
-        fill = pygame.Rect(
-            position,
-            (self.BAR_WIDTH * ratio, self.BAR_HEIGHT)
+        screen.fill(
+            fill_color,
+            (x, y, self.BAR_WIDTH * ratio, self.BAR_HEIGHT)
         )
-
-        pygame.draw.rect(screen, fill_color, fill)

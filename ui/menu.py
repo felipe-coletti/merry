@@ -1,5 +1,7 @@
 import pygame
 
+from ui.canvas import Font
+
 
 class Menu:
     '''
@@ -47,17 +49,25 @@ class Menu:
         self.title = title
         self.screen_width, self.screen_height = screen_size
 
-        self.title_font = pygame.font.Font(None, self.TITLE_SIZE)
-        self.option_font = pygame.font.Font(None, self.OPTION_SIZE)
-
-        self.option_step = round(
-            self.option_font.get_linesize() * self.OPTION_LINE_SPACING
-        )
+        self.title_font = Font(self.TITLE_SIZE)
+        self.option_font = Font(self.OPTION_SIZE)
 
         self.options = []
         self.selected = 0
         self.back = None
         self.centered = False
+
+
+    def resize(self, screen_size):
+        '''The screen's size in units, when the display changes.'''
+        self.screen_width, self.screen_height = screen_size
+
+
+    @property
+    def option_step(self):
+        return round(
+            self.option_font.get_linesize() * self.OPTION_LINE_SPACING
+        )
 
 
     def set_options(self, options, back=None, selected=0, centered=False):

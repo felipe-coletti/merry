@@ -6,6 +6,18 @@ What if paradise was a place where all our ideas about the divine were true at t
 
 What if a woman went there to kill someone?
 
+## Running
+
+Merry needs Python 3 and [pygame-ce](https://pyga.me/) 2.5, not plain
+pygame: both install as `pygame`, and plain pygame lacks parts the game
+uses. A virtual environment keeps it apart from the system's packages:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python main.py
+```
+
 ## License
 
 The **source code** is released under the [MIT License](LICENSE).
