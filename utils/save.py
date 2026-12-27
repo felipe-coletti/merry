@@ -1,8 +1,11 @@
 '''
-A single save file: the level Merry is on and her ammo at its start.
+Files kept in the user's data folder, outside the game folder, so they
+are never committed and survive game updates. Both are JSON.
 
-The file is JSON in the user's data folder, outside the game folder, so
-it is never committed and survives game updates.
+- save.json: the progress, the level Merry is on and her ammo at its
+  start. Deleted when the game is finished.
+- unlocks.json: what finishing the game unlocks. Kept when the game ends
+  and on New game.
 '''
 import json
 import os
@@ -12,6 +15,9 @@ from pathlib import Path
 
 SAVE_VERSION = 1
 SAVE_FILE_NAME = "save.json"
+
+UNLOCKS_VERSION = 1
+UNLOCKS_FILE_NAME = "unlocks.json"
 
 
 def save_dir():
@@ -30,9 +36,29 @@ def save_path():
     return save_dir() / SAVE_FILE_NAME
 
 
+def unlocks_path():
+    return save_dir() / UNLOCKS_FILE_NAME
+
+
+def _write_json(path, data):
+    '''
+    Writes to a temporary file and then replaces the target with it, so the
+    old file stays whole if the game closes midway.
+    '''
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    os.replace(temporary, path)
+
+
 def _is_count(value):
     # bool is a subclass of int; true/false in the file is not a count.
-    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+    return (
+        isinstance(value, int)
+        and not isinstance(value, bool)
+        and value >= 0
+    )
 
 
 def load_save():
@@ -60,25 +86,38 @@ def load_save():
 
 
 def write_save(level, ammo):
-    '''
-    Writes to a temporary file and then replaces the save with it, so the
-    old save stays whole if the game closes midway.
-    '''
     magazine, reserve = ammo
 
-    data = {
+    _write_json(save_path(), {
         "version": SAVE_VERSION,
         "level": level,
         "ammo": {"magazine": magazine, "reserve": reserve},
-    }
-
-    path = save_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    os.replace(temporary, path)
+    })
 
 
 def delete_save():
     save_path().unlink(missing_ok=True)
+
+
+def observer_unlocked():
+    '''
+    True once the game has been finished. A missing or broken file counts
+    as nothing unlocked.
+    '''
+    try:
+        data = json.loads(unlocks_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+
+    return (
+        isinstance(data, dict)
+        and data.get("version") == UNLOCKS_VERSION
+        and data.get("observer") is True
+    )
+
+
+def unlock_observer():
+    _write_json(unlocks_path(), {
+        "version": UNLOCKS_VERSION,
+        "observer": True,
+    })

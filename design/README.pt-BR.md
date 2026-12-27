@@ -216,6 +216,50 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
   oculta por padrão para parte dos usuários. Decidir cedo o quanto a arte
   vai mostrar.
 
+### Observer (em parte no código)
+
+Código: `entities/characters/observer.py`
+
+**Conceito:** depois de zerar o jogo uma vez, uma pequena figura branca
+passa a acompanhar a Merry. É o Observer do Humanity Simulator, mas o jogo
+nunca diz isso nem explica de onde ele vem. Ele não luta, não dá recursos,
+não abre caminhos e não oferece nenhuma vantagem mecânica (pilar 2).
+Apenas está ali.
+
+- **A inversão:** no Humanity Simulator, ele observava pessoas que nunca
+  o percebiam. Aqui, acompanha alguém que o vê e questiona sua existência.
+- **A Merry tenta entendê-lo:** aproxima o rosto, acena diante dos olhos
+  dele, pergunta de onde ele veio, tenta descobrir se ele entende suas
+  palavras, espera que pisque. Nenhuma resposta: ele não tem nada além de
+  olhos, e não pisca.
+- **Com o tempo,** ela talvez se acostume com a companhia dele,
+  justamente porque ele não parece querer nada dela.
+- **A Merry fala com ele, com legendas,** no meio das primeiras fases
+  em que ele aparece, enquanto a fase continua. Ele nunca responde.
+- **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,
+  e aí a adrenalina cai como em qualquer outra parada: o jogo não pede
+  essa pausa, só deixa que ela custe alguma coisa (pilar 1).
+- **Cutscenes breves** podem vir depois, como um sistema futuro.
+- **Nenhum diálogo dele, sem habilidades, sem explicação oficial.** O
+  nome fica só Observer. A verdadeira motivação dele pertence ao jogador.
+- **Atirar nele não faz nada:** a bala atravessa sem atingi-lo,
+  danificá-lo ou interferir no comportamento dele.
+- **Visual:** o mesmo sprite do Humanity Simulator
+  (`assets/sprites/characters/observer.png` lá): 4 quadros de 16 × 16, um
+  por direção, na escala 3 (48 × 48 na tela), um passo acima da escala 2
+  da Merry, para o olho dele ser lido de relance. Flutua com o mesmo
+  sobe e desce de lá, uma onda senoidal de 2 pixels nativos com
+  `BOB_SPEED` 2,5 (cerca de 2,5 s por ciclo), e ignora o terreno.
+  Flutua 40 px acima do seu ponto no chão, fica a 70 px dos pés da
+  Merry, diminuindo a distância um pouco a cada quadro, para ficar para
+  trás quando ela corre, e sempre olha para ela.
+- **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
+  do save. Ao contrário do save, ele é mantido quando o jogo termina e em
+  New game. A partir daí, o Observer está em todas as fases.
+- **Ainda não está no código:** as tentativas da Merry de entendê-lo,
+  as falas dela com legenda e as cutscenes. Elas esperam as animações
+  dela, um sistema de legendas e os pontos em aberto abaixo.
+
 ## Level design
 
 **Objetivo:** o jogador pega embalo no começo da fase e corre para manter a
@@ -251,10 +295,13 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Menu:** fundo preto, com o título e as opções à esquerda. A opção
   selecionada fica branca, como o título; as outras ficam com opacidade
   menor. Título e opções formam um bloco centralizado na vertical, a 80 px
-  da borda esquerda. Continue (só quando existe save), New game e Quit. Setas ou W/S e Enter, ou o mouse. New game
-  sobrescreve o save sem perguntar. Esc durante uma fase volta ao menu;
+  da borda esquerda. Continue (só quando existe save), New game e Quit.
+  Setas ou W/S e Enter, ou o mouse. New game sobrescreve o save sem
+  perguntar. Esc durante uma fase volta ao menu;
   só se perde a tentativa atual, já que o save guarda o começo da fase.
-  Código: `ui/menu.py`.
+  O espaço vazio à direita fica para uma arte planejada para o futuro;
+  nenhum sprite do jogo aparece no menu, então o Observer nunca é
+  mostrado lá. Código: `ui/menu.py`.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -288,6 +335,9 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
   tempos, e qual deles causa o golpe de 200.
 - **Se a luta contra Afrodite tem fases de conjunto de ataques.**
 - **Retorno visual da adrenalina** além da barra no HUD.
+- **Observer:** como aparece que ela se acostumou (ideia: as
+  tentativas ficam mais raras até ela só parar ao lado dele); o que a
+  Merry diz e em quais fases.
 
 ## Registro de decisões
 
@@ -321,6 +371,11 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Tela de fim de fase no estilo da tela de morte, com o total de mortes; uma contagem de 5 s, que nada pausa, começa a próxima fase | Uma pausa para ver o que a Merry fez sem quebrar o embalo; sem "X de Y", para a saída nunca virar limpar a fase | `2784207` |
 | Um arquivo de save só, na pasta de dados do usuário, gravado no começo de cada fase; o jogo continua de onde o jogador parou, sem escolha de fases | Simples de manter e de entender; um arquivo estragado só custa o save, nunca trava o jogo | `6b63179` |
 | Portões marcam saídas e entradas; a entrada se fecha atrás da Merry, exceto na arena do chefe, que se fecha quando a luta começa | Mostrar que não tem volta, mas ainda permitir voltar para buscar munição antes do chefe | não implementado |
+| Depois de zerar, o Observer do Humanity Simulator acompanha a Merry, sem vantagem mecânica, sem diálogo e sem explicação | O único ser que acompanha a Merry sem razão aparente; a motivação dele pertence ao jogador | `52be852` |
+| A bala atravessa o Observer sem atingi-lo, danificá-lo ou interferir no comportamento dele | A mesma falta de resposta a tudo o que a Merry tenta, violência incluída | `52be852` |
+| O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | `52be852` |
+| O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
+| O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 
 ## Traduções
 
