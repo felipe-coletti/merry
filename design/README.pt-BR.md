@@ -437,7 +437,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
-| O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `MENU_COMMIT` |
+| O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `61e0ca4` |
 
 ## Traduções
 
