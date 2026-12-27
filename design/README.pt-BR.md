@@ -238,7 +238,11 @@ Apenas está ali.
   nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
   por jogo: morrer ou usar Continue não a repete, New game repete. A
   caixa no rodapé da tela mostra quem fala acima do texto, tem espaço
-  para pelo menos duas linhas de texto e nunca pausa o jogo.
+  para pelo menos duas linhas de texto e nunca pausa o jogo. O texto é
+  digitado, 40 letras por segundo, com pausas curtas depois da
+  pontuação, então "..." aparece um ponto de cada vez; o tempo da fala na
+  tela só começa quando ela termina de ser digitada, para a digitação
+  nunca roubar tempo de leitura.
 - **Primeira fala:** a primeira vez que o jogador atira nele. A bala
   atravessa e, logo depois, a Merry diz "..." e então "What are you?".
 - **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,

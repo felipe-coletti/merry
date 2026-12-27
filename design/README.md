@@ -239,7 +239,10 @@ just there.
   never answers. Each line has its own trigger and is said once per
   playthrough: dying or Continue does not repeat it, New game does. The
   box at the bottom of the screen shows who speaks above the text, has
-  room for at least two lines of text and never pauses the game.
+  room for at least two lines of text and never pauses the game. The
+  text is typed in, 40 letters per second, with short pauses after
+  punctuation, so "..." comes one dot at a time; a line's time on screen
+  starts only once it is fully typed, so typing never cuts into reading.
 - **First line:** the first time the player shoots at it. The bullet
   goes through, and right after it Merry says "..." and then "What are
   you?".

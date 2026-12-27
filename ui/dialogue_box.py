@@ -6,6 +6,10 @@ class DialogueBox:
     Lines, one at a time, in a box along the bottom of the screen, with the
     name of who speaks above the text.
 
+    The text is typed in, a letter at a time, with short pauses after
+    punctuation, so "..." comes one dot at a time. A line's time on screen
+    only starts once it is fully typed, so typing never cuts into reading.
+
     The box always has room for at least two lines of text and grows when
     a line wraps into more. It never pauses the game: each line stays for
     its time and then the next one comes, while the level goes on.
@@ -26,6 +30,12 @@ class DialogueBox:
     PADDING = 16
     NAME_GAP = 6
 
+    # Typing speed, in letters per second.
+    LETTERS_PER_SECOND = 40
+
+    # Extra seconds after a letter, to read like a voice pausing.
+    PAUSES = {".": 0.3, "!": 0.3, "?": 0.3, ",": 0.15}
+
 
     def __init__(self):
         self.name_font = pygame.font.Font(None, self.NAME_SIZE)
@@ -34,7 +44,11 @@ class DialogueBox:
         # Lines still to show, as (speaker, text, seconds); the first is
         # on screen.
         self.queue = []
-        self.time_left = 0
+
+        # Seconds since the line on screen started, and when each of its
+        # letters appears.
+        self.elapsed = 0
+        self.letter_times = []
 
 
     @property
@@ -48,24 +62,47 @@ class DialogueBox:
         self.queue.extend(lines)
 
         if was_idle:
-            self.time_left = self.queue[0][2]
+            self._start_line()
 
 
     def clear(self):
         self.queue.clear()
 
 
+    def _start_line(self):
+        self.elapsed = 0
+        self.letter_times = []
+
+        time = 0
+
+        for letter in self.queue[0][1]:
+            time += 1 / self.LETTERS_PER_SECOND
+            self.letter_times.append(time)
+            time += self.PAUSES.get(letter, 0)
+
+
+    @property
+    def typed_time(self):
+        # When the last letter appears; the line's own time starts then.
+        return self.letter_times[-1] if self.letter_times else 0
+
+
+    @property
+    def visible_letters(self):
+        return sum(1 for time in self.letter_times if time <= self.elapsed)
+
+
     def update(self, dt):
         if not self.queue:
             return
 
-        self.time_left -= dt
+        self.elapsed += dt
 
-        if self.time_left <= 0:
+        if self.elapsed >= self.typed_time + self.queue[0][2]:
             self.queue.pop(0)
 
             if self.queue:
-                self.time_left = self.queue[0][2]
+                self._start_line()
 
 
     def _wrap(self, text, width):
@@ -124,9 +161,19 @@ class DialogueBox:
         screen.blit(name, (x, y))
         y += name.get_height() + self.NAME_GAP
 
+        # The whole text is wrapped first, so a word being typed never
+        # jumps to the next line.
+        letters_left = self.visible_letters
+
         for line in text_lines:
-            screen.blit(
-                self.text_font.render(line, True, self.TEXT_COLOR),
-                (x, y)
-            )
+            shown = line[:letters_left]
+
+            if shown:
+                screen.blit(
+                    self.text_font.render(shown, True, self.TEXT_COLOR),
+                    (x, y)
+                )
+
+            # The space the wrap removed between lines was also typed.
+            letters_left = max(0, letters_left - len(line) - 1)
             y += line_height
