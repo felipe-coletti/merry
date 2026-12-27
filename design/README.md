@@ -216,6 +216,37 @@ symbol of love in that world, the incarnation of lust.
   and itch.io, and depending on the level declared, the page may be hidden
   by default for part of the users. Decide early how much the art shows.
 
+### Observer (planned, not in the code yet)
+
+**Concept:** after the game is finished once, a small white figure starts
+following Merry. It is the Observer from Humanity Simulator, but the game
+never says so or explains where it comes from. It does not fight, give
+resources, open paths or offer any mechanical advantage (pillar 2). It is
+just there.
+
+- **The inversion:** in Humanity Simulator it watched people who never
+  noticed it. Here it follows someone who sees it and questions its
+  existence.
+- **Merry tries to understand it:** she brings her face close, waves in
+  front of its eyes, asks where it came from, tries to find out whether it
+  understands her, waits for it to blink. No answer: it has nothing but
+  eyes, and it does not blink.
+- **Over time** she may get used to its company, precisely because it
+  does not seem to want anything from her.
+- **Stopping costs adrenaline:** looking at it is the only reason the game
+  gives to stop, and the bar drops meanwhile (pillar 1).
+- **No dialogue, no abilities, no official explanation.** Its name stays
+  just Observer. Its true motivation belongs to the player.
+- **Shooting it does nothing:** the bullet goes through it without
+  hitting it, damaging it or changing how it behaves.
+- **Look:** the same sprite as in Humanity Simulator
+  (`assets/sprites/characters/observer.png` there): 4 frames of 16 × 16,
+  one per direction, at Merry's scale of 2 (32 × 32 on screen). It floats
+  with the same bob as there, a sine wave of 2 native pixels at
+  `BOB_SPEED` 2.5 (about 2.5 s per cycle), and ignores the terrain.
+- **Unlock:** needs its own record, kept when the game ends and on New
+  game, since the progress save is deleted at the end.
+
 ## Level design
 
 **Goal:** the player builds up momentum at the start of the level and runs
@@ -288,6 +319,9 @@ Things mentioned but not yet defined or remembered:
   and which one deals the 200-damage hit.
 - **Whether Aphrodite's fight has move-set phases.**
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
+- **Observer:** how her getting used to it shows (idea: her
+  attempts grow rarer until she just stops beside it); how the player
+  triggers her attempts; whether it appears in the menu once unlocked.
 
 ## Decision log
 
@@ -321,6 +355,9 @@ Oldest first. The commit shows where the decision was implemented.
 | Level end screen in the death screen's style, with the kill total; a 5 s countdown that nothing pauses starts the next level | A pause to see what Merry did without breaking momentum; no "X of Y", so the exit never turns into clearing the level | `2784207` |
 | A single save file in the user's data folder, written at the start of each level; the game continues from where the player stopped, with no level select | Simple to keep and to reason about; a broken file only costs the save, never a crash | `6b63179` |
 | Gates mark exits and entrances; the entrance closes behind Merry, except at the boss arena, which closes when the fight starts | Show there is no way back, while still allowing the trip back for ammo before the boss | not implemented |
+| After the game is finished, the Observer from Humanity Simulator follows Merry, with no mechanical advantage, no dialogue and no explanation | The only being that follows Merry for no apparent reason; its motivation belongs to the player | not implemented |
+| Bullets go through the Observer without hitting it, damaging it or changing its behavior | The same lack of answer as to everything else Merry tries, violence included | not implemented |
+| The Observer uses Humanity Simulator's sprite and bob | Recognizable to those who played the other game, without explaining its origin | not implemented |
 
 ## Translations
 
