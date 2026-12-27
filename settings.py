@@ -3,6 +3,10 @@ SCREEN_HEIGHT = 600
 SCREEN_SIZE = (SCREEN_WIDTH, SCREEN_HEIGHT)
 SCREEN_TITLE = 'Merry'
 
+# Menu title on December 25, by the player's computer clock. The window
+# title stays SCREEN_TITLE.
+CHRISTMAS_TITLE = 'Merry Christmas'
+
 SKY_COLOR = (163, 212, 255)
 OBSTACLE_COLOR = (240, 240, 240)
 EXIT_COLOR = (255, 200, 60)

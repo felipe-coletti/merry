@@ -301,8 +301,10 @@ placement should sustain the pace worked out in the adrenaline section.
   level goes back to the menu; nothing is lost beyond the current
   attempt, since the save holds the level start. The empty space on the
   right is kept for art planned for the future; no game sprite appears
-  in the menu, so the Observer is never shown there. Code:
-  `ui/menu.py`.
+  in the menu, so the Observer is never shown there. On December 25, by
+  the player's computer clock, the title reads "Merry Christmas"
+  (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
+  "Merry". Code: `ui/menu.py`.
 - **Gates (planned, waiting for the pixel art):** a gate marks each exit
   and each entrance. Exits stay open; the entrance closes behind Merry,
   showing there is no way back. The boss arena entrance is the exception:
@@ -377,6 +379,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The Observer uses Humanity Simulator's sprite and bob | Recognizable to those who played the other game, without explaining its origin | `52be852` |
 | The Observer never makes Merry stop; she talks to it with subtitles during the first levels where it appears; the player may stop out of curiosity, paying for it in adrenaline | Curiosity is the player's own, never required; the game only lets the pause cost something | not implemented |
 | The menu's empty space is kept for future art; no game sprite appears in the menu | Leaves room for the art and keeps the Observer a surprise for those who have not finished the game | not implemented |
+| On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `XMAS_COMMIT` |
 
 ## Translations
 
