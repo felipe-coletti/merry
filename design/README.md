@@ -459,7 +459,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `d95c10a` |
 | Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
 | A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
-| Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `DISPLAY_COMMIT` |
+| Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `882b0fb` |
 
 ## Translations
 

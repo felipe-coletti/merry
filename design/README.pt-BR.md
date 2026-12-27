@@ -462,7 +462,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `d95c10a` |
 | Todo som tem 4 versões com ruído e tom próprios, nunca a mesma duas vezes seguidas | Um tiro ouvido dezenas de vezes por fase não pode soar como um loop | `5370163` |
 | Uma fala só conta como dita depois que a caixa a mostra por inteiro | O jogador precisa tê-la visto; uma interrompida pela morte volta | `7c31dcc` |
-| A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `DISPLAY_COMMIT` |
+| A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `882b0fb` |
 
 ## Traduções
 
