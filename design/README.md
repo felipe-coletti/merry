@@ -343,6 +343,30 @@ placement should sustain the pace worked out in the adrenaline section.
     not dodge, so damage was ignored. The real difficulty, mostly around
     the angels, still needs playtesting.
 
+## Sound
+
+- **Made in code, no music.** Every sound is synthesized when the game
+  starts (`audio/`), from the same waves and noise as Humanity
+  Simulator's sounds. There is no music: the silence around the shots is
+  what makes them heavy.
+- **The shot is the loudest sound in the game.** It is built the way a
+  real shot sounds: the hammer's click, the crack of air, the muzzle
+  blast (noise across every frequency, gone in hundredths of a second),
+  a low, muffled body, a few echoes off the walls and a long dark tail,
+  then saturated so it hits as hard as possible without cracking. No
+  tone slides in it: a sliding tone sounds like a laser.
+- **The others stay well below it:** the empty click, the cylinder
+  opening and closing on a reload, rounds picked up, a bullet hitting a
+  creature or a sword blocking it, a creature dying, Merry being hurt
+  and dying.
+- **Merry's pain is not softened.** Being hurt is a blow into flesh, a
+  spatter and a choked grunt; dying is a heavier blow, a cry cut short,
+  blood hitting the floor, a gurgling last breath and her body falling.
+  Merry's world is openly brutal, and her sounds say so. A beam's steady damage has no sound, so it does not play
+  every frame.
+- **Not in the code yet:** sounds of the enemies themselves (wings, the
+  angels' beam), and a volume setting.
+
 ## To be confirmed
 
 Things mentioned but not yet defined or remembered:
@@ -396,6 +420,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The menu's empty space is kept for future art; no game sprite appears in the menu | Leaves room for the art and keeps the Observer a surprise for those who have not finished the game | not implemented |
 | On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `e66b245` |
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
+| Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `4378435` |
 
 ## Translations
 

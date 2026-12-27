@@ -2,6 +2,7 @@ from datetime import date
 
 import pygame
 
+from audio.sound import Audio
 from dialogue.lines import LINES
 from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
@@ -58,6 +59,7 @@ class Game:
         self.observer_unlocked = observer_unlocked()
 
         self.dialogue = DialogueBox()
+        self.audio = Audio()
 
         # Ids of the lines Merry already said in this playthrough.
         self.lines_said = set()
@@ -290,13 +292,23 @@ class Game:
                 event.type == pygame.MOUSEBUTTONDOWN
                 and event.button == pygame.BUTTON_LEFT
             ):
-                projectile = self.player.weapon.shoot()
+                weapon = self.player.weapon
+                projectile = weapon.shoot()
 
                 if projectile:
                     self.projectiles.append(projectile)
+                    self.audio.play("shot")
+                elif weapon.ammo <= 0 and not weapon.reloading:
+                    self.audio.play("empty")
 
             if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-                self.player.weapon.reload()
+                weapon = self.player.weapon
+                was_reloading = weapon.reloading
+
+                weapon.reload()
+
+                if weapon.reloading and not was_reloading:
+                    self.audio.play("reload")
 
 
     def update_ammo_pickups(self):
@@ -305,6 +317,7 @@ class Game:
                 self.player.weapon.add_ammo(pickup.AMMO_AMOUNT)
 
                 self.ammo_pickups.remove(pickup)
+                self.audio.play("pickup")
 
 
     def update_enemies(self, dt):
@@ -343,11 +356,17 @@ class Game:
 
                 for blocker in enemy.projectile_blockers:
                     if blocker.collides_with(test_rect, projectile.mask):
+                        self.audio.play("block")
                         return True
 
                 if enemy.rect.colliderect(test_rect):
                     enemy.awake = True
                     enemy.take_damage(projectile.damage)
+
+                    # The kill sound comes when it is removed.
+                    if not enemy.dead:
+                        self.audio.play("hit")
+
                     return True
 
         return False
@@ -404,6 +423,7 @@ class Game:
 
             self.enemies.remove(enemy)
             self.kills += 1
+            self.audio.play("kill")
 
             self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
 
@@ -434,6 +454,11 @@ class Game:
 
             return
 
+        # To hear what changed this frame: a hit on Merry and the end of
+        # a reload.
+        last_damage = self.player.last_damage
+        was_reloading = self.player.weapon.reloading
+
         keys = pygame.key.get_pressed()
 
         # The player moves first; the camera follows in the same frame,
@@ -459,10 +484,17 @@ class Game:
 
         self.player.update_adrenaline()
 
+        if was_reloading and not self.player.weapon.reloading:
+            self.audio.play("reload_done")
+
         if self.player.dead:
             self.create_blood(self.player.rect.midbottom)
+            self.audio.play("death")
 
             self.game_over = True
+        elif self.player.last_damage != last_damage:
+            # Only impacts: a beam's steady damage would play every frame.
+            self.audio.play("hurt")
 
 
     def _draw_centered_text(self, text, font, offset_y):

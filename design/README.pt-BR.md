@@ -342,6 +342,32 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
     desvia, então o dano foi ignorado. A dificuldade real, principalmente
     perto dos anjos, ainda precisa ser testada jogando.
 
+## Som
+
+- **Feito em código, sem música.** Todo som é sintetizado quando o jogo
+  abre (`audio/`), com as mesmas ondas e o mesmo ruído dos sons do
+  Humanity Simulator. Não há música: o silêncio em volta dos tiros é o
+  que dá peso a eles.
+- **O tiro é o som mais forte do jogo.** Ele é feito como um tiro de
+  verdade soa: o clique do cão, o estalo do ar, o estampido da boca do
+  cano (ruído em todas as frequências, que some em centésimos de
+  segundo), um corpo grave e abafado, alguns ecos nas paredes e uma
+  cauda longa e escura, e depois saturado, para bater o mais forte
+  possível sem estourar. Nenhum tom desliza nele: um tom que desliza
+  soa como laser.
+- **Os outros ficam bem abaixo dele:** o clique sem bala, o tambor
+  abrindo e fechando na recarga, as balas recolhidas, a bala acertando
+  uma criatura ou uma espada bloqueando, uma criatura morrendo, a Merry
+  sendo ferida e morrendo.
+- **A dor da Merry não é suavizada.** Ser ferida é um golpe na carne, um
+  respingo e um gemido abafado; morrer é um golpe mais pesado, um grito
+  cortado, sangue caindo no chão, um último fôlego gorgolejante e o corpo
+  caindo. O mundo da Merry é escancaradamente brutal, e os sons dela
+  dizem isso. O dano contínuo de um raio não tem som, para
+  não tocar a cada quadro.
+- **Ainda não está no código:** os sons dos próprios inimigos (asas, o
+  raio dos anjos) e um ajuste de volume.
+
 ## A confirmar
 
 Coisas mencionadas, mas ainda não definidas ou lembradas:
@@ -395,6 +421,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
+| Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `4378435` |
 
 ## Traduções
 
