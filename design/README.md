@@ -445,7 +445,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `f96431f` |
 | Sounds are synthesized in code and there is no music; the shot is the loudest sound, in layers and saturated | The same approach as Humanity Simulator; the silence gives the magnum its weight | `9858002` |
 | The menu gets a Settings page, centered, starting from Humanity Simulator's: screen, window size and a single volume; the game is drawn at 800 × 600 and scaled | The same settings players of the other game know, minus music, which this game does not have; the main menu stays on the left for Merry's image | `61e0ca4` |
-| The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `I18N_COMMIT` |
+| The game is in English, Portuguese and Spanish, chosen in Settings and first taken from the computer; the name and the Christmas title stay in English, "LOVE WINS" is translated | The languages Humanity Simulator already has; the name and the Christmas title work like names, while "LOVE WINS" is a line the player must read | `d95c10a` |
 
 ## Translations
 

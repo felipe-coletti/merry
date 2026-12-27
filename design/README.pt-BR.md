@@ -447,7 +447,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `f96431f` |
 | Os sons são sintetizados em código e não há música; o tiro é o som mais forte, em camadas e saturado | A mesma abordagem do Humanity Simulator; o silêncio dá peso à magnum | `9858002` |
 | O menu ganha uma página de configurações, centralizada, partindo das do Humanity Simulator: tela, tamanho da janela e um só volume; o jogo é desenhado em 800 × 600 e ampliado | As mesmas configurações que quem jogou o outro jogo conhece, menos a música, que este jogo não tem; o menu principal continua à esquerda por causa da imagem da Merry | `61e0ca4` |
-| O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `I18N_COMMIT` |
+| O jogo está em inglês, português e espanhol, escolhidos nas configurações e, na primeira vez, tirados do computador; o nome e o título de Natal continuam em inglês, "LOVE WINS" é traduzido | Os idiomas que o Humanity Simulator já tem; o nome e o título de Natal funcionam como nomes, enquanto "LOVE WINS" é uma frase que o jogador precisa ler | `d95c10a` |
 
 ## Traduções
 
