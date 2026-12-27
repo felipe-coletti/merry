@@ -301,7 +301,9 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   só se perde a tentativa atual, já que o save guarda o começo da fase.
   O espaço vazio à direita fica para uma arte planejada para o futuro;
   nenhum sprite do jogo aparece no menu, então o Observer nunca é
-  mostrado lá. Código: `ui/menu.py`.
+  mostrado lá. No dia 25 de dezembro, pelo relógio do computador do
+  jogador, o título vira "Merry Christmas" (`CHRISTMAS_TITLE`); nada mais
+  muda, e o título da janela continua "Merry". Código: `ui/menu.py`.
 - **Portões (planejado, aguardando a pixel art):** um portão marca cada
   saída e cada entrada. As saídas ficam abertas; a entrada se fecha atrás
   da Merry, mostrando que não tem volta. A exceção é a entrada da arena do
@@ -376,6 +378,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | `52be852` |
 | O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
+| No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 
 ## Traduções
 

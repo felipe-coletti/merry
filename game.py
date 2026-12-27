@@ -1,3 +1,5 @@
+from datetime import date
+
 import pygame
 
 from effects.blood_pool import BloodPool
@@ -6,6 +8,7 @@ from entities.characters.observer import Observer
 from graphics.camera import Camera
 from maps.map import Map
 from settings import (
+    CHRISTMAS_TITLE,
     FPS,
     LEVEL_END_COUNTDOWN,
     MAX_DT,
@@ -97,8 +100,17 @@ class Game:
         options.append(("New game", self.new_game))
         options.append(("Quit", self.quit))
 
+        self.menu.title = self.menu_title(date.today())
         self.menu.set_options(options)
         self.in_menu = True
+
+
+    @staticmethod
+    def menu_title(today):
+        if (today.month, today.day) == (12, 25):
+            return CHRISTMAS_TITLE
+
+        return SCREEN_TITLE
 
 
     def quit(self):
