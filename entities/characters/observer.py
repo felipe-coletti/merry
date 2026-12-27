@@ -83,17 +83,31 @@ class Observer:
         return "down" if towards.y > 0 else "up"
 
 
-    def draw(self, screen, camera):
-        image = self.frames[self.direction]
-
+    def _image_rect(self):
+        # Where its frame is drawn in the level, bob included.
         bob = math.sin(self.time * self.BOB_SPEED) * self.BOB_PIXELS
         bob *= self.SCALE
 
-        rect = image.get_rect(
+        return self.frames[self.direction].get_rect(
             midbottom=(
                 round(self.position.x),
                 round(self.position.y - self.FLOAT_HEIGHT + bob)
             )
         )
 
-        screen.blit(image, camera.apply(rect))
+
+    @property
+    def body_rect(self):
+        '''
+        The visible part of its frame, in the level. Only used to notice a
+        bullet going through it: nothing ever collides with it.
+        '''
+        image = self.frames[self.direction]
+        rect = self._image_rect()
+
+        return image.get_bounding_rect().move(rect.topleft)
+
+
+    def draw(self, screen, camera):
+        image = self.frames[self.direction]
+        screen.blit(image, camera.apply(self._image_rect()))

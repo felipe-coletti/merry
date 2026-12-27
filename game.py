@@ -2,6 +2,7 @@ from datetime import date
 
 import pygame
 
+from dialogue.lines import LINES
 from effects.blood_pool import BloodPool
 from entities.characters.merry import Merry
 from entities.characters.observer import Observer
@@ -17,6 +18,7 @@ from settings import (
     SKY_COLOR,
     START_LEVEL
 )
+from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
@@ -55,6 +57,11 @@ class Game:
 
         self.observer_unlocked = observer_unlocked()
 
+        self.dialogue = DialogueBox()
+
+        # Ids of the lines Merry already said in this playthrough.
+        self.lines_said = set()
+
         self.open_menu()
 
 
@@ -85,6 +92,8 @@ class Game:
             )
 
         self.kills = 0
+
+        self.dialogue.clear()
 
         self.game_over = False
         self.level_end = None
@@ -138,7 +147,7 @@ class Game:
 
         # Ammo Merry has at the start of the current level, as
         # (magazine, reserve). Dying restarts the level with it.
-        self.current_level, self.level_start_ammo = saved
+        self.current_level, self.level_start_ammo, self.lines_said = saved
 
         self.restart()
 
@@ -148,6 +157,9 @@ class Game:
 
         # None means a new magnum's default ammo.
         self.level_start_ammo = None
+
+        # A new playthrough: Merry's lines can be said again.
+        self.lines_said = set()
 
         self.restart()
 
@@ -198,10 +210,15 @@ class Game:
 
 
     def save_progress(self):
-        # Saves at the start of each level. A failed write must not stop
-        # the game: the player only loses the save.
+        # Saves at the start of each level, and when Merry says a line. A
+        # failed write must not stop the game: the player only loses the
+        # save.
         try:
-            write_save(self.current_level, self.level_start_ammo)
+            write_save(
+                self.current_level,
+                self.level_start_ammo,
+                self.lines_said
+            )
         except OSError as error:
             print(f"Could not save the game: {error}")
 
@@ -336,9 +353,40 @@ class Game:
         return False
 
 
+    def say(self, line_id):
+        '''
+        Merry says a trigger's lines, only the first time it happens in a
+        playthrough.
+        '''
+        if line_id in self.lines_said:
+            return
+
+        self.lines_said.add(line_id)
+        self.dialogue.say(LINES[line_id])
+
+        # The level and its starting ammo stay the same; only the line is
+        # added, so it is not said again after dying or on Continue.
+        self.save_progress()
+
+
+    def shot_through_observer(self, projectile):
+        if not self.observer:
+            return False
+
+        body = self.observer.body_rect
+
+        return any(
+            body.colliderect(rect) for rect in projectile.swept_rects()
+        )
+
+
     def update_projectiles(self, dt):
         for projectile in self.projectiles[:]:
             projectile.update(dt)
+
+            # The bullet goes on through it; it only makes Merry speak.
+            if self.shot_through_observer(projectile):
+                self.say("observer_shot")
 
             if (
                 self.projectile_hit(projectile)
@@ -405,6 +453,7 @@ class Game:
         self.update_enemies(dt)
         self.update_dropped_swords(dt)
         self.update_projectiles(dt)
+        self.dialogue.update(dt)
         self.remove_dead_enemies()
         self.update_blood(dt)
 
@@ -465,6 +514,7 @@ class Game:
             drawable.draw(self.screen, self.camera)
 
         self.hud.draw(self.screen, self.player)
+        self.dialogue.draw(self.screen)
 
         if self.level_end:
             self.level_end.draw(self.screen)

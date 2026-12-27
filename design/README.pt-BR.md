@@ -234,8 +234,13 @@ Apenas está ali.
   olhos, e não pisca.
 - **Com o tempo,** ela talvez se acostume com a companhia dele,
   justamente porque ele não parece querer nada dela.
-- **A Merry fala com ele, com legendas,** no meio das primeiras fases
-  em que ele aparece, enquanto a fase continua. Ele nunca responde.
+- **A Merry fala com ele, com legendas,** enquanto a fase continua. Ele
+  nunca responde. Cada fala tem um gatilho próprio e acontece uma vez
+  por jogo: morrer ou usar Continue não a repete, New game repete. A
+  caixa no rodapé da tela mostra quem fala acima do texto, tem espaço
+  para pelo menos duas linhas de texto e nunca pausa o jogo.
+- **Primeira fala:** a primeira vez que o jogador atira nele. A bala
+  atravessa e, logo depois, a Merry diz "..." e então "What are you?".
 - **Ele nunca faz a Merry parar.** O jogador pode parar por curiosidade,
   e aí a adrenalina cai como em qualquer outra parada: o jogo não pede
   essa pausa, só deixa que ela custe alguma coisa (pilar 1).
@@ -256,9 +261,14 @@ Apenas está ali.
 - **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
   do save. Ao contrário do save, ele é mantido quando o jogo termina e em
   New game. A partir daí, o Observer está em todas as fases.
-- **Ainda não está no código:** as tentativas da Merry de entendê-lo,
-  as falas dela com legenda e as cutscenes. Elas esperam as animações
-  dela, um sistema de legendas e os pontos em aberto abaixo.
+- **Falas no código:** a caixa fica em `ui/dialogue_box.py`; as falas,
+  por gatilho, ficam em `dialogue/lines.py`, em inglês, prontas para
+  receber traduções com os mesmos ids. Cada fala é (quem fala, texto,
+  segundos na tela). Quais falas já foram ditas fica no save, junto com
+  o jogo em andamento.
+- **Ainda não está no código:** as outras tentativas da Merry de
+  entendê-lo, as outras falas e as cutscenes. Elas esperam as animações
+  dela e os pontos em aberto abaixo.
 
 ## Level design
 
@@ -287,8 +297,9 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 - **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
-  pasta do jogo. Guarda a fase e a munição da Merry no começo dela, e é
-  gravado toda vez que uma fase começa. A opção Continue do menu carrega
+  pasta do jogo. Guarda a fase, a munição da Merry no começo dela e
+  quais falas já foram ditas, e é gravado toda vez que uma fase começa
+  ou uma fala é dita; New game o substitui. A opção Continue do menu carrega
   o save; não há escolha de fases. Terminar a última fase apaga o
   save. Um arquivo ausente, estragado ou de outra versão conta como sem
   save e começa um jogo novo. Código: `utils/save.py`.
@@ -338,8 +349,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 - **Se a luta contra Afrodite tem fases de conjunto de ataques.**
 - **Retorno visual da adrenalina** além da barra no HUD.
 - **Observer:** como aparece que ela se acostumou (ideia: as
-  tentativas ficam mais raras até ela só parar ao lado dele); o que a
-  Merry diz e em quais fases.
+  tentativas ficam mais raras até ela só parar ao lado dele); as outras
+  falas da Merry e o gatilho de cada uma.
 
 ## Registro de decisões
 
@@ -379,6 +390,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
 | No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
+| Cada fala da Merry para o Observer tem um gatilho próprio e acontece uma vez por jogo, numa caixa que mostra quem fala, cabe pelo menos duas linhas e nunca pausa o jogo; a primeira vem do tiro nele: "..." e depois "What are you?" | A primeira coisa que ela tenta é o que sempre faz; só quando a bala atravessa é que ela fala | `LINE_COMMIT` |
 
 ## Traduções
 

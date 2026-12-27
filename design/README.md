@@ -235,8 +235,14 @@ just there.
   eyes, and it does not blink.
 - **Over time** she may get used to its company, precisely because it
   does not seem to want anything from her.
-- **Merry talks to it, with subtitles,** in the middle of the first
-  levels where it appears, while the level goes on. It never answers.
+- **Merry talks to it, with subtitles,** while the level goes on. It
+  never answers. Each line has its own trigger and is said once per
+  playthrough: dying or Continue does not repeat it, New game does. The
+  box at the bottom of the screen shows who speaks above the text, has
+  room for at least two lines of text and never pauses the game.
+- **First line:** the first time the player shoots at it. The bullet
+  goes through, and right after it Merry says "..." and then "What are
+  you?".
 - **It never makes Merry stop.** The player may stop out of curiosity,
   and then the adrenaline drops like any other time she stops: the game
   does not ask for that pause, it only lets it cost something (pillar 1).
@@ -257,9 +263,14 @@ just there.
 - **Unlock:** finishing the last level writes `unlocks.json`, next to the
   save. Unlike the save, it is kept when the game ends and on New game.
   From then on the Observer is in every level.
-- **Not in the code yet:** Merry's attempts to understand it, her
-  subtitled lines and the cutscenes. They wait for her animations, a
-  subtitle system and the open points below.
+- **Lines in the code:** the box is `ui/dialogue_box.py`; the lines, by
+  trigger, are in `dialogue/lines.py`, in English, ready for translations
+  to be added with the same ids. Each line is (speaker, text, seconds on
+  screen). Which lines were already said is kept in the save, with the
+  playthrough.
+- **Not in the code yet:** Merry's other attempts to understand it, her
+  other lines and the cutscenes. They wait for her animations and the
+  open points below.
 
 ## Level design
 
@@ -288,8 +299,9 @@ placement should sustain the pace worked out in the adrenaline section.
 - **Save file:** a single file, `save.json`, in the user's data folder
   (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
   macOS, `~/.local/share/merry` on Linux), never in the game folder. It
-  holds the level and Merry's ammo at its start, and is written each time
-  a level starts. The menu's Continue loads it; there is no level
+  holds the level, Merry's ammo at its start and which lines were
+  already said, and is written each time a level starts or a line is
+  said; New game replaces it. The menu's Continue loads it; there is no level
   select. Finishing the last level deletes it. A missing, broken or
   older-version file counts as no save and starts a new game. Code:
   `utils/save.py`.
@@ -339,8 +351,8 @@ Things mentioned but not yet defined or remembered:
 - **Whether Aphrodite's fight has move-set phases.**
 - **Visual feedback for adrenaline** beyond the bar in the HUD.
 - **Observer:** how her getting used to it shows (idea: her
-  attempts grow rarer until she just stops beside it); what Merry says
-  and in which levels.
+  attempts grow rarer until she just stops beside it); Merry's other
+  lines and what triggers each.
 
 ## Decision log
 
@@ -380,6 +392,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The Observer never makes Merry stop; she talks to it with subtitles during the first levels where it appears; the player may stop out of curiosity, paying for it in adrenaline | Curiosity is the player's own, never required; the game only lets the pause cost something | not implemented |
 | The menu's empty space is kept for future art; no game sprite appears in the menu | Leaves room for the art and keeps the Observer a surprise for those who have not finished the game | not implemented |
 | On December 25 the menu title reads "Merry Christmas", with nothing else changed | A joke the name already asks for; ironic next to the game's tone, and kept to one day so it stays a surprise | `e66b245` |
+| Each of Merry's lines to the Observer has its own trigger and is said once per playthrough, in a box that names who speaks, fits at least two lines and never pauses the game; the first is triggered by shooting at it: "..." then "What are you?" | The first thing she tries is what she always does; only when the bullet goes through does she speak | `LINE_COMMIT` |
 
 ## Translations
 
