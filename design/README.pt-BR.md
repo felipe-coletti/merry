@@ -378,7 +378,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer usa o sprite e o sobe e desce do Humanity Simulator | Reconhecível para quem jogou o outro jogo, sem explicar sua origem | `52be852` |
 | O Observer nunca faz a Merry parar; ela fala com ele, com legendas, nas primeiras fases em que ele aparece; o jogador pode parar por curiosidade, pagando com adrenalina | A curiosidade é do jogador, nunca obrigatória; o jogo só deixa a pausa custar alguma coisa | não implementado |
 | O espaço vazio do menu fica para uma arte futura; nenhum sprite do jogo aparece no menu | Deixa lugar para a arte e mantém o Observer uma surpresa para quem não zerou | não implementado |
-| No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `XMAS_COMMIT` |
+| No dia 25 de dezembro o título do menu vira "Merry Christmas", sem mudar mais nada | Uma piada que o nome já pede; irônica perto do tom do jogo, e só por um dia para continuar sendo surpresa | `e66b245` |
 
 ## Traduções
 
