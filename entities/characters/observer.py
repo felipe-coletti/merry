@@ -16,7 +16,8 @@ class Observer:
 
     Sprite and bob come from Humanity Simulator.
     '''
-    SCALE = 2
+    # One step above Merry's scale of 2, so its eye reads at a glance.
+    SCALE = 3
 
     # Frames in the sprite sheet, left to right.
     DIRECTIONS = ("down", "left", "right", "up")

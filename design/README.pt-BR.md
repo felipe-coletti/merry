@@ -242,7 +242,8 @@ Apenas está ali.
   danificá-lo ou interferir no comportamento dele.
 - **Visual:** o mesmo sprite do Humanity Simulator
   (`assets/sprites/characters/observer.png` lá): 4 quadros de 16 × 16, um
-  por direção, na escala 2 da Merry (32 × 32 na tela). Flutua com o mesmo
+  por direção, na escala 3 (48 × 48 na tela), um passo acima da escala 2
+  da Merry, para o olho dele ser lido de relance. Flutua com o mesmo
   sobe e desce de lá, uma onda senoidal de 2 pixels nativos com
   `BOB_SPEED` 2,5 (cerca de 2,5 s por ciclo), e ignora o terreno.
   Flutua 40 px acima do seu ponto no chão, fica a 70 px dos pés da

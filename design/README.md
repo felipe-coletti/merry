@@ -243,9 +243,10 @@ just there.
   hitting it, damaging it or changing how it behaves.
 - **Look:** the same sprite as in Humanity Simulator
   (`assets/sprites/characters/observer.png` there): 4 frames of 16 × 16,
-  one per direction, at Merry's scale of 2 (32 × 32 on screen). It floats
-  with the same bob as there, a sine wave of 2 native pixels at
-  `BOB_SPEED` 2.5 (about 2.5 s per cycle), and ignores the terrain.
+  one per direction, at a scale of 3 (48 × 48 on screen), one step above
+  Merry's 2, so its eye reads at a glance. It floats with the same bob
+  as there, a sine wave of 2 native pixels at `BOB_SPEED` 2.5 (about
+  2.5 s per cycle), and ignores the terrain.
   It floats 40 px above its point on the ground, keeps 70 px from
   Merry's feet, closing the gap a little every frame so it trails behind
   when she runs, and always faces her.
