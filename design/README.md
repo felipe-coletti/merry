@@ -467,7 +467,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `882b0fb` |
 | The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `bd9ecea` |
 | All text uses DejaVu Sans Bold, bundled with the game | pygame's own font looked pixelated even at the screen's resolution; DejaVu stays clean at small sizes, like the HUD | `e62f3f2` |
-| The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `KEEP_COMMIT` |
+| The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `da3c61a` |
 
 ## Translations
 
