@@ -235,8 +235,8 @@ just there.
   eyes, and it does not blink.
 - **Over time** she may get used to its company, precisely because it
   does not seem to want anything from her.
-- **Merry talks to it, with subtitles,** while the level goes on. It
-  never answers. Each line has its own trigger and is said once per
+- **Merry talks to it, with subtitles,** while the level goes on. Its
+  only answer is silence: "...", in the box. Each line has its own trigger and is said once per
   playthrough: dying or Continue does not repeat it, New game does. A
   line only counts as said once the box has shown it in full; if dying
   or leaving cuts it off, its trigger brings it again. The
@@ -247,12 +247,13 @@ just there.
   starts only once it is fully typed, so typing never cuts into reading.
 - **First line:** the first time the player shoots at it. The bullet
   goes through, and right after it Merry says "..." and then "What are
-  you?".
+  you?". It answers "...". In the box it is always "???", for now, so
+  the player knows something answered without knowing what.
 - **It never makes Merry stop.** The player may stop out of curiosity,
   and then the adrenaline drops like any other time she stops: the game
   does not ask for that pause, it only lets it cost something (pillar 1).
 - **Brief cutscenes** may come later, as a future system.
-- **None of its own dialogue, no abilities, no official explanation.**
+- **No words of its own, no abilities, no official explanation.**
   Its name stays just Observer. Its true motivation belongs to the player.
 - **Shooting it does nothing:** the bullet goes through it without
   hitting it, damaging it or changing how it behaves.
@@ -460,6 +461,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Every sound has 4 versions with their own noise and pitch, never the same one twice in a row | A shot heard dozens of times per level must not sound like a loop | `5370163` |
 | A line counts as said only once the box has shown it in full | The player must have seen it; one cut off by dying comes again | `7c31dcc` |
 | Fullscreen fills the screen: the view keeps its height and widens on wider screens; text is drawn at the screen's real resolution | Bars wasted the screen and enlarged text looked pixelated; widening shows more instead of cutting or stretching the pixel art | `882b0fb` |
+| The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `OBS_COMMIT` |
 
 ## Translations
 
