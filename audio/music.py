@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Felipe Coletti. All rights reserved.
+#
+# This file is the game's music, written as code: its melody, chords and
+# arrangement are art, not covered by the MIT License in the repository
+# root. It may not be used, copied, modified or distributed without
+# written permission. See the License section of ../README.md.
+
 '''
 The game's music, made in code like every other sound: a circus tune
 gone wrong. A calliope plays a chromatic melody over an oom-pah bass,

@@ -490,6 +490,7 @@ Oldest first. The commit shows where the decision was implemented.
 | The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `da3c61a` |
 | The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `53713bb` |
 | In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `53713bb` |
+| The music counts as art: `audio/music.py` is all rights reserved, not MIT | Its melody, chords and arrangement are a composition, even written as code; the synthesizer stays MIT | `LIC_COMMIT` |
 
 ## Translations
 
