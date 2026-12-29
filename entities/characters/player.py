@@ -13,15 +13,16 @@ class Player(Character):
     ADRENALINE_DECAY_DELAY = 1000
     ADRENALINE_DECAY_COOLDOWN = 500
 
-    # A kill within this many milliseconds of the last one continues the
-    # streak. Each kill in a streak gives more adrenaline than the one
-    # before, up to a maximum: killing again is the way not to stop.
-    KILL_STREAK_WINDOW = 1500
+    # Each kill in a streak gives more adrenaline than the one before, up
+    # to a maximum: killing again is the way not to stop. The streak
+    # drains like the bar: after the same delay it loses one count at the
+    # bar's pace, and the next kill goes on from what is left.
+    KILL_STREAK_DECAY_DELAY = ADRENALINE_DECAY_DELAY
+    KILL_STREAK_DECAY_COOLDOWN = ADRENALINE_DECAY_COOLDOWN
     # The bonus is what the HUD shows: "x3" is 30% more than the base.
     # The first kill, which shows no count, gives only the base.
     KILL_STREAK_BONUS = 0.10  # extra per count of the streak
     KILL_STREAK_MAX_MULTIPLIER = 2.0
-
     # Bonuses at a full bar. They scale with adrenaline: half the bar
     # gives half the bonus. Adrenaline never changes damage: the magnum
     # is already lethal on its own.
@@ -49,10 +50,9 @@ class Player(Character):
         self.last_adrenaline_decay = 0
 
         self.kill_streak = 0
-        self.last_kill = -self.KILL_STREAK_WINDOW
+        self.last_kill = 0
 
         self.weapon = weapon
-
         self.previous_position = self.position
 
 
@@ -88,14 +88,8 @@ class Player(Character):
 
     def register_kill(self, reward):
         '''Adrenaline for a kill, more for each kill in a streak.'''
-        current_time = clock.now()
-
-        if current_time - self.last_kill <= self.KILL_STREAK_WINDOW:
-            self.kill_streak += 1
-        else:
-            self.kill_streak = 1
-
-        self.last_kill = current_time
+        self.kill_streak = self.current_streak + 1
+        self.last_kill = clock.now()
 
         multiplier = 1.0
 
@@ -110,13 +104,19 @@ class Player(Character):
 
     @property
     def current_streak(self):
-        '''The streak still going, or 0 once its window has passed.'''
+        '''What is left of the streak, as it drains after the last kill.'''
         since_kill = clock.now() - self.last_kill
 
-        if since_kill > self.KILL_STREAK_WINDOW:
-            return 0
+        if since_kill < self.KILL_STREAK_DECAY_DELAY:
+            return self.kill_streak
 
-        return self.kill_streak
+        # One count right at the delay, as the bar, then one per cooldown.
+        lost = 1 + (
+            (since_kill - self.KILL_STREAK_DECAY_DELAY)
+            // self.KILL_STREAK_DECAY_COOLDOWN
+        )
+
+        return max(0, self.kill_streak - lost)
 
 
     def update_adrenaline(self):

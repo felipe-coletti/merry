@@ -81,8 +81,11 @@ que mantém a Merry engajada.
 - **Não aumenta o dano** (pilar 2).
 - **É o volume da música** na fase (veja Som): o espetáculo é ouvido
   conforme cresce.
-- **Sequência de mortes:** matar até 1,5 s depois da última morte
-  continua a sequência. A sequência aparece como "x2", "x3"... ao lado
+- **Sequência de mortes:** cada morte soma um à sequência. Depois da
+  última morte, a sequência cai como a barra: segura por 1 s, depois
+  perde um a cada 0,5 s, e a próxima morte continua do que sobrou (uma
+  morte no "x4" depois de uma pausa curta pode dar "x4" de novo, não
+  "x5"). A sequência aparece como "x2", "x3"... ao lado
   da barra, e esse é o bônus: "x3" dá 30% a mais de adrenalina sobre a
   base, até o dobro no "x10" (10, 12, 13, 14, 15, 16... com borboletas).
   A primeira morte, que não mostra contador, dá só a base. Ela premia ir
@@ -527,6 +530,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
 | O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
 | Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
+| A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
 
 ## Traduções
 

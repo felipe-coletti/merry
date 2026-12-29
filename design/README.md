@@ -81,8 +81,11 @@ spectacle is what keeps Merry engaged.
 - **It does not increase damage** (pillar 2).
 - **It is the music's loudness** in a level (see Sound): the spectacle
   is heard as it grows.
-- **Kill streaks:** a kill within 1.5 s of the last one continues the
-  streak. The streak shows as "x2", "x3"... beside the bar, and that is
+- **Kill streaks:** each kill adds one to the streak. After the last
+  kill the streak drains like the bar: it holds for 1 s, then loses one
+  count every 0.5 s, and the next kill goes on from what is left (a kill
+  on "x4" after a short gap may make "x4" again, not "x5"). The streak
+  shows as "x2", "x3"... beside the bar, and that is
   the bonus: "x3" gives 30% more adrenaline than the base, up to double
   at "x10" (10, 12, 13, 14, 15, 16... for butterflies). The first kill,
   which shows no count, gives only the base. It rewards going straight to the
@@ -522,6 +525,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |
 | The streak bonus is the count shown: "x3" gives 30% more adrenaline, up to double at "x10" | The number on screen says exactly what the kill gives | `2d9c5ad` |
 | Esc pauses the level, under its own translucent, centered menu, and Resume returns to the same moment | Leaving a level should not throw the attempt away; the pause is the player leaving the game, not Merry stopping | `ec7f88f` |
+| The streak drains like the bar: 1 s, then one count every 0.5 s; the next kill goes on from what is left | It slows down like the bar instead of vanishing, with the same rhythm | — |
 
 ## Translations
 
