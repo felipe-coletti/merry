@@ -12,6 +12,13 @@ class Player(Character):
     ADRENALINE_DECAY_DELAY = 1000
     ADRENALINE_DECAY_COOLDOWN = 500
 
+    # A kill within this many milliseconds of the last one continues the
+    # streak. Each kill in a streak gives more adrenaline than the one
+    # before, up to a maximum: killing again is the way not to stop.
+    KILL_STREAK_WINDOW = 1500
+    KILL_STREAK_BONUS = 0.25  # extra per kill after the first
+    KILL_STREAK_MAX_MULTIPLIER = 2.0
+
     # Bonuses at a full bar. They scale with adrenaline: half the bar
     # gives half the bonus. Adrenaline never changes damage: the magnum
     # is already lethal on its own.
@@ -37,6 +44,9 @@ class Player(Character):
         self.adrenaline = 0
         self.last_adrenaline = 0
         self.last_adrenaline_decay = 0
+
+        self.kill_streak = 0
+        self.last_kill = -self.KILL_STREAK_WINDOW
 
         self.weapon = weapon
 
@@ -71,6 +81,36 @@ class Player(Character):
         )
 
         self.last_adrenaline = pygame.time.get_ticks()
+
+
+    def register_kill(self, reward):
+        '''Adrenaline for a kill, more for each kill in a streak.'''
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_kill <= self.KILL_STREAK_WINDOW:
+            self.kill_streak += 1
+        else:
+            self.kill_streak = 1
+
+        self.last_kill = current_time
+
+        multiplier = min(
+            1 + self.KILL_STREAK_BONUS * (self.kill_streak - 1),
+            self.KILL_STREAK_MAX_MULTIPLIER
+        )
+
+        self.add_adrenaline(reward * multiplier)
+
+
+    @property
+    def current_streak(self):
+        '''The streak still going, or 0 once its window has passed.'''
+        since_kill = pygame.time.get_ticks() - self.last_kill
+
+        if since_kill > self.KILL_STREAK_WINDOW:
+            return 0
+
+        return self.kill_streak
 
 
     def update_adrenaline(self):

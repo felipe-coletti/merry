@@ -85,6 +85,17 @@ class HUD:
             self.font
         )
 
+        # The streak, beside the bar, from the second kill in a row.
+        streak = player.current_streak
+
+        if streak >= 2:
+            self._draw_text(
+                screen,
+                f"x{streak}",
+                (position[0] + self.BAR_WIDTH + 10, position[1] - 2),
+                self.font
+            )
+
 
     def _draw_ammo(self, screen, player):
         weapon = player.weapon

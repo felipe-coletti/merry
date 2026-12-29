@@ -671,7 +671,7 @@ class Game:
             self.kills += 1
             self.audio.play("kill")
 
-            self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
+            self.player.register_kill(enemy.ADRENALINE_REWARD)
 
 
     def update_blood(self, dt):

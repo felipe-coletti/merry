@@ -81,11 +81,22 @@ spectacle is what keeps Merry engaged.
 - **It does not increase damage** (pillar 2).
 - **It is the music's loudness** in a level (see Sound): the spectacle
   is heard as it grows.
+- **Kill streaks:** a kill within 1.5 s of the last one continues the
+  streak, and each kill in it gives 25% more adrenaline than the base,
+  up to double (10, 12.5, 15, 17.5, 20 for butterflies). The streak
+  shows as "x2", "x3"... beside the bar. It rewards going straight to the
+  next kill, never stopping to decide.
+- **Reloading is never a gamble.** It is only a pause, with nothing to
+  time or win. Merry kills so she does not have to think about what she
+  feels; stopping should be empty, not another task.
+- **The view stays the same.** A view that widened with the bar was
+  tried and dropped: it felt worse.
 
 **Required pace:** one butterfly (10 points) covers 6 s of the bar (1 s of
 delay plus 5 s of decay). To keep the bar steady, the player must kill at
-least one butterfly every 6 s. Filling it from zero takes about 10
-butterflies in quick succession.
+least one butterfly every 6 s. Filling it from zero takes 7 butterflies
+in one streak (10 + 12.5 + 15 + 17.5 + 20 + 20 + 20), against 10 without
+it.
 
 ## Enemies
 
