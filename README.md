@@ -23,10 +23,16 @@ python -m venv .venv
 The **source code** is released under the [MIT License](LICENSE).
 
 The **art and story** are not: everything in `assets/` (images, sprites
-and any future audio or other media), as well as the characters, names,
-world, lore and story of Merry, including as described in `design/`, are
-all rights reserved. They may not be used, copied, modified or
-distributed without written permission.
+and any future audio or other media), the music, as well as the
+characters, names, world, lore and story of Merry, including as
+described in `design/`, are all rights reserved. They may not be used,
+copied, modified or distributed without written permission.
+
+The music counts as art even though it is written as code:
+`audio/music.py`, which holds its melody, chords and arrangement, is all
+rights reserved as a whole. The synthesizer it plays on
+(`audio/synth.py`) and the rest of `audio/` are code, under the MIT
+License.
 
 The one exception is the font in `assets/fonts/`, DejaVu Sans, which keeps
 its own free license ([assets/fonts/LICENSE](assets/fonts/LICENSE)).
