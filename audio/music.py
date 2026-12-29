@@ -23,7 +23,7 @@ sound still ringing at the end goes on at the start.
 import math
 import random
 
-from audio.synth import RATE, lowpass, noise, saturate
+from audio.synth import RATE, lowpass, mix, noise, saturate, tone
 
 
 TEMPO = 172
@@ -118,85 +118,54 @@ def _calliope(midi, seconds):
     unsteady vibrato and a quick, breathy start.
     '''
     f = frequency(midi)
-    n = int(seconds * RATE)
-    attack = int(0.008 * RATE)
-    release = int(0.03 * RATE)
-    phase = 0.0
-    samples = []
 
-    for i in range(n):
-        t = i / RATE
-        vibrato = 1 + 0.006 * math.sin(2 * math.pi * 6.5 * t)
-        phase = (phase + f * vibrato / RATE) % 1.0
+    def pipe(multiple):
+        return lambda t: (
+            f * multiple * (1 + 0.006 * math.sin(2 * math.pi * 6.5 * t))
+        )
 
-        pulse = 1.0 if phase < 0.3 else -1.0
-        octave = math.sin(4 * math.pi * phase)
-        level = min(1.0, i / attack, (n - i) / release)
+    envelope = {"attack": 0.008, "release": 0.03}
 
-        samples.append((pulse * 0.6 + octave * 0.4) * level)
-
-    return lowpass(samples, 3200)
+    return lowpass(mix(
+        tone(pipe(1), seconds, "square", 0.6, duty=0.3, **envelope),
+        tone(pipe(2), seconds, "sine", 0.4, **envelope),
+    ), 3200)
 
 
 def _tuba(midi, seconds):
     # The oom: a round, low blow that swells and dies.
     f = frequency(midi)
-    n = int(seconds * RATE)
-    samples = []
-    phase = 0.0
+    envelope = {"attack": 0.01, "release": 0, "decay": 6}
 
-    for i in range(n):
-        phase = (phase + f / RATE) % 1.0
-        value = math.sin(2 * math.pi * phase)
-        value += 0.35 * (1.0 if phase < 0.5 else -1.0)
-        level = min(1.0, i / (0.01 * RATE)) * math.exp(-6 * i / RATE)
-        samples.append(value * level)
-
-    return lowpass(samples, 700)
+    return lowpass(mix(
+        tone(f, seconds, "sine", 1.0, **envelope),
+        tone(f, seconds, "square", 0.35, **envelope),
+    ), 700)
 
 
 def _stab(chord, seconds):
     # The pah: the chord, short and bright, above the bass.
-    n = int(seconds * RATE)
-    samples = [0.0] * n
-
-    for midi in chord[1:]:
-        f = frequency(midi + 12)
-        phase = 0.0
-
-        for i in range(n):
-            phase = (phase + f / RATE) % 1.0
-            level = math.exp(-28 * i / RATE)
-            samples[i] += (1.0 if phase < 0.5 else -1.0) * level
-
-    return lowpass(samples, 2600)
+    return lowpass(mix(*(
+        tone(frequency(midi + 12), seconds, "square", 1.0, attack=0,
+             release=0, decay=28)
+        for midi in chord[1:]
+    )), 2600)
 
 
 def _kick(seed):
-    n = int(0.16 * RATE)
-    phase = 0.0
-    samples = []
-
-    for i in range(n):
-        t = i / RATE
-        f = 50 + 120 * math.exp(-40 * t)
-        phase = (phase + f / RATE) % 1.0
-        samples.append(math.sin(2 * math.pi * phase) * math.exp(-18 * t))
-
+    # The pitch drops fast from a thump to a low boom.
+    boom = tone(lambda t: 50 + 120 * math.exp(-40 * t), 0.16, "sine", 1.0,
+                attack=0, release=0, decay=18)
     click = noise(0.004, volume=0.6, release=0.003, seed=seed)
 
-    return saturate([s + (click[i] if i < len(click) else 0)
-                     for i, s in enumerate(samples)], 2.0)
+    return saturate(mix(boom, click), 2.0)
 
 
 def _snare(seed, length=0.12):
     body = noise(length, volume=1.0, decay=28, release=0.02, seed=seed)
-    ring = [
-        math.sin(2 * math.pi * 190 * i / RATE) * 0.5 * math.exp(-30 * i / RATE)
-        for i in range(len(body))
-    ]
+    ring = tone(190, length, "sine", 0.5, attack=0, release=0, decay=30)
 
-    return [b + r for b, r in zip(body, ring)]
+    return mix(body, ring)
 
 
 def _hat(seed, open_hat=False):
@@ -212,19 +181,10 @@ def _hat(seed, open_hat=False):
 
 
 def _sweep(seconds, seed):
-    # A falling, filtered whoosh: the tent spinning.
-    rng = random.Random(seed)
-    n = int(seconds * RATE)
-    samples = []
-    last = 0.0
-
-    for i in range(n):
-        progress = i / n
-        smooth = 0.6 + 0.38 * progress
-        last = last * smooth + rng.uniform(-1, 1) * (1 - smooth)
-        samples.append(last * (1 - progress) / max(0.2, (1 - smooth) ** 0.5))
-
-    return samples
+    # A falling, filtered whoosh: the tent spinning. It darkens as it
+    # fades out over its whole length.
+    return noise(seconds, volume=1.0, attack=0, release=seconds,
+                 smooth=lambda progress: 0.6 + 0.38 * progress, seed=seed)
 
 
 def _drums(out, bar_start, bar, rng):

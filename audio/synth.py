@@ -39,17 +39,22 @@ def tone(
     decay=0.0
 ):
     '''
-    A tone. slide changes the frequency by that many times over the tone
-    (2 ends an octave up, 0.5 an octave down); decay fades it out
-    exponentially, by that much per second.
+    A tone. frequency is in Hz, or a function of the time in seconds that
+    gives Hz, for a vibrato or a drop in pitch. slide changes a fixed
+    frequency by that many times over the tone (2 ends an octave up, 0.5
+    an octave down); decay fades it out exponentially, by that much per
+    second.
     '''
     n = max(1, int(seconds * RATE))
     samples = []
     phase = 0.0
 
     for i in range(n):
-        progress = i / n
-        f = frequency * (slide ** progress if slide else 1.0)
+        if callable(frequency):
+            f = frequency(i / RATE)
+        else:
+            f = frequency * (slide ** (i / n) if slide else 1.0)
+
         phase = (phase + f / RATE) % 1.0
 
         if wave == "square":
@@ -80,7 +85,9 @@ def noise(
 ):
     '''
     White noise; smooth, from 0 to below 1, softens it toward a rumble.
-    The seed makes the same sound every time.
+    smooth may also be a function of the progress through the sound,
+    from 0 to 1, for a noise that darkens or brightens as it plays. The
+    seed makes the same sound every time.
     '''
     rng = random.Random(seed)
     n = max(1, int(seconds * RATE))
@@ -88,18 +95,19 @@ def noise(
     last = 0.0
 
     for i in range(n):
-        last = last * smooth + rng.uniform(-1, 1) * (1 - smooth)
+        amount = smooth(i / n) if callable(smooth) else smooth
+        last = last * amount + rng.uniform(-1, 1) * (1 - amount)
         level = volume * _envelope(n, i, attack, release)
 
         if decay:
             level *= math.exp(-decay * i / RATE)
 
-        samples.append(last * level)
+        # Smoothing makes it quieter: bring it back up.
+        gain = 1 / max(0.05, (1 - amount) ** 0.5)
 
-    # Smoothing makes it quieter: bring it back up.
-    gain = 1 / max(0.05, (1 - smooth) ** 0.5)
+        samples.append(last * level * gain)
 
-    return [s * gain for s in samples]
+    return samples
 
 
 def mix(*parts):
