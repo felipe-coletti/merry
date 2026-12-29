@@ -4,6 +4,7 @@ import pygame
 
 from settings import EXIT_COLOR, OBSTACLE_COLOR
 from utils.assets import load_image
+from utils.feet import feet_rect
 
 
 def is_covered(rect, areas):
@@ -114,13 +115,8 @@ class Level:
 
 
     def can_move(self, rect):
-        # Only the bottom half (the feet) collides with the scenery.
-        movement_rect = pygame.Rect(
-            rect.left,
-            rect.centery,
-            rect.width,
-            rect.height // 2
-        )
+        # Only the feet collide with the scenery.
+        movement_rect = feet_rect(rect)
 
         if not self.can_walk(movement_rect):
             return False
@@ -129,9 +125,8 @@ class Level:
 
 
     def reached_exit(self, rect):
-        # Same feet rule as the scenery: the exit counts once the feet are
-        # on it.
-        return self.exit_area.collidepoint(rect.midbottom)
+        # Same feet as for the scenery: the exit counts once they touch it.
+        return self.exit_area.colliderect(feet_rect(rect))
 
 
     def draw(self, screen, camera):

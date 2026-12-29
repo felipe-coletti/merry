@@ -38,7 +38,8 @@ Código: `entities/characters/player.py`, `entities/characters/merry.py`
 | Invencibilidade após um golpe | 0,5 s (não vale para dano contínuo, como o raio) |
 
 - Movimento em 8 direções, com a mesma velocidade na diagonal.
-- A colisão com o cenário usa a metade de baixo do sprite (os pés).
+- A colisão com o cenário usa a metade de baixo do sprite (os pés,
+  `utils/feet.py`); pisar numa espada caída e chegar à saída também.
 - **Sprite atual é placeholder.** A versão final está em produção e deve ser
   salva em `assets/images/characters/merry/merry.png`. O formato esperado da
   folha (tamanho dos quadros, linhas por direção) está em
@@ -81,8 +82,11 @@ que mantém a Merry engajada.
 - **Não aumenta o dano** (pilar 2).
 - **É o volume da música** na fase (veja Som): o espetáculo é ouvido
   conforme cresce.
-- **Sequência de mortes:** matar até 1,5 s depois da última morte
-  continua a sequência. A sequência aparece como "x2", "x3"... ao lado
+- **Sequência de mortes:** cada morte soma um à sequência. Depois da
+  última morte, a sequência cai como a barra: segura por 1 s, depois
+  perde um a cada 0,5 s, e a próxima morte continua do que sobrou (uma
+  morte no "x4" depois de uma pausa curta pode dar "x4" de novo, não
+  "x5"). A sequência aparece como "x2", "x3"... ao lado
   da barra, e esse é o bônus: "x3" dá 30% a mais de adrenalina sobre a
   base, até o dobro no "x10" (10, 12, 13, 14, 15, 16... com borboletas).
   A primeira morte, que não mostra contador, dá só a base. Ela premia ir
@@ -148,8 +152,12 @@ distância nas duas formas.
   - O anjo fica parado durante a estocada, para o ataque ser legível. Há 1 s
     de intervalo entre estocadas.
 - As espadas bloqueiam tiros.
-- **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão e ferem
-  quem se mover sobre elas.
+- **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão. Só
+  a lâmina corta, e só os pés da Merry nela: andar sobre uma espada
+  caída fere quando os pés dela tocam a lâmina. Os pés são os mesmos do
+  cenário, a metade de baixo do sprite (`utils/feet.py`); a guarda, o cabo e o pomo, e o resto do corpo passando por
+  cima, não ferem. Enquanto giram e atacam, a espada inteira fere em
+  qualquer parte dela.
 
 **Forma 2: o olho**
 
@@ -306,7 +314,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   chefe final. Ao morrer, a Merry volta com o estado do último save,
   munição incluída.
 - **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
-  Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
+  Merry pisar nela (os pés tocarem nela); ela nunca precisa limpar a fase antes (pilar 3). A
   munição com que ela chega à saída passa para a fase seguinte, e morrer
   recomeça a fase com essa mesma munição. Código: `exit_area` em
   `maps/level.py`, `next_level` em `game.py`.
@@ -472,6 +480,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 ## Registro de decisões
 
 Mais recentes por último. O commit indica onde a decisão foi implementada.
+Uma linha adicionada junto com a mudança mostra "—": o commit que adiciona
+a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 
 | Decisão | Motivo | Commit |
 |---|---|---|
@@ -525,6 +535,9 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
 | O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
 | Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
+| A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
+| Uma espada caída só fere os pés da Merry na lâmina | É pisar na lâmina que corta; passar pelo cabo ou por cima não deve; os pés são os mesmos do cenário | — |
+| Chegar à saída usa os mesmos pés do cenário e das espadas caídas | Uma definição só dos pés da Merry para tudo em que ela pisa | — |
 
 ## Traduções
 

@@ -3,6 +3,7 @@ import math
 import pygame
 
 from utils.angles import approach_angle
+from utils.feet import feet_rect
 from utils import clock
 
 
@@ -27,9 +28,22 @@ class AngelSword:
 
     ATTACK_STATES = ("aiming", "locked", "stabbing", "retracting", "returning")
 
+    # Share of the sprite, from the tip, that is blade; the rest is guard,
+    # grip and pommel. Only the blade of a dropped sword cuts.
+    BLADE_SHARE = 72 / 93
+
 
     def __init__(self, image, center, angle, rotation_direction):
         self.image = pygame.transform.scale_by(image, self.SCALE)
+
+        # The same sprite with only the blade: the sprite points up, so
+        # the blade is its top.
+        self.blade_image = self.image.copy()
+        blade_height = round(self.image.get_height() * self.BLADE_SHARE)
+        self.blade_image.fill(
+            (0, 0, 0, 0),
+            (0, blade_height, self.image.get_width(), self.image.get_height())
+        )
 
         self.center = pygame.Vector2(center)
 
@@ -153,6 +167,11 @@ class AngelSword:
 
         self.mask = pygame.mask.from_surface(self.current_image)
 
+        # Rotated the same way, so it lines up with the whole sword.
+        self.blade_mask = pygame.mask.from_surface(
+            pygame.transform.rotate(self.blade_image, -self.angle - 90)
+        )
+
         if self.released:
             visual_position = (
                 self.position.x,
@@ -204,11 +223,19 @@ class AngelSword:
 
 
     def damages_player(self, player):
-        # Dropped swords only hurt whoever moves over them.
+        # Dropped swords only hurt whoever steps on their blade: her feet
+        # (the same ones that collide with the scenery), moving, on the
+        # blade; the hilt and the rest of her body are safe.
         if not player.moved:
             return False
 
-        return self.touches_player(player)
+        feet = feet_rect(player.rect)
+        offset = (feet.left - self.rect.left, feet.top - self.rect.top)
+
+        return (
+            self.blade_mask.overlap(pygame.Mask(feet.size, fill=True), offset)
+            is not None
+        )
 
 
     def draw(self, screen, camera):

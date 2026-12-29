@@ -1,6 +1,7 @@
 import pygame
 
 from ui.canvas import Font
+from ui.overlay import dim
 
 
 class Menu:
@@ -21,9 +22,6 @@ class Menu:
     BACKGROUND_COLOR = (0, 0, 0)
     TEXT_COLOR = (255, 255, 255)
 
-    # Over a paused level the background lets the level show through, as
-    # on the level end screen.
-    OVERLAY_ALPHA = 180
 
     # Opacity of unselected options (0 to 255).
     DIM_ALPHA = 110
@@ -208,8 +206,10 @@ class Menu:
 
 
     def draw(self, screen):
+        # Over a paused level the level shows through, as on the level end
+        # screen.
         if self.overlay:
-            screen.fill(self.BACKGROUND_COLOR, alpha=self.OVERLAY_ALPHA)
+            dim(screen)
         else:
             screen.fill(self.BACKGROUND_COLOR)
 
