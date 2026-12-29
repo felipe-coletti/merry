@@ -488,8 +488,8 @@ Oldest first. The commit shows where the decision was implemented.
 | The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `bd9ecea` |
 | All text uses DejaVu Sans Bold, bundled with the game | pygame's own font looked pixelated even at the screen's resolution; DejaVu stays clean at small sizes, like the HUD | `e62f3f2` |
 | The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `da3c61a` |
-| The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `MUSIC_COMMIT` |
-| In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `MUSIC_COMMIT` |
+| The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `53713bb` |
+| In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `53713bb` |
 
 ## Translations
 

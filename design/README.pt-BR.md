@@ -493,8 +493,8 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `bd9ecea` |
 | Todo texto usa a DejaVu Sans Bold, que vai junto com o jogo | A fonte do pygame parecia pixelada mesmo na resolução da tela; a DejaVu continua limpa em tamanhos pequenos, como no HUD | `e62f3f2` |
 | O Observer não pode ser desativado; nenhuma configuração o remove | Ele é independente: o Observer não está subordinado à vontade da Merry | `da3c61a` |
-| O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `MUSIC_COMMIT` |
-| Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `MUSIC_COMMIT` |
+| O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
+| Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
 
 ## Traduções
 
