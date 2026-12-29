@@ -163,6 +163,10 @@ def unlock_observer():
     _write_unlocks(data)
 
 
+def valid_volume(volume):
+    '''A volume kept between 0 (silent) and 1 (full).'''
+    return min(1.0, max(0.0, float(volume)))
+
 
 def load_settings():
     '''
@@ -198,7 +202,7 @@ def _read_settings():
     volume = data.get("volume")
 
     if isinstance(volume, (int, float)) and not isinstance(volume, bool):
-        settings["volume"] = min(1.0, max(0.0, float(volume)))
+        settings["volume"] = valid_volume(volume)
 
     if data.get("language") in LANGUAGES:
         settings["language"] = data["language"]

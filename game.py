@@ -34,6 +34,7 @@ from utils.save import (
     load_settings,
     observer_unlocked,
     unlock_observer,
+    valid_volume,
     write_save,
     write_settings
 )
@@ -387,7 +388,7 @@ class Game:
         if wrap and volume > 1 + 1e-9:
             volume = 0.0
 
-        volume = min(1.0, max(0.0, volume))
+        volume = valid_volume(volume)
 
         self.change_setting("volume", volume)
         self.audio.volume = volume
