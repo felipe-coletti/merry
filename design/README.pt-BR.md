@@ -38,7 +38,8 @@ Código: `entities/characters/player.py`, `entities/characters/merry.py`
 | Invencibilidade após um golpe | 0,5 s (não vale para dano contínuo, como o raio) |
 
 - Movimento em 8 direções, com a mesma velocidade na diagonal.
-- A colisão com o cenário usa a metade de baixo do sprite (os pés).
+- A colisão com o cenário usa a metade de baixo do sprite (os pés,
+  `utils/feet.py`); pisar numa espada caída também.
 - **Sprite atual é placeholder.** A versão final está em produção e deve ser
   salva em `assets/images/characters/merry/merry.png`. O formato esperado da
   folha (tamanho dos quadros, linhas por direção) está em
@@ -151,8 +152,12 @@ distância nas duas formas.
   - O anjo fica parado durante a estocada, para o ataque ser legível. Há 1 s
     de intervalo entre estocadas.
 - As espadas bloqueiam tiros.
-- **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão e ferem
-  quem se mover sobre elas.
+- **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão. Só
+  a lâmina corta, e só os pés da Merry nela: andar sobre uma espada
+  caída fere quando os pés dela tocam a lâmina. Os pés são os mesmos do
+  cenário, a metade de baixo do sprite (`utils/feet.py`); a guarda, o cabo e o pomo, e o resto do corpo passando por
+  cima, não ferem. Enquanto giram e atacam, a espada inteira fere em
+  qualquer parte dela.
 
 **Forma 2: o olho**
 
@@ -531,6 +536,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
 | Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
 | A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
+| Uma espada caída só fere os pés da Merry na lâmina | É pisar na lâmina que corta; passar pelo cabo ou por cima não deve; os pés são os mesmos do cenário | — |
 
 ## Traduções
 

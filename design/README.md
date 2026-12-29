@@ -38,7 +38,8 @@ Code: `entities/characters/player.py`, `entities/characters/merry.py`
 | Invulnerability after a hit | 0.5 s (does not apply to continuous damage, such as the beam) |
 
 - 8-direction movement, at the same speed diagonally.
-- Collision with the scenery uses the bottom half of the sprite (the feet).
+- Collision with the scenery uses the bottom half of the sprite (the feet,
+  `utils/feet.py`); so does stepping on a dropped sword.
 - **The current sprite is a placeholder.** The final version is in production
   and should be saved to `assets/images/characters/merry/merry.png`. The
   expected sheet layout (frame size, one row per direction) is in
@@ -152,7 +153,12 @@ distance in both forms.
     There is 1 s between stabs.
 - The swords block shots.
 - **Falls after 3 shots.** When it falls, it drops the swords, which stay on
-  the ground and hurt whoever moves over them.
+  the ground. Only the blade cuts, and only Merry's feet on it: moving
+  over a dropped sword hurts when her feet touch its blade. Her feet are
+  the same as for the scenery, the bottom half of her sprite
+  (`utils/feet.py`); the guard, grip and pommel, and the rest of
+  her body passing over it, are safe. While they orbit and stab, the
+  whole sword hurts on any part of her.
 
 **Form 2: the eye**
 
@@ -526,6 +532,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The streak bonus is the count shown: "x3" gives 30% more adrenaline, up to double at "x10" | The number on screen says exactly what the kill gives | `2d9c5ad` |
 | Esc pauses the level, under its own translucent, centered menu, and Resume returns to the same moment | Leaving a level should not throw the attempt away; the pause is the player leaving the game, not Merry stopping | `ec7f88f` |
 | The streak drains like the bar: 1 s, then one count every 0.5 s; the next kill goes on from what is left | It slows down like the bar instead of vanishing, with the same rhythm | — |
+| A dropped sword hurts only Merry's feet on its blade | Stepping on a blade is what cuts; walking past the hilt or over it should not; her feet are the same as for the scenery | — |
 
 ## Translations
 
