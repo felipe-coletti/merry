@@ -3,6 +3,7 @@ import pygame
 from entities.projectiles.projectile import Projectile
 from ui.canvas import to_units
 from utils.assets import load_image
+from utils import clock
 
 
 class Weapon:
@@ -117,7 +118,7 @@ class Weapon:
 
 
     def shoot(self):
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         if self.reloading:
             return None
@@ -183,7 +184,7 @@ class Weapon:
 
         screen.blit(image, camera.apply(rect))
 
-        if pygame.time.get_ticks() < self.muzzle_flash_until:
+        if clock.now() < self.muzzle_flash_until:
             flash = pygame.transform.rotate(
                 self.muzzle_flash_image,
                 self.angle

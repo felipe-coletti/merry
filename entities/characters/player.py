@@ -1,6 +1,7 @@
 import pygame
 
 from entities.characters.character import Character
+from utils import clock
 
 
 class Player(Character):
@@ -62,7 +63,7 @@ class Player(Character):
 
     def take_damage(self, damage):
         # Impact damage: respects the invulnerability window after each hit.
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         if current_time - self.last_damage < self.DAMAGE_COOLDOWN:
             return
@@ -82,12 +83,12 @@ class Player(Character):
             self.max_adrenaline
         )
 
-        self.last_adrenaline = pygame.time.get_ticks()
+        self.last_adrenaline = clock.now()
 
 
     def register_kill(self, reward):
         '''Adrenaline for a kill, more for each kill in a streak.'''
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         if current_time - self.last_kill <= self.KILL_STREAK_WINDOW:
             self.kill_streak += 1
@@ -110,7 +111,7 @@ class Player(Character):
     @property
     def current_streak(self):
         '''The streak still going, or 0 once its window has passed.'''
-        since_kill = pygame.time.get_ticks() - self.last_kill
+        since_kill = clock.now() - self.last_kill
 
         if since_kill > self.KILL_STREAK_WINDOW:
             return 0
@@ -119,7 +120,7 @@ class Player(Character):
 
 
     def update_adrenaline(self):
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         since_gain = current_time - self.last_adrenaline
         since_decay = current_time - self.last_adrenaline_decay

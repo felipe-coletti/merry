@@ -3,6 +3,7 @@ import math
 import pygame
 
 from utils.angles import approach_angle
+from utils import clock
 
 
 class AngelSword:
@@ -74,7 +75,7 @@ class AngelSword:
 
     def _change_state(self, state):
         self.state = state
-        self.state_start = pygame.time.get_ticks()
+        self.state_start = clock.now()
 
 
     def _update_attack(self, target, dt):
@@ -94,7 +95,7 @@ class AngelSword:
                     self._change_state("locked")
 
         elif self.state == "locked":
-            if pygame.time.get_ticks() - self.state_start >= self.LOCK_TIME:
+            if clock.now() - self.state_start >= self.LOCK_TIME:
                 self._change_state("stabbing")
 
         elif self.state == "stabbing":

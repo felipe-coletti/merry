@@ -332,13 +332,24 @@ placement should sustain the pace worked out in the adrenaline section.
   dimmed. Title and options form one block, centered vertically, 80 px
   from the left edge. Continue (only when there is a save), New game,
   Settings and Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
-  level goes back to the menu; nothing is lost beyond the current
-  attempt, since the save holds the level start. The empty space on the
+  level pauses it (see Pause); on the level end and death screens it
+  goes to the menu. The empty space on the
   right is kept for an image of Merry, planned for the future; no game sprite appears
   in the menu, so the Observer is never shown there. On December 25, by
   the player's computer clock, the title reads "Merry Christmas"
   (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
   "Merry". Code: `ui/menu.py`.
+- **Pause:** Esc during a level freezes it where it is and opens the
+  pause menu over it, different from the main menu: the level shows
+  through a translucent background, as on the level end screen, and the
+  text is centered. Resume (or Esc again), Settings and Main menu.
+  Resume goes back to the same moment, with the same health, ammo,
+  creatures and bar: every timer in a level reads the game's clock
+  (`utils/clock.py`), which stops while paused, so the adrenaline does
+  not drain and no cooldown runs. The music stays as the level left it.
+  Main menu ends the attempt; Continue then starts the level over, since
+  the save holds the level start. The pause is the player leaving the
+  game, not Merry stopping, so it does not go against pillar 3.
 - **Settings:** a page of the menu, in the same style but centered, since
   it has no image beside it. It starts from Humanity Simulator's
   settings: Screen (Window or Fullscreen), Window size (800 × 600,
@@ -347,7 +358,8 @@ placement should sustain the pace worked out in the adrenaline section.
   playing a shot so the player hears it) and Language. The left and right arrows (or
   A/D) change a value and stop at the ends; Enter or a click moves it
   forward and starts over past the last one. Esc or Back returns to the
-  menu. The world is drawn 600 tall and enlarged, so its pixel art stays
+  menu it was opened from, main or pause; from the pause it keeps the
+  translucent background. The world is drawn 600 tall and enlarged, so its pixel art stays
   pixel art; the interface is drawn at the screen's real resolution, so
   text is sharp at any size. All text uses DejaVu Sans Bold, bundled in
   `assets/fonts/` under its own free license, so it looks the same on
