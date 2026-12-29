@@ -495,7 +495,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O Observer não pode ser desativado; nenhuma configuração o remove | Ele é independente: o Observer não está subordinado à vontade da Merry | `da3c61a` |
 | O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
 | Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
-| A música conta como arte: `audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `LIC_COMMIT` |
+| A música conta como arte: `audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `39b741e` |
 
 ## Traduções
 
