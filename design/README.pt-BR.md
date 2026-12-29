@@ -472,6 +472,8 @@ Coisas mencionadas, mas ainda não definidas ou lembradas:
 ## Registro de decisões
 
 Mais recentes por último. O commit indica onde a decisão foi implementada.
+Uma linha adicionada junto com a mudança mostra "—": o commit que adiciona
+a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 
 | Decisão | Motivo | Commit |
 |---|---|---|

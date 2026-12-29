@@ -466,7 +466,9 @@ Things mentioned but not yet defined or remembered:
 
 ## Decision log
 
-Oldest first. The commit shows where the decision was implemented.
+Oldest first. The commit shows where the decision was implemented. A row
+added together with its change shows "—": the commit that adds the row is
+the one that implements it (`git log -S` with the row's text finds it).
 
 | Decision | Reason | Commit |
 |---|---|---|
