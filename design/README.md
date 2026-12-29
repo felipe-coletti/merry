@@ -79,6 +79,8 @@ spectacle is what keeps Merry engaged.
 | 100 | 600 px/s | 0.75 s |
 
 - **It does not increase damage** (pillar 2).
+- **It is the music's loudness** in a level (see Sound): the spectacle
+  is heard as it grows.
 
 **Required pace:** one butterfly (10 points) covers 6 s of the bar (1 s of
 delay plus 5 s of decay). To keep the bar steady, the player must kill at
@@ -341,8 +343,8 @@ placement should sustain the pace worked out in the adrenaline section.
   600 of the level at every size. Fullscreen uses the screen's own
   resolution with no bars: on a wider screen the view keeps its height
   and widens (about 1067 across on 16:9), so it shows more of the level
-  to the sides, never less. There is one volume, since there is no
-  music. Kept in
+  to the sides, never less. There is one volume, for the effects and
+  the music alike. Kept in
   `settings.json`, next to the save, and never reset.
 - **Languages:** English, Portuguese and Spanish, each listed in its own
   name. The first launch uses the computer's language, if the game has
@@ -379,10 +381,28 @@ placement should sustain the pace worked out in the adrenaline section.
 
 ## Sound
 
-- **Made in code, no music.** Every sound is synthesized when the game
-  starts (`audio/`), from the same waves and noise as Humanity
-  Simulator's sounds. There is no music: the silence around the shots is
-  what makes them heavy.
+- **Made in code.** Every sound is synthesized when the game starts
+  (`audio/`), from the same waves and noise as Humanity Simulator's
+  sounds.
+- **Music:** a circus tune gone wrong (`audio/music.py`). A
+  calliope plays a chromatic melody over an oom-pah bass (the bass on
+  the beats, alternating root and fifth, the chord on the off-beats), in
+  D minor at 172 beats a minute, while a frantic break beat stumbles
+  under it: extra kicks, ghost snares, rolls, stutters that speed up and
+  filtered sweeps, placed at random. The loop is two takes of 8 bars,
+  about 22 s, with the same tune and different drums, so the chaos does
+  not repeat exactly. It ends leading back into its start: the last bar
+  turns to A7, the melody climbs chromatically into the first note, and
+  what is still ringing at the end goes on at the start, so the loop has
+  no seam. It is made aside while the menu opens and loops for the whole
+  game, at 45% of the effects' loudness.
+- **In a level, the music is as loud as Merry's adrenaline.** In the
+  menu and Settings it plays in full. In a level an empty bar is
+  silence, and only the shots are heard, which is what makes them heavy;
+  a full bar is the music in full. The loudness follows the bar, never
+  jumping: each kill swells it within a fraction of a second, and it
+  dies down with the bar. It fades out when Merry dies and on the end
+  screen of a level.
 - **The shot is the loudest sound in the game.** It is built the way a
   real shot sounds: the hammer's click, the crack of air, the muzzle
   blast (noise across every frequency, gone in hundredths of a second),
@@ -468,6 +488,8 @@ Oldest first. The commit shows where the decision was implemented.
 | The Observer answers "..." right after "What are you?"; in the box it is always "???", for now | Its silence becomes an answer; "???" says something answered without saying what | `bd9ecea` |
 | All text uses DejaVu Sans Bold, bundled with the game | pygame's own font looked pixelated even at the screen's resolution; DejaVu stays clean at small sizes, like the HUD | `e62f3f2` |
 | The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `da3c61a` |
+| The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `MUSIC_COMMIT` |
+| In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `MUSIC_COMMIT` |
 
 ## Translations
 

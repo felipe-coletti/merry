@@ -1,12 +1,15 @@
 '''
-The game's sounds, all made in code (see synth). There is no music: the
-silence around them is what makes the magnum heavy. Without a sound
-device the game runs silent.
+The game's sounds, all made in code (see synth). The music (see music)
+plays in full in the menu; in a level its loudness is Merry's
+adrenaline, so a calm Merry hears only the shots, and a killing spree
+brings the circus up. Without a sound device the game runs silent.
 '''
 import random
+import threading
 
 import pygame
 
+from audio.music import music_loop
 from audio.synth import (
     RATE,
     lowpass,
@@ -21,6 +24,16 @@ from audio.synth import (
 
 
 CHANNELS = 16
+
+# The channel kept for the menu's music, so effects never take it.
+MUSIC_CHANNEL = 0
+
+# How loud the music is next to the effects, before the Volume setting.
+MUSIC_LEVEL = 0.45
+
+# How fast the music's loudness follows its target, in full ranges per
+# second: a kill swells it at once, without a click.
+MUSIC_RAMP = 2.0
 
 # Versions of each sound, so a sound heard many times in a row does not
 # repeat exactly: each has its own noise and a slightly different pitch.
@@ -256,8 +269,16 @@ def _effects(offset=0):
 
 class Audio:
     def __init__(self):
-        # Volume of every effect, from 0 to 1: the Volume setting.
-        self.volume = 1.0
+        # Volume of every sound, from 0 to 1: the Volume setting.
+        self._volume = 1.0
+
+        self.music = None
+        self.music_wanted = False
+
+        # The music's loudness from 0 to 1, before the Volume setting, and
+        # the loudness it is heading to.
+        self.music_loudness = 0.0
+        self.music_target = 0.0
 
         try:
             # pygame.init may have opened the mixer in a format of its
@@ -274,6 +295,12 @@ class Audio:
             return
 
         pygame.mixer.set_num_channels(CHANNELS)
+        pygame.mixer.set_reserved(1)
+        self.music_channel = pygame.mixer.Channel(MUSIC_CHANNEL)
+
+        # The music takes a moment to make: it is made aside, and starts
+        # when ready if the menu is still open.
+        threading.Thread(target=self._make_music, daemon=True).start()
 
         self.effects = {}
 
@@ -289,6 +316,60 @@ class Audio:
         # The version each sound played last, so the next one differs.
         self.last = {}
         self.rng = random.Random()
+
+
+    def _make_music(self):
+        samples = music_loop()
+        self.music = pygame.mixer.Sound(buffer=to_bytes(samples))
+
+        if self.music_wanted:
+            self.play_music()
+
+
+    @property
+    def volume(self):
+        return self._volume
+
+
+    @volume.setter
+    def volume(self, volume):
+        self._volume = volume
+
+        self._apply_music_volume()
+
+
+    def _apply_music_volume(self):
+        if self.enabled:
+            self.music_channel.set_volume(
+                self.volume * MUSIC_LEVEL * self.music_loudness
+            )
+
+
+    def play_music(self):
+        '''The music, looping, unless it is already playing.'''
+        self.music_wanted = True
+
+        if not self.enabled or self.music is None:
+            return
+
+        if self.music_channel.get_busy():
+            return
+
+        self.music_channel.play(self.music, loops=-1)
+        self._apply_music_volume()
+
+
+    def set_music_loudness(self, loudness):
+        '''Where the music's loudness should go, from 0 to 1.'''
+        self.music_target = max(0.0, min(1.0, loudness))
+
+
+    def update(self, dt):
+        # The loudness moves toward its target, never jumping.
+        step = MUSIC_RAMP * dt
+        gap = self.music_target - self.music_loudness
+        self.music_loudness += max(-step, min(step, gap))
+        self._apply_music_volume()
 
 
     def play(self, name):
