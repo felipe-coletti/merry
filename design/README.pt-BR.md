@@ -524,6 +524,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Recarregar nunca é uma aposta: sem recarga ativa nem tempo certo | A Merry mata para não precisar pensar no que sente; parar deve ser vazio, não mais uma tarefa | `e1e3d58` |
 | A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
 | O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
+| Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
 
 ## Traduções
 

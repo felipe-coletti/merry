@@ -519,6 +519,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Reloading is never a gamble: no active reload or timing | Merry kills so she does not have to think about what she feels; stopping should be empty, not another task | `e1e3d58` |
 | The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |
 | The streak bonus is the count shown: "x3" gives 30% more adrenaline, up to double at "x10" | The number on screen says exactly what the kill gives | `2d9c5ad` |
+| Esc pauses the level, under its own translucent, centered menu, and Resume returns to the same moment | Leaving a level should not throw the attempt away; the pause is the player leaving the game, not Merry stopping | `ec7f88f` |
 
 ## Translations
 
