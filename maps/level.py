@@ -125,9 +125,8 @@ class Level:
 
 
     def reached_exit(self, rect):
-        # Same feet rule as the scenery: the exit counts once the feet are
-        # on it.
-        return self.exit_area.collidepoint(rect.midbottom)
+        # Same feet as for the scenery: the exit counts once they touch it.
+        return self.exit_area.colliderect(feet_rect(rect))
 
 
     def draw(self, screen, camera):

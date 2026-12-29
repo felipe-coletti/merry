@@ -39,7 +39,8 @@ Code: `entities/characters/player.py`, `entities/characters/merry.py`
 
 - 8-direction movement, at the same speed diagonally.
 - Collision with the scenery uses the bottom half of the sprite (the feet,
-  `utils/feet.py`); so does stepping on a dropped sword.
+  `utils/feet.py`); so do stepping on a dropped sword and reaching the
+  exit.
 - **The current sprite is a placeholder.** The final version is in production
   and should be saved to `assets/images/characters/merry/merry.png`. The
   expected sheet layout (frame size, one row per direction) is in
@@ -314,7 +315,7 @@ placement should sustain the pace worked out in the adrenaline section.
   final boss fight. Dying brings Merry back with the state of the latest
   save, ammo included.
 - **Every level ends at an exit, and the exit is always open.** Merry only
-  has to get her feet on it; she never has to clear the level first
+  has to get her feet on it (they touch it); she never has to clear the level first
   (pillar 3). The ammo she has when she reaches it carries over to the
   next level, and dying restarts the level with that same ammo. Code: `exit_area` in
   `maps/level.py`, `next_level` in `game.py`.
@@ -533,6 +534,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | Esc pauses the level, under its own translucent, centered menu, and Resume returns to the same moment | Leaving a level should not throw the attempt away; the pause is the player leaving the game, not Merry stopping | `ec7f88f` |
 | The streak drains like the bar: 1 s, then one count every 0.5 s; the next kill goes on from what is left | It slows down like the bar instead of vanishing, with the same rhythm | — |
 | A dropped sword hurts only Merry's feet on its blade | Stepping on a blade is what cuts; walking past the hilt or over it should not; her feet are the same as for the scenery | — |
+| Reaching the exit uses the same feet as the scenery and the dropped swords | One definition of Merry's feet for everything she steps on | — |
 
 ## Translations
 

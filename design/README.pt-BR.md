@@ -39,7 +39,7 @@ Código: `entities/characters/player.py`, `entities/characters/merry.py`
 
 - Movimento em 8 direções, com a mesma velocidade na diagonal.
 - A colisão com o cenário usa a metade de baixo do sprite (os pés,
-  `utils/feet.py`); pisar numa espada caída também.
+  `utils/feet.py`); pisar numa espada caída e chegar à saída também.
 - **Sprite atual é placeholder.** A versão final está em produção e deve ser
   salva em `assets/images/characters/merry/merry.png`. O formato esperado da
   folha (tamanho dos quadros, linhas por direção) está em
@@ -314,7 +314,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   chefe final. Ao morrer, a Merry volta com o estado do último save,
   munição incluída.
 - **Toda fase termina numa saída, e a saída está sempre aberta.** Basta a
-  Merry pisar nela; ela nunca precisa limpar a fase antes (pilar 3). A
+  Merry pisar nela (os pés tocarem nela); ela nunca precisa limpar a fase antes (pilar 3). A
   munição com que ela chega à saída passa para a fase seguinte, e morrer
   recomeça a fase com essa mesma munição. Código: `exit_area` em
   `maps/level.py`, `next_level` em `game.py`.
@@ -537,6 +537,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
 | A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
 | Uma espada caída só fere os pés da Merry na lâmina | É pisar na lâmina que corta; passar pelo cabo ou por cima não deve; os pés são os mesmos do cenário | — |
+| Chegar à saída usa os mesmos pés do cenário e das espadas caídas | Uma definição só dos pés da Merry para tudo em que ela pisa | — |
 
 ## Traduções
 
