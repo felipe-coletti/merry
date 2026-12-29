@@ -511,6 +511,7 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | Cada morte numa sequência (até 1,5 s depois da última) dá 25% a mais de adrenalina, até o dobro | Premia ir direto para a próxima morte, sem parar para decidir | `e1e3d58` |
 | Recarregar nunca é uma aposta: sem recarga ativa nem tempo certo | A Merry mata para não precisar pensar no que sente; parar deve ser vazio, não mais uma tarefa | `e1e3d58` |
 | A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
+| O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
 
 ## Traduções
 

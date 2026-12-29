@@ -506,6 +506,7 @@ Oldest first. The commit shows where the decision was implemented.
 | Each kill in a streak (within 1.5 s of the last) gives 25% more adrenaline, up to double | It rewards going straight to the next kill, never stopping to decide | `e1e3d58` |
 | Reloading is never a gamble: no active reload or timing | Merry kills so she does not have to think about what she feels; stopping should be empty, not another task | `e1e3d58` |
 | The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |
+| The streak bonus is the count shown: "x3" gives 30% more adrenaline, up to double at "x10" | The number on screen says exactly what the kill gives | `2d9c5ad` |
 
 ## Translations
 
