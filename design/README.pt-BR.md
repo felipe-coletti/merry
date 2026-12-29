@@ -507,6 +507,9 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
 | Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
 | A música conta como arte: `audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `39b741e` |
+| Cada morte numa sequência (até 1,5 s depois da última) dá 25% a mais de adrenalina, até o dobro | Premia ir direto para a próxima morte, sem parar para decidir | `e1e3d58` |
+| Recarregar nunca é uma aposta: sem recarga ativa nem tempo certo | A Merry mata para não precisar pensar no que sente; parar deve ser vazio, não mais uma tarefa | `e1e3d58` |
+| A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
 
 ## Traduções
 

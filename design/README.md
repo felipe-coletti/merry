@@ -502,6 +502,9 @@ Oldest first. The commit shows where the decision was implemented.
 | The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `53713bb` |
 | In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `53713bb` |
 | The music counts as art: `audio/music.py` is all rights reserved, not MIT | Its melody, chords and arrangement are a composition, even written as code; the synthesizer stays MIT | `39b741e` |
+| Each kill in a streak (within 1.5 s of the last) gives 25% more adrenaline, up to double | It rewards going straight to the next kill, never stopping to decide | `e1e3d58` |
+| Reloading is never a gamble: no active reload or timing | Merry kills so she does not have to think about what she feels; stopping should be empty, not another task | `e1e3d58` |
+| The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |
 
 ## Translations
 
