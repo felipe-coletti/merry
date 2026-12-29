@@ -1,4 +1,5 @@
 from ui.canvas import Font
+from ui.overlay import dim, draw_centered_block
 from utils.i18n import tr
 
 
@@ -12,8 +13,6 @@ class LevelEndScreen:
     level starts when it runs out. Nothing pauses it (pillar 3).
     '''
     TEXT_COLOR = (255, 255, 255)
-    OVERLAY_COLOR = (0, 0, 0)
-    OVERLAY_ALPHA = 180
 
     TITLE_SIZE = 72
     TEXT_SIZE = 32
@@ -62,31 +61,17 @@ class LevelEndScreen:
 
 
     def draw(self, screen):
-        screen.fill(self.OVERLAY_COLOR, alpha=self.OVERLAY_ALPHA)
+        dim(screen)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)
         kills = self.text_font.render(self.kill_text, True, self.TEXT_COLOR)
         keys = self.text_font.render(self.keys, True, self.TEXT_COLOR)
 
-        # The three lines form one block, centered on the screen.
-        block_height = (
-            title.get_height()
-            + self.TITLE_GAP
-            + kills.get_height()
-            + self.KEYS_GAP
-            + keys.get_height()
-        )
-
-        y = (screen.get_height() - block_height) // 2
-
-        for surface, gap in (
+        draw_centered_block(screen, [
             (title, self.TITLE_GAP),
             (kills, self.KEYS_GAP),
-            (keys, 0)
-        ):
-            x = (screen.get_width() - surface.get_width()) // 2
-            screen.blit(surface, (x, y))
-            y += surface.get_height() + gap
+            (keys, 0),
+        ])
 
         if self.countdown is not None:
             width = screen.get_width() * self.time_left / self.countdown

@@ -24,6 +24,7 @@ from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
+from ui.overlay import dim, draw_centered_block
 from utils import clock
 from utils.i18n import LANGUAGES, set_language, tr
 from utils.save import (
@@ -66,8 +67,8 @@ class Game:
 
         self.hud = HUD()
 
-        self.game_over_font = Font(72)
-        self.game_over_small_font = Font(32)
+        self.game_over_font = Font(LevelEndScreen.TITLE_SIZE)
+        self.game_over_small_font = Font(LevelEndScreen.TEXT_SIZE)
 
         self.ammo_pickups = []
         self.projectiles = []
@@ -812,20 +813,16 @@ class Game:
             self.audio.play("hurt")
 
 
-    def _draw_centered_text(self, text, font, offset_y):
-        surface = font.render(text, True, (255, 255, 255))
-
-        self.canvas.blit(surface, (
-            (self.canvas.get_width() - surface.get_width()) / 2,
-            (self.canvas.get_height() - surface.get_height()) / 2 + offset_y
-        ))
-
-
     def _draw_message(self, title, subtitle):
-        self.canvas.fill((0, 0, 0), alpha=180)
+        # The level end screen's layout, with the title and the keys.
+        color = LevelEndScreen.TEXT_COLOR
+        dim(self.canvas)
 
-        self._draw_centered_text(title, self.game_over_font, -30)
-        self._draw_centered_text(subtitle, self.game_over_small_font, 40)
+        draw_centered_block(self.canvas, [
+            (self.game_over_font.render(title, True, color),
+             LevelEndScreen.KEYS_GAP),
+            (self.game_over_small_font.render(subtitle, True, color), 0),
+        ])
 
 
     def draw(self):
