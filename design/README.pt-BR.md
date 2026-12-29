@@ -79,6 +79,8 @@ que mantém a Merry engajada.
 | 100 | 600 px/s | 0,75 s |
 
 - **Não aumenta o dano** (pilar 2).
+- **É o volume da música** na fase (veja Som): o espetáculo é ouvido
+  conforme cresce.
 
 **Ritmo necessário:** uma borboleta (10 pontos) cobre 6 s de barra (1 s de
 espera mais 5 s de perda). Para manter a barra estável, o jogador precisa
@@ -268,7 +270,10 @@ Apenas está ali.
   trás quando ela corre, e sempre olha para ela.
 - **Desbloqueio:** terminar a última fase grava `unlocks.json`, ao lado
   do save. Ao contrário do save, ele é mantido quando o jogo termina e em
-  New game. A partir daí, o Observer está em todas as fases.
+  New game. A partir daí, o Observer está em todas as fases. **Ele não
+  pode ser desativado, de propósito:** nenhuma configuração ou opção o
+  remove. Ele é independente; o Observer não está subordinado à
+  vontade da Merry.
 - **Falas no código:** a caixa fica em `ui/dialogue_box.py`; as falas,
   por gatilho, ficam em `dialogue/lines.py`, em inglês, prontas para
   receber traduções com os mesmos ids. Cada fala é (quem fala, texto,
@@ -341,8 +346,8 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   800 × 600 da fase em todo tamanho. A tela cheia usa a resolução da
   própria tela, sem faixas: numa tela mais larga, a visão mantém a
   altura e se alarga (cerca de 1067 de largura em 16:9), então mostra
-  mais da fase dos lados, nunca menos. Há um só volume, já que não há
-  música. Fica em
+  mais da fase dos lados, nunca menos. Há um só volume, para os efeitos
+  e a música. Fica em
   `settings.json`, ao lado do save, e nunca é apagado.
 - **Idiomas:** inglês, português e espanhol, cada um listado no próprio
   idioma. A primeira vez que o jogo abre, usa o idioma do computador, se
@@ -379,10 +384,28 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 
 ## Som
 
-- **Feito em código, sem música.** Todo som é sintetizado quando o jogo
-  abre (`audio/`), com as mesmas ondas e o mesmo ruído dos sons do
-  Humanity Simulator. Não há música: o silêncio em volta dos tiros é o
-  que dá peso a eles.
+- **Feito em código.** Todo som é sintetizado quando o jogo abre
+  (`audio/`), com as mesmas ondas e o mesmo ruído dos sons do Humanity
+  Simulator.
+- **Música:** uma música de circo que deu errado
+  (`audio/music.py`). Um calíope toca uma melodia cromática sobre um
+  baixo "oom-pah" (o baixo nos tempos, alternando tônica e quinta, o
+  acorde nos contratempos), em ré menor a 172 batidas por minuto,
+  enquanto uma batida breakbeat frenética tropeça por baixo: bumbos a
+  mais, caixas fantasmas, rufos, gaguejos que aceleram e varreduras
+  filtradas, postos ao acaso. O loop são duas versões de 8 compassos,
+  cerca de 22 s, com a mesma melodia e baterias diferentes, para o caos
+  não se repetir exatamente. Ela termina levando de volta ao começo: o
+  último compasso vai para A7, a melodia sobe cromaticamente até a
+  primeira nota, e o que ainda soa no fim continua no começo, então o
+  loop não tem emenda. Ela é feita à parte enquanto o menu abre e toca
+  em loop o jogo todo, a 45% do volume dos efeitos.
+- **Na fase, a música é tão alta quanto a adrenalina da Merry.** No
+  menu e nas configurações ela toca cheia. Na fase, a barra vazia é
+  silêncio, e só os tiros são ouvidos, o que dá peso a eles; a barra
+  cheia é a música cheia. O volume segue a barra, sem saltos: cada
+  morte o faz crescer em uma fração de segundo, e ele baixa junto com a
+  barra. Ela some quando a Merry morre e na tela de fim de fase.
 - **O tiro é o som mais forte do jogo.** Ele é feito como um tiro de
   verdade soa: o clique do cão, o estalo do ar, o estampido da boca do
   cano (ruído em todas as frequências, que some em centésimos de
@@ -469,6 +492,9 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | A tela cheia preenche a tela: a visão mantém a altura e se alarga em telas mais largas; o texto é desenhado na resolução real da tela | As faixas desperdiçavam a tela e o texto ampliado ficava pixelado; alargar mostra mais, em vez de cortar ou esticar a pixel art | `882b0fb` |
 | O Observer responde "..." logo depois de "What are you?"; na caixa ele é sempre "???", por enquanto | O silêncio dele vira resposta; "???" diz que algo respondeu sem dizer o quê | `bd9ecea` |
 | Todo texto usa a DejaVu Sans Bold, que vai junto com o jogo | A fonte do pygame parecia pixelada mesmo na resolução da tela; a DejaVu continua limpa em tamanhos pequenos, como no HUD | `e62f3f2` |
+| O Observer não pode ser desativado; nenhuma configuração o remove | Ele é independente: o Observer não está subordinado à vontade da Merry | `da3c61a` |
+| O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
+| Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
 
 ## Traduções
 

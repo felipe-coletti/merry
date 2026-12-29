@@ -126,6 +126,24 @@ class Game:
         self.menu.title = self.menu_title(date.today())
         self.menu.set_options(options, selected=selected)
         self.in_menu = True
+        self.audio.play_music()
+
+
+    def update_music(self, dt):
+        '''
+        In full in the menu. In a level, as loud as Merry's adrenaline:
+        calm, she hears only the shots. It fades out when she dies and at
+        the end of a level.
+        '''
+        if self.in_menu:
+            loudness = 1.0
+        elif self.game_over or self.level_end:
+            loudness = 0.0
+        else:
+            loudness = self.player.adrenaline / self.player.max_adrenaline
+
+        self.audio.set_music_loudness(loudness)
+        self.audio.update(dt)
 
 
     def open_settings(self, selected=0):
@@ -662,6 +680,8 @@ class Game:
 
 
     def update(self, dt):
+        self.update_music(dt)
+
         if self.in_menu:
             return
 
