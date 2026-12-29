@@ -6,6 +6,7 @@ from entities.enemies.angel.angel_sword import AngelSword
 from entities.enemies.angel.movement import keep_distance
 from utils.angles import angle_difference
 from utils.assets import load_image
+from utils import clock
 
 
 class AngelForm1:
@@ -75,7 +76,7 @@ class AngelForm1:
 
     def enter(self):
         self.rect.center = self.angel.position
-        self.last_attack_end = pygame.time.get_ticks()
+        self.last_attack_end = clock.now()
 
 
     @property
@@ -98,7 +99,7 @@ class AngelForm1:
             return
 
         self.transforming = True
-        self.transformation_start = pygame.time.get_ticks()
+        self.transformation_start = clock.now()
 
         self.attacking_sword = None
 
@@ -119,7 +120,7 @@ class AngelForm1:
 
 
     def _update_attack(self, target):
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         if self.attacking_sword:
             if not self.attacking_sword.attacking:
@@ -193,7 +194,7 @@ class AngelForm1:
 
 
     def update_transformation(self):
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
 
         if current_time - self.transformation_start >= self.TRANSFORMATION_TIME:
             self.angel.next_form()

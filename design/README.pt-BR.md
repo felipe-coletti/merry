@@ -81,11 +81,23 @@ que mantém a Merry engajada.
 - **Não aumenta o dano** (pilar 2).
 - **É o volume da música** na fase (veja Som): o espetáculo é ouvido
   conforme cresce.
+- **Sequência de mortes:** matar até 1,5 s depois da última morte
+  continua a sequência. A sequência aparece como "x2", "x3"... ao lado
+  da barra, e esse é o bônus: "x3" dá 30% a mais de adrenalina sobre a
+  base, até o dobro no "x10" (10, 12, 13, 14, 15, 16... com borboletas).
+  A primeira morte, que não mostra contador, dá só a base. Ela premia ir
+  direto para a próxima morte, sem parar para decidir.
+- **Recarregar nunca é uma aposta.** É só uma pausa, sem nada para
+  acertar ou ganhar. A Merry mata para não precisar pensar no que sente;
+  parar deve ser vazio, não mais uma tarefa.
+- **A visão não muda.** Uma visão que se abria com a barra foi testada
+  e descartada: ficou pior.
 
 **Ritmo necessário:** uma borboleta (10 pontos) cobre 6 s de barra (1 s de
 espera mais 5 s de perda). Para manter a barra estável, o jogador precisa
-matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são cerca de
-10 borboletas em sequência rápida.
+matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são 7
+borboletas numa sequência (10 + 12 + 13 + 14 + 15 + 16 + 17), contra 10 sem
+ela; um tambor inteiro dá 80 em vez de 60.
 
 ## Inimigos
 
@@ -322,14 +334,25 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   da borda esquerda. Continue (só quando existe save), New game,
   Settings e Quit.
   Setas ou W/S e Enter, ou o mouse. New game sobrescreve o save sem
-  perguntar. Esc durante uma fase volta ao menu;
-  só se perde a tentativa atual, já que o save guarda o começo da fase.
+  perguntar. Esc durante uma fase pausa a fase (veja Pausa); nas
+  telas de fim de fase e de morte, volta ao menu.
   O espaço vazio à direita fica para uma imagem da Merry, planejada para
   o futuro;
   nenhum sprite do jogo aparece no menu, então o Observer nunca é
   mostrado lá. No dia 25 de dezembro, pelo relógio do computador do
   jogador, o título vira "Merry Christmas" (`CHRISTMAS_TITLE`); nada mais
   muda, e o título da janela continua "Merry". Código: `ui/menu.py`.
+- **Pausa:** Esc durante uma fase congela a fase onde ela está e abre o
+  menu de pausa por cima, diferente do principal: a fase aparece através
+  de um fundo translúcido, como na tela de fim de fase, e o texto é
+  centralizado. Resume (Continuar, ou Esc de novo), Settings e Main menu
+  (Menu principal). Continuar volta ao mesmo momento, com a mesma vida,
+  munição, criaturas e barra: todo cronômetro da fase lê o relógio do
+  jogo (`utils/clock.py`), que para durante a pausa, então a adrenalina
+  não cai e nenhum intervalo corre. A música fica como a fase deixou.
+  Menu principal encerra a tentativa; depois, Continue recomeça a fase,
+  já que o save guarda o começo dela. A pausa é o jogador saindo do
+  jogo, não a Merry parando, então não vai contra o pilar 3.
 - **Configurações:** uma página do menu, no mesmo estilo, mas
   centralizada, já que não tem imagem ao lado. Parte das configurações
   do Humanity Simulator: Screen (janela ou tela cheia), Window size
@@ -337,7 +360,8 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   tela do jogador, escondido na tela cheia), Volume (de 0 a 100%, de 10
   em 10, tocando um tiro para o jogador ouvir) e Language (idioma). As setas para os lados
   (ou A/D) mudam o valor e param nas pontas; Enter ou um clique avança e
-  recomeça depois do último. Esc ou Back volta ao menu. O mundo é
+  recomeça depois do último. Esc ou Back volta ao menu de onde veio,
+  principal ou de pausa; vindo da pausa, mantém o fundo translúcido. O mundo é
   desenhado com 600 de altura e ampliado, então a pixel art continua
   pixel art; a interface é desenhada na resolução real da tela, então o
   texto fica nítido em qualquer tamanho. Todo texto usa a DejaVu Sans
@@ -496,6 +520,11 @@ Mais recentes por último. O commit indica onde a decisão foi implementada.
 | O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
 | Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
 | A música conta como arte: `audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `39b741e` |
+| Cada morte numa sequência (até 1,5 s depois da última) dá 25% a mais de adrenalina, até o dobro | Premia ir direto para a próxima morte, sem parar para decidir | `e1e3d58` |
+| Recarregar nunca é uma aposta: sem recarga ativa nem tempo certo | A Merry mata para não precisar pensar no que sente; parar deve ser vazio, não mais uma tarefa | `e1e3d58` |
+| A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
+| O bônus da sequência é o contador na tela: "x3" dá 30% a mais de adrenalina, até o dobro no "x10" | O número na tela diz exatamente o que a morte dá | `2d9c5ad` |
+| Esc pausa a fase, com um menu próprio, translúcido e centralizado, e Continuar volta ao mesmo momento | Sair de uma fase não deve jogar a tentativa fora; a pausa é o jogador saindo do jogo, não a Merry parando | `ec7f88f` |
 
 ## Traduções
 

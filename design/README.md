@@ -81,11 +81,23 @@ spectacle is what keeps Merry engaged.
 - **It does not increase damage** (pillar 2).
 - **It is the music's loudness** in a level (see Sound): the spectacle
   is heard as it grows.
+- **Kill streaks:** a kill within 1.5 s of the last one continues the
+  streak. The streak shows as "x2", "x3"... beside the bar, and that is
+  the bonus: "x3" gives 30% more adrenaline than the base, up to double
+  at "x10" (10, 12, 13, 14, 15, 16... for butterflies). The first kill,
+  which shows no count, gives only the base. It rewards going straight to the
+  next kill, never stopping to decide.
+- **Reloading is never a gamble.** It is only a pause, with nothing to
+  time or win. Merry kills so she does not have to think about what she
+  feels; stopping should be empty, not another task.
+- **The view stays the same.** A view that widened with the bar was
+  tried and dropped: it felt worse.
 
 **Required pace:** one butterfly (10 points) covers 6 s of the bar (1 s of
 delay plus 5 s of decay). To keep the bar steady, the player must kill at
-least one butterfly every 6 s. Filling it from zero takes about 10
-butterflies in quick succession.
+least one butterfly every 6 s. Filling it from zero takes 7 butterflies
+in one streak (10 + 12 + 13 + 14 + 15 + 16 + 17), against 10 without it;
+one full cylinder gives 80 instead of 60.
 
 ## Enemies
 
@@ -320,13 +332,24 @@ placement should sustain the pace worked out in the adrenaline section.
   dimmed. Title and options form one block, centered vertically, 80 px
   from the left edge. Continue (only when there is a save), New game,
   Settings and Quit. Arrows or W/S and Enter, or the mouse. New game overwrites the save without asking. Esc during a
-  level goes back to the menu; nothing is lost beyond the current
-  attempt, since the save holds the level start. The empty space on the
+  level pauses it (see Pause); on the level end and death screens it
+  goes to the menu. The empty space on the
   right is kept for an image of Merry, planned for the future; no game sprite appears
   in the menu, so the Observer is never shown there. On December 25, by
   the player's computer clock, the title reads "Merry Christmas"
   (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
   "Merry". Code: `ui/menu.py`.
+- **Pause:** Esc during a level freezes it where it is and opens the
+  pause menu over it, different from the main menu: the level shows
+  through a translucent background, as on the level end screen, and the
+  text is centered. Resume (or Esc again), Settings and Main menu.
+  Resume goes back to the same moment, with the same health, ammo,
+  creatures and bar: every timer in a level reads the game's clock
+  (`utils/clock.py`), which stops while paused, so the adrenaline does
+  not drain and no cooldown runs. The music stays as the level left it.
+  Main menu ends the attempt; Continue then starts the level over, since
+  the save holds the level start. The pause is the player leaving the
+  game, not Merry stopping, so it does not go against pillar 3.
 - **Settings:** a page of the menu, in the same style but centered, since
   it has no image beside it. It starts from Humanity Simulator's
   settings: Screen (Window or Fullscreen), Window size (800 × 600,
@@ -335,7 +358,8 @@ placement should sustain the pace worked out in the adrenaline section.
   playing a shot so the player hears it) and Language. The left and right arrows (or
   A/D) change a value and stop at the ends; Enter or a click moves it
   forward and starts over past the last one. Esc or Back returns to the
-  menu. The world is drawn 600 tall and enlarged, so its pixel art stays
+  menu it was opened from, main or pause; from the pause it keeps the
+  translucent background. The world is drawn 600 tall and enlarged, so its pixel art stays
   pixel art; the interface is drawn at the screen's real resolution, so
   text is sharp at any size. All text uses DejaVu Sans Bold, bundled in
   `assets/fonts/` under its own free license, so it looks the same on
@@ -491,6 +515,11 @@ Oldest first. The commit shows where the decision was implemented.
 | The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `53713bb` |
 | In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `53713bb` |
 | The music counts as art: `audio/music.py` is all rights reserved, not MIT | Its melody, chords and arrangement are a composition, even written as code; the synthesizer stays MIT | `39b741e` |
+| Each kill in a streak (within 1.5 s of the last) gives 25% more adrenaline, up to double | It rewards going straight to the next kill, never stopping to decide | `e1e3d58` |
+| Reloading is never a gamble: no active reload or timing | Merry kills so she does not have to think about what she feels; stopping should be empty, not another task | `e1e3d58` |
+| The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |
+| The streak bonus is the count shown: "x3" gives 30% more adrenaline, up to double at "x10" | The number on screen says exactly what the kill gives | `2d9c5ad` |
+| Esc pauses the level, under its own translucent, centered menu, and Resume returns to the same moment | Leaving a level should not throw the attempt away; the pause is the player leaving the game, not Merry stopping | `ec7f88f` |
 
 ## Translations
 

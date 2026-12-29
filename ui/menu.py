@@ -21,6 +21,10 @@ class Menu:
     BACKGROUND_COLOR = (0, 0, 0)
     TEXT_COLOR = (255, 255, 255)
 
+    # Over a paused level the background lets the level show through, as
+    # on the level end screen.
+    OVERLAY_ALPHA = 180
+
     # Opacity of unselected options (0 to 255).
     DIM_ALPHA = 110
 
@@ -56,6 +60,9 @@ class Menu:
         self.selected = 0
         self.back = None
         self.centered = False
+
+        # Drawn over the paused level instead of a black screen.
+        self.overlay = False
 
 
     def resize(self, screen_size):
@@ -201,7 +208,10 @@ class Menu:
 
 
     def draw(self, screen):
-        screen.fill(self.BACKGROUND_COLOR)
+        if self.overlay:
+            screen.fill(self.BACKGROUND_COLOR, alpha=self.OVERLAY_ALPHA)
+        else:
+            screen.fill(self.BACKGROUND_COLOR)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)
         screen.blit(

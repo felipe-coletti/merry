@@ -6,6 +6,7 @@ from entities.enemies.angel.angel_beam import AngelBeam
 from entities.enemies.angel.movement import keep_distance
 from graphics.spritesheet import Spritesheet
 from utils.assets import load_image
+from utils import clock
 
 
 class AngelForm2:
@@ -65,7 +66,7 @@ class AngelForm2:
 
     def enter(self):
         self.rect.center = self.position
-        self._change_state("idle", pygame.time.get_ticks())
+        self._change_state("idle", clock.now())
 
 
     @property
@@ -268,7 +269,7 @@ class AngelForm2:
         # frame drawn this frame.
         self._update_gaze(offset)
 
-        current_time = pygame.time.get_ticks()
+        current_time = clock.now()
         elapsed = current_time - self.state_start
 
         if self.state == "idle":
@@ -311,7 +312,7 @@ class AngelForm2:
         # While firing, the orb is already part of the beam.
         if self.state == "charging":
             progress = (
-                pygame.time.get_ticks() - self.state_start
+                clock.now() - self.state_start
             ) / self.CHARGE_TIME
 
             charge_frames = self.ORB_FRAMES - 1

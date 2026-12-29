@@ -22,5 +22,8 @@
   "Adrenaline: {value}": "Adrenalina: {value}",
   "Reserve: {count}": "Reserva: {count}",
   "Reloading...": "Recarregando...",
-  "What are you?": "O que é você?"
+  "What are you?": "O que é você?",
+  "Paused": "Pausado",
+  "Resume": "Continuar",
+  "Main menu": "Menu principal"
 }

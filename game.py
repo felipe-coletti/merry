@@ -24,6 +24,7 @@ from ui.dialogue_box import DialogueBox
 from ui.hud import HUD
 from ui.level_end import LevelEndScreen
 from ui.menu import Menu
+from utils import clock
 from utils.i18n import LANGUAGES, set_language, tr
 from utils.save import (
     WINDOW_SCALES,
@@ -42,6 +43,9 @@ CONTINUE_KEYS = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 # The Volume setting changes by this, in a step.
 VOLUME_STEP = 0.1
 
+# Where Settings is in the pause menu, to come back to it.
+PAUSE_SETTINGS_INDEX = 1
+
 
 class Game:
     def __init__(self):
@@ -50,6 +54,11 @@ class Game:
 
         self.menu = Menu(SCREEN_TITLE, SCREEN_SIZE)
         pygame.display.set_caption(SCREEN_TITLE)
+
+        # A level paused with Esc: it stays as it was, under the pause
+        # menu, until it is resumed.
+        self.paused = False
+
         self.apply_display()
 
         self.clock = pygame.time.Clock()
@@ -111,9 +120,15 @@ class Game:
         self.game_over = False
         self.level_end = None
         self.in_menu = False
+        self.end_pause()
 
 
     def open_menu(self, selected=0):
+        # Leaving a paused level for the main menu ends the attempt; the
+        # save still holds the level start.
+        self.end_pause()
+        self.menu.overlay = False
+
         options = []
 
         if self.saved_progress() is not None:
@@ -129,13 +144,51 @@ class Game:
         self.audio.play_music()
 
 
+    def pause(self):
+        self.paused = True
+        clock.pause()
+        self.open_pause_menu()
+
+
+    def open_pause_menu(self, selected=0):
+        options = [
+            (tr("Resume"), self.resume),
+            (tr("Settings"), self.open_settings),
+            (tr("Main menu"), self.open_menu),
+        ]
+
+        self.menu.title = tr("Paused")
+        self.menu.set_options(
+            options,
+            back=self.resume,
+            selected=selected,
+            centered=True
+        )
+        self.menu.overlay = True
+        self.in_menu = True
+
+
+    def resume(self):
+        self.in_menu = False
+        self.menu.overlay = False
+        self.end_pause()
+
+
+    def end_pause(self):
+        self.paused = False
+        clock.resume()
+
+
     def update_music(self, dt):
         '''
         In full in the menu. In a level, as loud as Merry's adrenaline:
         calm, she hears only the shots. It fades out when she dies and at
         the end of a level.
         '''
-        if self.in_menu:
+        if self.paused:
+            # It stays as the level left it.
+            loudness = self.player.adrenaline / self.player.max_adrenaline
+        elif self.in_menu:
             loudness = 1.0
         elif self.game_over or self.level_end:
             loudness = 0.0
@@ -200,8 +253,11 @@ class Game:
 
 
     def close_settings(self):
-        # Back to the main menu, on Settings.
-        self.open_menu(selected=self.settings_index)
+        # Back where Settings was opened from, on Settings.
+        if self.paused:
+            self.open_pause_menu(selected=PAUSE_SETTINGS_INDEX)
+        else:
+            self.open_menu(selected=self.settings_index)
 
 
     @property
@@ -248,6 +304,11 @@ class Game:
         self.canvas = Canvas(self.display)
         self.camera = Camera(world_size)
         self.menu.resize(world_size)
+
+        # A paused level is drawn behind the menu, so the new camera must
+        # already be on Merry.
+        if self.paused:
+            self.camera.update(self.player.rect, self.level.size)
 
 
     def change_setting(self, key, value):
@@ -493,9 +554,14 @@ class Game:
 
                 continue
 
-            # Leaving mid-level is safe: the save holds the level start.
+            # Esc pauses a level being played. On the end screens it goes
+            # to the main menu: there is nothing left to pause.
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                self.open_menu()
+                if self.level_end or self.game_over:
+                    self.open_menu()
+                else:
+                    self.pause()
+
                 continue
 
             if self.level_end:
@@ -671,7 +737,7 @@ class Game:
             self.kills += 1
             self.audio.play("kill")
 
-            self.player.add_adrenaline(enemy.ADRENALINE_REWARD)
+            self.player.register_kill(enemy.ADRENALINE_REWARD)
 
 
     def update_blood(self, dt):
@@ -763,7 +829,7 @@ class Game:
 
 
     def draw(self):
-        if self.in_menu:
+        if self.in_menu and not self.paused:
             self.menu.draw(self.canvas)
             pygame.display.flip()
             return
@@ -797,7 +863,10 @@ class Game:
         self.hud.draw(self.canvas, self.player)
         self.dialogue.draw(self.canvas)
 
-        if self.level_end:
+        # The paused level stays behind the pause menu, as it was.
+        if self.in_menu:
+            self.menu.draw(self.canvas)
+        elif self.level_end:
             self.level_end.draw(self.canvas)
         elif self.game_over:
             self._draw_message(
