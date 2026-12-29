@@ -82,9 +82,10 @@ que mantém a Merry engajada.
 - **É o volume da música** na fase (veja Som): o espetáculo é ouvido
   conforme cresce.
 - **Sequência de mortes:** matar até 1,5 s depois da última morte
-  continua a sequência, e cada morte nela dá 25% a mais de adrenalina
-  sobre a base, até o dobro (10, 12,5, 15, 17,5, 20 com borboletas). A
-  sequência aparece como "x2", "x3"... ao lado da barra. Ela premia ir
+  continua a sequência. A sequência aparece como "x2", "x3"... ao lado
+  da barra, e esse é o bônus: "x3" dá 30% a mais de adrenalina sobre a
+  base, até o dobro no "x10" (10, 12, 13, 14, 15, 16... com borboletas).
+  A primeira morte, que não mostra contador, dá só a base. Ela premia ir
   direto para a próxima morte, sem parar para decidir.
 - **Recarregar nunca é uma aposta.** É só uma pausa, sem nada para
   acertar ou ganhar. A Merry mata para não precisar pensar no que sente;
@@ -95,8 +96,8 @@ que mantém a Merry engajada.
 **Ritmo necessário:** uma borboleta (10 pontos) cobre 6 s de barra (1 s de
 espera mais 5 s de perda). Para manter a barra estável, o jogador precisa
 matar uma borboleta a cada 6 s, no mínimo. Para encher do zero, são 7
-borboletas numa sequência (10 + 12,5 + 15 + 17,5 + 20 + 20 + 20), contra 10
-sem ela.
+borboletas numa sequência (10 + 12 + 13 + 14 + 15 + 16 + 17), contra 10 sem
+ela; um tambor inteiro dá 80 em vez de 60.
 
 ## Inimigos
 

@@ -16,7 +16,9 @@ class Player(Character):
     # streak. Each kill in a streak gives more adrenaline than the one
     # before, up to a maximum: killing again is the way not to stop.
     KILL_STREAK_WINDOW = 1500
-    KILL_STREAK_BONUS = 0.25  # extra per kill after the first
+    # The bonus is what the HUD shows: "x3" is 30% more than the base.
+    # The first kill, which shows no count, gives only the base.
+    KILL_STREAK_BONUS = 0.10  # extra per count of the streak
     KILL_STREAK_MAX_MULTIPLIER = 2.0
 
     # Bonuses at a full bar. They scale with adrenaline: half the bar
@@ -94,10 +96,13 @@ class Player(Character):
 
         self.last_kill = current_time
 
-        multiplier = min(
-            1 + self.KILL_STREAK_BONUS * (self.kill_streak - 1),
-            self.KILL_STREAK_MAX_MULTIPLIER
-        )
+        multiplier = 1.0
+
+        if self.kill_streak >= 2:
+            multiplier = min(
+                1 + self.KILL_STREAK_BONUS * self.kill_streak,
+                self.KILL_STREAK_MAX_MULTIPLIER
+            )
 
         self.add_adrenaline(reward * multiplier)
 
