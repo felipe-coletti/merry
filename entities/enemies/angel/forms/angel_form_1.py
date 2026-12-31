@@ -4,9 +4,9 @@ import pygame
 
 from entities.enemies.angel.angel_sword import AngelSword
 from entities.enemies.angel.movement import keep_distance
+from utils import clock
 from utils.angles import angle_difference
 from utils.assets import load_image
-from utils import clock
 
 
 class AngelForm1:
@@ -33,30 +33,21 @@ class AngelForm1:
         (315, -1),
     )
 
-
     def __init__(self, angel):
         self.angel = angel
 
         self.health = self.HEALTH
 
         self.image = pygame.transform.scale_by(
-            load_image("images", "enemies", "angel", "angel_1", "angel.png"),
-            self.ANGEL_SCALE
+            load_image("images", "enemies", "angel", "angel_1", "angel.png"), self.ANGEL_SCALE
         )
 
         self.rect = self.image.get_rect(center=self.angel.position)
 
-        sword_image = load_image(
-            "images", "enemies", "angel", "angel_1", "angel_sword.png"
-        )
+        sword_image = load_image("images", "enemies", "angel", "angel_1", "angel_sword.png")
 
         self.swords = [
-            AngelSword(
-                sword_image,
-                self.rect.center,
-                angle,
-                rotation_direction=rotation_direction
-            )
+            AngelSword(sword_image, self.rect.center, angle, rotation_direction=rotation_direction)
             for angle, rotation_direction in self.SWORDS
         ]
 
@@ -67,22 +58,15 @@ class AngelForm1:
         self.last_attack_end = 0
 
         # Reach of the sword tip at the peak of the stab.
-        self.attack_range = (
-            AngelSword.ORBIT_RADIUS
-            + AngelSword.STAB_DISTANCE
-            + self.swords[0].length / 2
-        )
-
+        self.attack_range = AngelSword.ORBIT_RADIUS + AngelSword.STAB_DISTANCE + self.swords[0].length / 2
 
     def enter(self):
         self.rect.center = self.angel.position
         self.last_attack_end = clock.now()
 
-
     @property
     def projectile_blockers(self):
         return self.swords
-
 
     def take_damage(self, damage):
         if self.transforming:
@@ -92,7 +76,6 @@ class AngelForm1:
 
         if self.health <= 0:
             self.transform()
-
 
     def transform(self):
         if self.transforming:
@@ -106,7 +89,6 @@ class AngelForm1:
         for sword in self.swords:
             sword.release()
 
-
     def attack(self, player, dt):
         for sword in self.swords:
             if sword.released:
@@ -117,7 +99,6 @@ class AngelForm1:
             if hit:
                 player.take_damage(sword.DAMAGE)
                 return
-
 
     def _update_attack(self, target):
         current_time = clock.now()
@@ -140,13 +121,9 @@ class AngelForm1:
         # Use the sword that needs to turn the least to aim at the player.
         target_angle = math.degrees(math.atan2(offset.y, offset.x))
 
-        self.attacking_sword = min(
-            self.swords,
-            key=lambda sword: abs(angle_difference(sword.angle, target_angle))
-        )
+        self.attacking_sword = min(self.swords, key=lambda sword: abs(angle_difference(sword.angle, target_angle)))
 
         self.attacking_sword.start_attack()
-
 
     def _update_movement(self, target, dt, level):
         # Stands still while transforming and while stabbing, so the
@@ -155,18 +132,12 @@ class AngelForm1:
             return
 
         position = keep_distance(
-            self.angel.position,
-            target,
-            self.PREFERRED_DISTANCE,
-            self.DISTANCE_TOLERANCE,
-            self.MOVE_SPEED,
-            dt
+            self.angel.position, target, self.PREFERRED_DISTANCE, self.DISTANCE_TOLERANCE, self.MOVE_SPEED, dt
         )
 
         self.angel.move_to(position, level)
 
         self.rect.center = self.angel.position
-
 
     def update(self, player, dt, level):
         target = player.center
@@ -185,20 +156,17 @@ class AngelForm1:
         if self.transforming:
             self.update_transformation()
 
-
     def release_objects(self):
         swords = self.swords
         self.swords = []
 
         return swords
 
-
     def update_transformation(self):
         current_time = clock.now()
 
         if current_time - self.transformation_start >= self.TRANSFORMATION_TIME:
             self.angel.next_form()
-
 
     def draw(self, screen, camera):
         screen.blit(self.image, camera.apply(self.rect))

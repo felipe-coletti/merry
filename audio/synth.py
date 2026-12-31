@@ -6,6 +6,7 @@ at RATE samples per second, mono.
 Taken from Humanity Simulator's synth, with saturate added for sounds
 that need weight, like the magnum.
 '''
+
 import math
 import random
 from array import array
@@ -27,17 +28,7 @@ def _envelope(n, i, attack, release):
     return 1.0
 
 
-def tone(
-    frequency,
-    seconds,
-    wave="square",
-    volume=0.5,
-    attack=0.005,
-    release=0.05,
-    duty=0.5,
-    slide=0.0,
-    decay=0.0
-):
+def tone(frequency, seconds, wave="square", volume=0.5, attack=0.005, release=0.05, duty=0.5, slide=0.0, decay=0.0):
     '''
     A tone. frequency is in Hz, or a function of the time in seconds that
     gives Hz, for a vibrato or a drop in pitch. slide changes a fixed
@@ -74,15 +65,7 @@ def tone(
     return samples
 
 
-def noise(
-    seconds,
-    volume=0.5,
-    attack=0.002,
-    release=0.05,
-    smooth=0.0,
-    decay=0.0,
-    seed=0
-):
+def noise(seconds, volume=0.5, attack=0.002, release=0.05, smooth=0.0, decay=0.0, seed=0):
     '''
     White noise; smooth, from 0 to below 1, softens it toward a rumble.
     smooth may also be a function of the progress through the sound,
@@ -115,10 +98,7 @@ def mix(*parts):
     Plays the parts together, each a (start in seconds, samples) pair or
     just samples starting at 0.
     '''
-    placed = [
-        (0.0, part) if isinstance(part, list) else part
-        for part in parts
-    ]
+    placed = [(0.0, part) if isinstance(part, list) else part for part in parts]
     length = max(int(start * RATE) + len(samples) for start, samples in placed)
     out = [0.0] * length
 
@@ -148,16 +128,7 @@ def lowpass(samples, cutoff):
 
 
 def voice(
-    frequency,
-    seconds,
-    volume=0.5,
-    slide=1.0,
-    rasp=0.3,
-    cutoff=900,
-    attack=0.01,
-    release=0.08,
-    decay=0.0,
-    seed=0
+    frequency, seconds, volume=0.5, slide=1.0, rasp=0.3, cutoff=900, attack=0.01, release=0.08, decay=0.0, seed=0
 ):
     '''
     A rough human sound, a grunt or a groan: a buzz at the pitch of a
@@ -175,7 +146,7 @@ def voice(
 
         # A voice never holds its pitch still.
         wobble = wobble * 0.999 + rng.uniform(-1, 1) * 0.001
-        f = frequency * (slide ** progress) * (1 + wobble * 8)
+        f = frequency * (slide**progress) * (1 + wobble * 8)
         phase = (phase + f / RATE) % 1.0
 
         # A sawtooth: the buzz of vocal cords, rich in harmonics.
@@ -209,9 +180,7 @@ def pitch(samples, factor):
             continue
 
         weight = position - index
-        out.append(
-            samples[index] * (1 - weight) + samples[index + 1] * weight
-        )
+        out.append(samples[index] * (1 - weight) + samples[index + 1] * weight)
 
     return out
 
@@ -229,7 +198,4 @@ def saturate(samples, drive):
 
 def to_bytes(samples):
     '''16-bit signed samples, clipped.'''
-    return array(
-        "h",
-        (int(max(-1.0, min(1.0, s)) * 32767) for s in samples)
-    ).tobytes()
+    return array("h", (int(max(-1.0, min(1.0, s)) * 32767) for s in samples)).tobytes()

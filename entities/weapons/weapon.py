@@ -2,13 +2,12 @@ import pygame
 
 from entities.projectiles.projectile import Projectile
 from ui.canvas import to_units
-from utils.assets import load_image
 from utils import clock
+from utils.assets import load_image
 
 
 class Weapon:
     MUZZLE_FLASH_DURATION = 50
-
 
     def __init__(
         self,
@@ -25,7 +24,7 @@ class Weapon:
         recoil_recovery=60,
         capacity=6,
         reserve_ammo=6,
-        reload_time=1500
+        reload_time=1500,
     ):
         '''
         projectile_speed: pixels per second.
@@ -68,11 +67,9 @@ class Weapon:
         self.direction = pygame.Vector2(1, 0)
         self.angle = 0
 
-
     @staticmethod
     def load(*parts):
         return load_image("images", "weapons", *parts)
-
 
     def get_muzzle_position(self):
         offset = pygame.Vector2(self.muzzle_offset)
@@ -82,10 +79,8 @@ class Weapon:
 
         return self.position + offset.rotate(-self.angle)
 
-
     def add_ammo(self, amount):
         self.reserve_ammo += amount
-
 
     def reload(self):
         if self.reloading:
@@ -99,7 +94,6 @@ class Weapon:
 
         self.reloading = True
         self.reload_progress = 0
-
 
     def _update_reload(self, dt):
         # Progress accumulates frame by frame: if the reload speed changes
@@ -115,7 +109,6 @@ class Weapon:
         self.reserve_ammo -= amount
 
         self.reloading = False
-
 
     def shoot(self):
         current_time = clock.now()
@@ -145,15 +138,11 @@ class Weapon:
             self.direction,
             self.projectile_speed,
             self.projectile_damage,
-            self.projectile_scale
+            self.projectile_scale,
         )
-
 
     def update(self, owner_center, camera_position, dt):
-        mouse_position = (
-            pygame.Vector2(to_units(pygame.mouse.get_pos()))
-            + camera_position
-        )
+        mouse_position = pygame.Vector2(to_units(pygame.mouse.get_pos())) + camera_position
 
         direction = mouse_position - owner_center
 
@@ -166,11 +155,7 @@ class Weapon:
         if self.reloading:
             self._update_reload(dt)
 
-        self.position = (
-            pygame.Vector2(owner_center)
-            + self.direction * (self.distance - self.recoil)
-        )
-
+        self.position = pygame.Vector2(owner_center) + self.direction * (self.distance - self.recoil)
 
     def draw(self, screen, camera):
         image = self.image
@@ -185,10 +170,7 @@ class Weapon:
         screen.blit(image, camera.apply(rect))
 
         if clock.now() < self.muzzle_flash_until:
-            flash = pygame.transform.rotate(
-                self.muzzle_flash_image,
-                self.angle
-            )
+            flash = pygame.transform.rotate(self.muzzle_flash_image, self.angle)
 
             flash_rect = flash.get_rect(center=self.muzzle_flash_position)
 

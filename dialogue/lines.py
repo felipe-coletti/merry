@@ -12,7 +12,6 @@ LINES = {
     "observer_shot": [
         ("Merry", "...", 1.5),
         ("Merry", "What are you?", 3.0),
-
         # Its only answer. For now it is always "???" in the box, so the
         # player knows something answered, not what.
         ("???", "...", 2.5),

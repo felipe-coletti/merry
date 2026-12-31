@@ -36,7 +36,6 @@ class Player(Character):
         ((pygame.K_DOWN, pygame.K_s), "down", (0, 1)),
     )
 
-
     def __init__(self, skin, position, weapon):
         super().__init__(skin, position)
 
@@ -55,11 +54,9 @@ class Player(Character):
         self.weapon = weapon
         self.previous_position = self.position
 
-
     @property
     def dead(self):
         return self.health <= 0
-
 
     def take_damage(self, damage):
         # Impact damage: respects the invulnerability window after each hit.
@@ -71,20 +68,14 @@ class Player(Character):
         self.last_damage = current_time
         self.health = max(0, self.health - damage)
 
-
     def take_damage_over_time(self, damage_per_second, dt):
         # Continuous damage (e.g. beams): ignores invulnerability.
         self.health = max(0, self.health - damage_per_second * dt)
 
-
     def add_adrenaline(self, amount):
-        self.adrenaline = min(
-            self.adrenaline + amount,
-            self.max_adrenaline
-        )
+        self.adrenaline = min(self.adrenaline + amount, self.max_adrenaline)
 
         self.last_adrenaline = clock.now()
-
 
     def register_kill(self, reward):
         '''Adrenaline for a kill, more for each kill in a streak.'''
@@ -94,13 +85,9 @@ class Player(Character):
         multiplier = 1.0
 
         if self.kill_streak >= 2:
-            multiplier = min(
-                1 + self.KILL_STREAK_BONUS * self.kill_streak,
-                self.KILL_STREAK_MAX_MULTIPLIER
-            )
+            multiplier = min(1 + self.KILL_STREAK_BONUS * self.kill_streak, self.KILL_STREAK_MAX_MULTIPLIER)
 
         self.add_adrenaline(reward * multiplier)
-
 
     @property
     def current_streak(self):
@@ -111,13 +98,9 @@ class Player(Character):
             return self.kill_streak
 
         # One count right at the delay, as the bar, then one per cooldown.
-        lost = 1 + (
-            (since_kill - self.KILL_STREAK_DECAY_DELAY)
-            // self.KILL_STREAK_DECAY_COOLDOWN
-        )
+        lost = 1 + ((since_kill - self.KILL_STREAK_DECAY_DELAY) // self.KILL_STREAK_DECAY_COOLDOWN)
 
         return max(0, self.kill_streak - lost)
-
 
     def update_adrenaline(self):
         current_time = clock.now()
@@ -135,22 +118,15 @@ class Player(Character):
 
         self.adrenaline = max(0, self.adrenaline - self.ADRENALINE_DECAY)
 
-
     @property
     def adrenaline_ratio(self):
         return self.adrenaline / self.max_adrenaline
 
-
     def current_speed(self):
-        return (
-            self.speed
-            + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
-        )
-
+        return self.speed + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
 
     def reload_speed_multiplier(self):
         return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_RELOAD_BONUS
-
 
     def move(self, velocity, dt, level):
         # Each axis is tested separately so the player can slide along
@@ -160,20 +136,15 @@ class Player(Character):
             new_position[axis] += velocity[axis] * dt
 
             new_rect = self.rect.copy()
-            new_rect.topleft = (
-                round(new_position.x),
-                round(new_position.y)
-            )
+            new_rect.topleft = (round(new_position.x), round(new_position.y))
 
             if level.can_move(new_rect):
                 self.float_position = new_position
                 self.rect.topleft = new_rect.topleft
 
-
     @property
     def moved(self):
         return self.position != self.previous_position
-
 
     def update(self, keys, level, dt):
         self.previous_position = self.position
@@ -194,12 +165,10 @@ class Player(Character):
 
         self.animate(moving, dt)
 
-
     def aim(self, camera, dt):
         self.weapon.reload_speed_multiplier = self.reload_speed_multiplier()
 
         self.weapon.update(self.center, camera.position, dt)
-
 
     def draw(self, screen, camera):
         super().draw(screen, camera)

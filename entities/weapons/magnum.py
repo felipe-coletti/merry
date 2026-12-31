@@ -14,5 +14,5 @@ class Magnum(Weapon):
             muzzle_offset=(37, -7),
             fire_cooldown=550,
             recoil_amount=8,
-            recoil_recovery=120
+            recoil_recovery=120,
         )

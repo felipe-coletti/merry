@@ -4,6 +4,7 @@ paused. Everything timed in a level (cooldowns, the adrenaline's decay,
 the kill streak, the angels' attacks) reads it, so a pause stops them
 all, and the level goes on as if it never happened.
 '''
+
 import pygame
 
 

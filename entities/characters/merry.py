@@ -6,9 +6,7 @@ from utils.assets import load_image
 
 class Merry(Player):
     def __init__(self, position, weapon=None):
-        skin = CharacterSkin(
-            load_image("images", "characters", "merry", "merry.png")
-        )
+        skin = CharacterSkin(load_image("images", "characters", "merry", "merry.png"))
 
         if weapon is None:
             weapon = Magnum()

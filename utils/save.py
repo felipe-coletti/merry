@@ -10,6 +10,7 @@ are never committed and survive game updates. All are JSON.
   and on New game.
 - settings.json: the player's settings, from the menu. Kept always.
 '''
+
 import json
 import os
 import sys
@@ -35,7 +36,6 @@ DEFAULT_SETTINGS = {
     "fullscreen": False,
     "window_scale": 1,
     "volume": 1.0,
-
     # None until the first launch picks the computer's language.
     "language": None,
 }
@@ -79,11 +79,7 @@ def _write_json(path, data):
 
 def _is_count(value):
     # bool is a subclass of int; true/false in the file is not a count.
-    return (
-        isinstance(value, int)
-        and not isinstance(value, bool)
-        and value >= 0
-    )
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
 def load_save():
@@ -122,12 +118,15 @@ def load_save():
 def write_save(level, ammo, lines_said):
     magazine, reserve = ammo
 
-    _write_json(save_path(), {
-        "version": SAVE_VERSION,
-        "level": level,
-        "ammo": {"magazine": magazine, "reserve": reserve},
-        "lines_said": sorted(lines_said),
-    })
+    _write_json(
+        save_path(),
+        {
+            "version": SAVE_VERSION,
+            "level": level,
+            "ammo": {"magazine": magazine, "reserve": reserve},
+            "lines_said": sorted(lines_said),
+        },
+    )
 
 
 def delete_save():

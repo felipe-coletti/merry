@@ -12,6 +12,7 @@ class LevelEndScreen:
     With a countdown, a white bar along the bottom shrinks and the next
     level starts when it runs out. Nothing pauses it (pillar 3).
     '''
+
     TEXT_COLOR = (255, 255, 255)
 
     TITLE_SIZE = 72
@@ -23,7 +24,6 @@ class LevelEndScreen:
     KEYS_GAP = 40
 
     BAR_HEIGHT = 8
-
 
     def __init__(self, title, kills, keys, countdown=None):
         '''
@@ -41,7 +41,6 @@ class LevelEndScreen:
         self.title_font = Font(self.TITLE_SIZE)
         self.text_font = Font(self.TEXT_SIZE)
 
-
     @property
     def kill_text(self):
         if self.kills == 1:
@@ -49,16 +48,13 @@ class LevelEndScreen:
 
         return tr("You killed {count} creatures", count=self.kills)
 
-
     @property
     def time_is_up(self):
         return self.countdown is not None and self.time_left <= 0
 
-
     def update(self, dt):
         if self.countdown is not None:
             self.time_left = max(0, self.time_left - dt)
-
 
     def draw(self, screen):
         dim(screen)
@@ -67,22 +63,16 @@ class LevelEndScreen:
         kills = self.text_font.render(self.kill_text, True, self.TEXT_COLOR)
         keys = self.text_font.render(self.keys, True, self.TEXT_COLOR)
 
-        draw_centered_block(screen, [
-            (title, self.TITLE_GAP),
-            (kills, self.KEYS_GAP),
-            (keys, 0),
-        ])
+        draw_centered_block(
+            screen,
+            [
+                (title, self.TITLE_GAP),
+                (kills, self.KEYS_GAP),
+                (keys, 0),
+            ],
+        )
 
         if self.countdown is not None:
             width = screen.get_width() * self.time_left / self.countdown
 
-            screen.fill(
-                self.TEXT_COLOR,
-                (
-                    0,
-                    screen.get_height() - self.BAR_HEIGHT,
-                    width,
-                    self.BAR_HEIGHT
-                )
-            )
-
+            screen.fill(self.TEXT_COLOR, (0, screen.get_height() - self.BAR_HEIGHT, width, self.BAR_HEIGHT))

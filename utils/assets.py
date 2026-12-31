@@ -1,4 +1,4 @@
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import pygame
@@ -11,7 +11,7 @@ def asset_path(*parts):
     return ASSETS_DIR.joinpath(*parts)
 
 
-@lru_cache(maxsize=None)
+@cache
 def load_image(*parts):
     '''
     Loads an image from assets/ only once.

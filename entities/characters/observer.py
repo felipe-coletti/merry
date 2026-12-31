@@ -16,6 +16,7 @@ class Observer:
 
     Sprite and bob come from Humanity Simulator.
     '''
+
     # One step above Merry's scale of 2, so its eye reads at a glance.
     SCALE = 3
 
@@ -37,16 +38,12 @@ class Observer:
     # How high above its point on the ground it floats.
     FLOAT_HEIGHT = 40
 
-
     def __init__(self, position):
         sheet = load_image("images", "characters", "observer", "observer.png")
         size = sheet.get_height()
 
         self.frames = {
-            direction: pygame.transform.scale_by(
-                sheet.subsurface((index * size, 0, size, size)),
-                self.SCALE
-            )
+            direction: pygame.transform.scale_by(sheet.subsurface((index * size, 0, size, size)), self.SCALE)
             for index, direction in enumerate(self.DIRECTIONS)
         }
 
@@ -54,7 +51,6 @@ class Observer:
         self.position = pygame.Vector2(position)
         self.direction = "down"
         self.time = 0.0
-
 
     def update(self, merry, dt):
         self.time += dt
@@ -64,15 +60,11 @@ class Observer:
 
         # Heads for the point at FOLLOW_DISTANCE from Merry, on its side of
         # her, so it trails behind wherever she goes.
-        if offset.length_squared() > self.FOLLOW_DISTANCE ** 2:
+        if offset.length_squared() > self.FOLLOW_DISTANCE**2:
             target = feet + offset.normalize() * self.FOLLOW_DISTANCE
-            self.position += (target - self.position) * min(
-                1,
-                self.FOLLOW_RATE * dt
-            )
+            self.position += (target - self.position) * min(1, self.FOLLOW_RATE * dt)
 
         self.direction = self._facing(feet - self.position)
-
 
     @staticmethod
     def _facing(towards):
@@ -82,19 +74,14 @@ class Observer:
 
         return "down" if towards.y > 0 else "up"
 
-
     def _image_rect(self):
         # Where its frame is drawn in the level, bob included.
         bob = math.sin(self.time * self.BOB_SPEED) * self.BOB_PIXELS
         bob *= self.SCALE
 
         return self.frames[self.direction].get_rect(
-            midbottom=(
-                round(self.position.x),
-                round(self.position.y - self.FLOAT_HEIGHT + bob)
-            )
+            midbottom=(round(self.position.x), round(self.position.y - self.FLOAT_HEIGHT + bob))
         )
-
 
     @property
     def body_rect(self):
@@ -106,7 +93,6 @@ class Observer:
         rect = self._image_rect()
 
         return image.get_bounding_rect().move(rect.topleft)
-
 
     def draw(self, screen, camera):
         image = self.frames[self.direction]

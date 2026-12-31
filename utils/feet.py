@@ -7,9 +7,4 @@ def feet_rect(rect):
     its rect. It is what collides with the scenery and what steps on
     dropped swords.
     '''
-    return pygame.Rect(
-        rect.left,
-        rect.centery,
-        rect.width,
-        rect.height // 2
-    )
+    return pygame.Rect(rect.left, rect.centery, rect.width, rect.height // 2)

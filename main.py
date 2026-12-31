@@ -9,8 +9,7 @@ def main():
     # failing midway.
     if not getattr(pygame, "IS_CE", False):
         sys.exit(
-            "Merry needs pygame-ce, but plain pygame is installed.\n"
-            "Install it with: pip install -r requirements.txt"
+            "Merry needs pygame-ce, but plain pygame is installed.\nInstall it with: pip install -r requirements.txt"
         )
 
     from game import Game
