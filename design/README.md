@@ -535,6 +535,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The streak drains like the bar: 1 s, then one count every 0.5 s; the next kill goes on from what is left | It slows down like the bar instead of vanishing, with the same rhythm | — |
 | A dropped sword hurts only Merry's feet on its blade | Stepping on a blade is what cuts; walking past the hilt or over it should not; her feet are the same as for the scenery | — |
 | Reaching the exit uses the same feet as the scenery and the dropped swords | One definition of Merry's feet for everything she steps on | — |
+| Each published release gets the game built for Windows, macOS and Linux, a single executable zipped for each | Download and play, with no Python to install | `9b549f0` |
 
 ## Translations
 

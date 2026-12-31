@@ -538,6 +538,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
 | Uma espada caída só fere os pés da Merry na lâmina | É pisar na lâmina que corta; passar pelo cabo ou por cima não deve; os pés são os mesmos do cenário | — |
 | Chegar à saída usa os mesmos pés do cenário e das espadas caídas | Uma definição só dos pés da Merry para tudo em que ela pisa | — |
+| Cada release publicada recebe o jogo gerado para Windows, macOS e Linux, um executável único compactado para cada | Baixar e jogar, sem instalar o Python | `9b549f0` |
 
 ## Traduções
 
