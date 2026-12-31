@@ -47,9 +47,9 @@ described in `design/`, are all rights reserved. They may not be used,
 copied, modified or distributed without written permission.
 
 The music counts as art even though it is written as code:
-`audio/music.py`, which holds its melody, chords and arrangement, is all
+`src/audio/music.py`, which holds its melody, chords and arrangement, is all
 rights reserved as a whole. The synthesizer it plays on
-(`audio/synth.py`) and the rest of `audio/` are code, under the MIT
+(`src/audio/synth.py`) and the rest of `src/audio/` are code, under the MIT
 License.
 
 The one exception is the font in `assets/fonts/`, DejaVu Sans, which keeps

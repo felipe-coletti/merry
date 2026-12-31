@@ -10,12 +10,11 @@ Taken from Humanity Simulator's, without what only that game needs.
 import contextlib
 import json
 import locale
-from pathlib import Path
 
 import pygame
 
+from resources import LOCALES
 
-LOCALES = Path(__file__).resolve().parent.parent / "locales"
 
 # The languages offered, by code, each in its own name.
 LANGUAGES = {"en": "English", "pt": "Português", "es": "Español"}

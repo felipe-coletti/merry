@@ -29,7 +29,7 @@ Every new mechanic should serve at least one of them and contradict none.
 
 ## Merry
 
-Code: `entities/characters/player.py`, `entities/characters/merry.py`
+Code: `src/entities/characters/player.py`, `src/entities/characters/merry.py`
 
 | | Value |
 |---|---|
@@ -39,17 +39,17 @@ Code: `entities/characters/player.py`, `entities/characters/merry.py`
 
 - 8-direction movement, at the same speed diagonally.
 - Collision with the scenery uses the bottom half of the sprite (the feet,
-  `utils/feet.py`); so do stepping on a dropped sword and reaching the
+  `src/utils/feet.py`); so do stepping on a dropped sword and reaching the
   exit.
 - **The current sprite is a placeholder.** The final version is in production
   and should be saved to `assets/images/characters/merry/merry.png`. The
   expected sheet layout (frame size, one row per direction) is in
-  `graphics/skin/character_skin.py`; if it changes, `CharacterSkin` must be
+  `src/graphics/skin/character_skin.py`; if it changes, `CharacterSkin` must be
   adjusted.
 
 ## Magnum
 
-Code: `entities/weapons/magnum.py`, `entities/weapons/weapon.py`
+Code: `src/entities/weapons/magnum.py`, `src/entities/weapons/weapon.py`
 
 | | Value |
 |---|---|
@@ -63,7 +63,7 @@ Code: `entities/weapons/magnum.py`, `entities/weapons/weapon.py`
 
 ## Adrenaline
 
-Code: `entities/characters/player.py`
+Code: `src/entities/characters/player.py`
 
 **Intent:** with a full bar the player feels unstoppable. With an empty bar
 they feel like just a human trying to survive. In the lore, the bloody
@@ -106,7 +106,7 @@ one full cylinder gives 80 instead of 60.
 
 ## Enemies
 
-Code: `entities/enemies/enemy.py`
+Code: `src/entities/enemies/enemy.py`
 
 **Enemies sleep** until Merry comes within 500 px of them (about half the
 screen's diagonal, so they wake up as they come into view) or shoots them.
@@ -115,7 +115,7 @@ would go after her at once.
 
 ### Cyan butterfly
 
-Code: `entities/enemies/butterflies/`
+Code: `src/entities/enemies/butterflies/`
 
 | | Value |
 |---|---|
@@ -128,7 +128,7 @@ It is the "fuel" for adrenaline: weak, numerous, comes to the player.
 
 ### Angel
 
-Code: `entities/enemies/angel/`
+Code: `src/entities/enemies/angel/`
 
 An enemy with two forms. Gives 25 adrenaline on death. It flies: it passes
 over obstacles, but does not leave the floor area.
@@ -157,7 +157,7 @@ distance in both forms.
   the ground. Only the blade cuts, and only Merry's feet on it: moving
   over a dropped sword hurts when her feet touch its blade. Her feet are
   the same as for the scenery, the bottom half of her sprite
-  (`utils/feet.py`); the guard, grip and pommel, and the rest of
+  (`src/utils/feet.py`); the guard, grip and pommel, and the rest of
   her body passing over it, are safe. While they orbit and stab, the
   whole sword hurts on any part of her.
 
@@ -242,7 +242,7 @@ symbol of love in that world, the incarnation of lust.
 
 ### Observer (partly in the code)
 
-Code: `entities/characters/observer.py`
+Code: `src/entities/characters/observer.py`
 
 **Concept:** after the game is finished once, a small white figure starts
 following Merry. It is the Observer from Humanity Simulator, but the game
@@ -295,8 +295,8 @@ just there.
   From then on the Observer is in every level. **It cannot be turned
   off, on purpose:** no setting or option removes it. It is independent;
   the Observer is not subject to Merry's will.
-- **Lines in the code:** the box is `ui/dialogue_box.py`; the lines, by
-  trigger, are in `dialogue/lines.py`, in English, ready for translations
+- **Lines in the code:** the box is `src/ui/dialogue_box.py`; the lines, by
+  trigger, are in `src/dialogue/lines.py`, in English, ready for translations
   to be added with the same ids. Each line is (speaker, text, seconds on
   screen). Which lines were already said is kept in the save, with the
   playthrough.
@@ -318,7 +318,7 @@ placement should sustain the pace worked out in the adrenaline section.
   has to get her feet on it (they touch it); she never has to clear the level first
   (pillar 3). The ammo she has when she reaches it carries over to the
   next level, and dying restarts the level with that same ammo. Code: `exit_area` in
-  `maps/level.py`, `next_level` in `game.py`.
+  `src/maps/level.py`, `next_level` in `src/game.py`.
 - **Level end screen:** in the death screen's style, the level dimmed
   behind centered text: a title, "You killed X creatures" and the keys
   (Enter continues, Esc goes to the menu). Only the total, never "X of Y", so nobody goes back
@@ -327,7 +327,7 @@ placement should sustain the pace worked out in the adrenaline section.
   it runs out; nothing pauses it. After the last level the title is "TO
   BE CONTINUED", there is no countdown and R starts a new game. The save
   only changes when the next level starts, so going to the menu from
-  here continues the level just finished. Code: `ui/level_end.py`.
+  here continues the level just finished. Code: `src/ui/level_end.py`.
 - **Save file:** a single file, `save.json`, in the user's data folder
   (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
   macOS, `~/.local/share/merry` on Linux), never in the game folder. It
@@ -336,7 +336,7 @@ placement should sustain the pace worked out in the adrenaline section.
   said; New game replaces it. The menu's Continue loads it; there is no level
   select. Finishing the last level deletes it. A missing, broken or
   older-version file counts as no save and starts a new game. Code:
-  `utils/save.py`.
+  `src/utils/save.py`.
 - **Menu:** black background, with the title and the options on the
   left. The selected option is white, like the title; the others are
   dimmed. Title and options form one block, centered vertically, 80 px
@@ -348,14 +348,14 @@ placement should sustain the pace worked out in the adrenaline section.
   in the menu, so the Observer is never shown there. On December 25, by
   the player's computer clock, the title reads "Merry Christmas"
   (`CHRISTMAS_TITLE`); nothing else changes, and the window title stays
-  "Merry". Code: `ui/menu.py`.
+  "Merry". Code: `src/ui/menu.py`.
 - **Pause:** Esc during a level freezes it where it is and opens the
   pause menu over it, different from the main menu: the level shows
   through a translucent background, as on the level end screen, and the
   text is centered. Resume (or Esc again), Settings and Main menu.
   Resume goes back to the same moment, with the same health, ammo,
   creatures and bar: every timer in a level reads the game's clock
-  (`utils/clock.py`), which stops while paused, so the adrenaline does
+  (`src/utils/clock.py`), which stops while paused, so the adrenaline does
   not drain and no cooldown runs. The music stays as the level left it.
   Main menu ends the attempt; Continue then starts the level over, since
   the save holds the level start. The pause is the player leaving the
@@ -384,7 +384,7 @@ placement should sustain the pace worked out in the adrenaline section.
   name. The first launch uses the computer's language, if the game has
   it, and English otherwise. Every text is written in English in the
   code and translated through a catalog per language in `locales/`
-  (`utils/i18n.py`, from Humanity Simulator's); a text a catalog lacks
+  (`src/utils/i18n.py`, from Humanity Simulator's); a text a catalog lacks
   stays in English. Merry's lines are translated as she says them, and
   "LOVE WINS" too ("O AMOR VENCEU", "EL AMOR VENCIÓ"). The game's name,
   the Christmas title and Merry's name stay in English in every
@@ -397,10 +397,10 @@ placement should sustain the pace worked out in the adrenaline section.
   the fight starts. Until the art exists, the exit is drawn as a yellow
   rectangle and there is no entrance gate.
 
-- **Level 1** (`maps/level_01.py`) is a **test arena**: with 3 butterflies
+- **Level 1** (`src/maps/level_01.py`) is a **test arena**: with 3 butterflies
   and 1 angel, the bar never goes past about 25.
-- **Level 2** (`maps/level_02.py`) is the first **momentum level**, and the
-  one the game starts on (`START_LEVEL` in `settings.py`):
+- **Level 2** (`src/maps/level_02.py`) is the first **momentum level**, and the
+  one the game starts on (`START_LEVEL` in `src/settings.py`):
   1. A start room with 10 butterflies fills the bar.
   2. Corridors with small groups keep it up, with a fight every few
      hundred pixels.
@@ -416,9 +416,9 @@ placement should sustain the pace worked out in the adrenaline section.
 ## Sound
 
 - **Made in code.** Every sound is synthesized when the game starts
-  (`audio/`), from the same waves and noise as Humanity Simulator's
+  (`src/audio/`), from the same waves and noise as Humanity Simulator's
   sounds.
-- **Music:** a circus tune gone wrong (`audio/music.py`). A
+- **Music:** a circus tune gone wrong (`src/audio/music.py`). A
   calliope plays a chromatic melody over an oom-pah bass (the bass on
   the beats, alternating root and fifth, the chord on the off-beats), in
   D minor at 172 beats a minute, while a frantic break beat stumbles
@@ -526,7 +526,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The Observer cannot be turned off; no setting removes it | It is independent: the Observer is not subject to Merry's will | `da3c61a` |
 | The game has music: a circus tune over a frantic, chaotic beat, in full in the menu | It sets the tone before the first shot | `53713bb` |
 | In a level, the music is as loud as Merry's adrenaline | A calm Merry hears only the shots, which keeps them heavy; a killing spree brings the spectacle up | `53713bb` |
-| The music counts as art: `audio/music.py` is all rights reserved, not MIT | Its melody, chords and arrangement are a composition, even written as code; the synthesizer stays MIT | `39b741e` |
+| The music counts as art: `src/audio/music.py` is all rights reserved, not MIT | Its melody, chords and arrangement are a composition, even written as code; the synthesizer stays MIT | `39b741e` |
 | Each kill in a streak (within 1.5 s of the last) gives 25% more adrenaline, up to double | It rewards going straight to the next kill, never stopping to decide | `e1e3d58` |
 | Reloading is never a gamble: no active reload or timing | Merry kills so she does not have to think about what she feels; stopping should be empty, not another task | `e1e3d58` |
 | The view does not widen with adrenaline | Tried, and it felt worse | `e1e3d58` |

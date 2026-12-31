@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'merry'
 
 # Folders the game reads at run time, kept at the same place inside the
-# executable (see utils/assets.py and utils/i18n.py).
+# executable (see src/resources.py).
 DATA = ('assets', 'locales')
 
 SYSTEMS = {'Windows': 'windows', 'Darwin': 'macos', 'Linux': 'linux'}
@@ -46,6 +46,8 @@ def build(version):
         str(ROOT / 'build'),
         '--specpath',
         str(ROOT / 'build'),
+        '--paths',
+        str(ROOT / 'src'),
     ]
 
     for folder in DATA:
