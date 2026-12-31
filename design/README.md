@@ -536,6 +536,10 @@ the one that implements it (`git log -S` with the row's text finds it).
 | A dropped sword hurts only Merry's feet on its blade | Stepping on a blade is what cuts; walking past the hilt or over it should not; her feet are the same as for the scenery | — |
 | Reaching the exit uses the same feet as the scenery and the dropped swords | One definition of Merry's feet for everything she steps on | — |
 | Each published release gets the game built for Windows, macOS and Linux, a single executable zipped for each | Download and play, with no Python to install | `9b549f0` |
+| pygame-ce 2.5.9 and ruff pinned with their hashes | The same packages on every machine, safe from one swapped on the way | `3bbd7e6` |
+| The code is formatted by ruff, and every public class and function says what it does | A machine keeps the style, so a review doesn't have to | `811b246` |
+| The game advances by a fixed step of 1/60 s, still in seconds; a frame catches up with at most 0.05 s | The same steps give the same game on any computer. Cooldowns, adrenaline and the angel's timings still read the clock | `9148865` |
+| CI runs the tests and ruff on every change, with the actions pinned by commit | Following [conventions](https://github.com/felipe-coletti/conventions); there are only tests of the loop so far | `4c1c84d` |
 
 ## Translations
 
