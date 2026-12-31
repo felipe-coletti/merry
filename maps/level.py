@@ -15,20 +15,13 @@ def is_covered(rect, areas):
     the center of every cell is inside some area. Works even when the rect
     crosses the seam between two areas.
     '''
-    clips = [
-        clip for clip in (area.clip(rect) for area in areas)
-        if clip.width and clip.height
-    ]
+    clips = [clip for clip in (area.clip(rect) for area in areas) if clip.width and clip.height]
 
     if not clips:
         return False
 
-    xs = sorted({rect.left, rect.right}.union(
-        edge for clip in clips for edge in (clip.left, clip.right)
-    ))
-    ys = sorted({rect.top, rect.bottom}.union(
-        edge for clip in clips for edge in (clip.top, clip.bottom)
-    ))
+    xs = sorted({rect.left, rect.right}.union(edge for clip in clips for edge in (clip.left, clip.right)))
+    ys = sorted({rect.top, rect.bottom}.union(edge for clip in clips for edge in (clip.top, clip.bottom)))
 
     for left, right in pairwise(xs):
         center_x = (left + right) / 2
@@ -36,30 +29,20 @@ def is_covered(rect, areas):
         for top, bottom in pairwise(ys):
             center_y = (top + bottom) / 2
 
-            if not any(
-                clip.left <= center_x < clip.right
-                and clip.top <= center_y < clip.bottom
-                for clip in clips
-            ):
+            if not any(clip.left <= center_x < clip.right and clip.top <= center_y < clip.bottom for clip in clips):
                 return False
 
     return True
 
 
 class Level:
+    '''
+    A level: its floor, obstacles, enemies, ammunition and exit.
+    '''
+
     FLOOR_TILE_SCALE = 2
 
-
-    def __init__(
-        self,
-        size,
-        player_spawn,
-        floor_areas,
-        obstacles,
-        enemies,
-        ammo,
-        exit_area
-    ):
+    def __init__(self, size, player_spawn, floor_areas, obstacles, enemies, ammo, exit_area):
         self.size = size
         self.player_spawn = player_spawn
 
@@ -81,13 +64,9 @@ class Level:
 
         self.floor_surface = self._render_floor()
 
-
     def _render_floor(self):
         # Draws the floor once onto a surface the size of the level.
-        tile = pygame.transform.scale_by(
-            load_image("images", "maps", "floor.png"),
-            self.FLOOR_TILE_SCALE
-        )
+        tile = pygame.transform.scale_by(load_image("images", "maps", "floor.png"), self.FLOOR_TILE_SCALE)
 
         tile_width, tile_height = tile.get_size()
 
@@ -109,13 +88,16 @@ class Level:
 
         return surface
 
-
     def can_walk(self, movement_rect):
+        '''
+        Whether the rect lies all on the floor.
+        '''
         return is_covered(movement_rect, self.floor_areas)
 
-
     def can_move(self, rect):
-        # Only the feet collide with the scenery.
+        '''
+        Only the feet collide with the scenery.
+        '''
         movement_rect = feet_rect(rect)
 
         if not self.can_walk(movement_rect):
@@ -123,13 +105,16 @@ class Level:
 
         return movement_rect.collidelist(self.obstacles) == -1
 
-
     def reached_exit(self, rect):
-        # Same feet as for the scenery: the exit counts once they touch it.
+        '''
+        Same feet as for the scenery: the exit counts once they touch it.
+        '''
         return self.exit_area.colliderect(feet_rect(rect))
 
-
     def draw(self, screen, camera):
+        '''
+        Draws the floor and the exit.
+        '''
         screen.blit(self.floor_surface, camera.apply(self.bounds))
 
         # Placeholder until the gate pixel art exists.

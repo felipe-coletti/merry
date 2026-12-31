@@ -10,6 +10,7 @@ are never committed and survive game updates. All are JSON.
   and on New game.
 - settings.json: the player's settings, from the menu. Kept always.
 '''
+
 import json
 import os
 import sys
@@ -35,13 +36,15 @@ DEFAULT_SETTINGS = {
     "fullscreen": False,
     "window_scale": 1,
     "volume": 1.0,
-
     # None until the first launch picks the computer's language.
     "language": None,
 }
 
 
 def save_dir():
+    '''
+    The folder the save is kept in, as each system expects.
+    '''
     if sys.platform == "win32":
         base = os.environ.get("APPDATA")
         return Path(base or Path.home()) / "Merry"
@@ -54,14 +57,23 @@ def save_dir():
 
 
 def save_path():
+    '''
+    The path of the save.
+    '''
     return save_dir() / SAVE_FILE_NAME
 
 
 def unlocks_path():
+    '''
+    The path of the file that keeps what was unlocked.
+    '''
     return save_dir() / UNLOCKS_FILE_NAME
 
 
 def settings_path():
+    '''
+    The path of the settings file.
+    '''
     return save_dir() / SETTINGS_FILE_NAME
 
 
@@ -79,11 +91,7 @@ def _write_json(path, data):
 
 def _is_count(value):
     # bool is a subclass of int; true/false in the file is not a count.
-    return (
-        isinstance(value, int)
-        and not isinstance(value, bool)
-        and value >= 0
-    )
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
 def load_save():
@@ -120,17 +128,27 @@ def load_save():
 
 
 def write_save(level, ammo, lines_said):
+    '''
+    Writes to a temporary file and then replaces the save with it, so the old
+    save stays whole if the game closes midway.
+    '''
     magazine, reserve = ammo
 
-    _write_json(save_path(), {
-        "version": SAVE_VERSION,
-        "level": level,
-        "ammo": {"magazine": magazine, "reserve": reserve},
-        "lines_said": sorted(lines_said),
-    })
+    _write_json(
+        save_path(),
+        {
+            "version": SAVE_VERSION,
+            "level": level,
+            "ammo": {"magazine": magazine, "reserve": reserve},
+            "lines_said": sorted(lines_said),
+        },
+    )
 
 
 def delete_save():
+    '''
+    Deletes the save, if there is one.
+    '''
     save_path().unlink(missing_ok=True)
 
 
@@ -157,6 +175,9 @@ def observer_unlocked():
 
 
 def unlock_observer():
+    '''
+    Writes that the Observer was unlocked.
+    '''
     data = _load_unlocks()
     data["observer"] = True
 
@@ -211,4 +232,7 @@ def _read_settings():
 
 
 def write_settings(settings):
+    '''
+    Writes the settings.
+    '''
     _write_json(settings_path(), {**settings, "version": SETTINGS_VERSION})

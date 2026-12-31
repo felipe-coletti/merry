@@ -20,15 +20,16 @@ NULL_SHA = "0" * 40
 
 
 def git(*args):
-    return subprocess.run(
-        ["git", *args],
-        check=True,
-        capture_output=True,
-        text=True
-    ).stdout
+    '''
+    Runs git with the arguments and returns what it prints.
+    '''
+    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
 
 def read_pairs():
+    '''
+    The translated file pairs listed in translation_pairs.txt.
+    '''
     pairs = []
 
     for line in PAIRS_FILE.read_text().splitlines():
@@ -43,6 +44,9 @@ def read_pairs():
 
 
 def commit_exists(sha):
+    '''
+    Whether the commit is in the history.
+    '''
     try:
         git("cat-file", "-e", f"{sha}^{{commit}}")
     except subprocess.CalledProcessError:
@@ -52,10 +56,11 @@ def commit_exists(sha):
 
 
 def resolve_base(base, head, default_branch):
-    # A push that creates a branch has no "before" commit, and after a
-    # force push the "before" commit is no longer in the history: compare
-    # against the default branch instead, or just the last commit as a
-    # fallback.
+    '''
+    A push that creates a branch has no "before" commit, and after a force push
+    the "before" commit is no longer in the history: compare against the
+    default branch instead, or just the last commit as a fallback.
+    '''
     if base and base != NULL_SHA and commit_exists(base):
         return base
 
@@ -66,6 +71,9 @@ def resolve_base(base, head, default_branch):
 
 
 def main():
+    '''
+    Fails when one side of a pair changed and the other did not.
+    '''
     base, head = sys.argv[1], sys.argv[2]
     default_branch = sys.argv[3] if len(sys.argv) > 3 else "main"
 

@@ -18,7 +18,6 @@ class AngelBeam:
     # speed: backing away fast enough gets the player out of reach.
     EXTEND_SPEED = 150  # pixels per second
 
-
     def __init__(self, image, position, direction, length):
         '''
         image: last frame of the charge orb (width = height).
@@ -35,8 +34,10 @@ class AngelBeam:
         self.direction = pygame.Vector2(direction).normalize()
         self.length = length
 
-
     def update(self, position, direction, target_length, dt):
+        '''
+        Follows the eye and grows toward its target length.
+        '''
         self.position = pygame.Vector2(position)
 
         if direction.length_squared() > 0:
@@ -45,15 +46,13 @@ class AngelBeam:
         max_step = self.EXTEND_SPEED * dt
         difference = target_length - self.length
 
-        self.length = max(
-            0,
-            self.length + max(-max_step, min(difference, max_step))
-        )
-
+        self.length = max(0, self.length + max(-max_step, min(difference, max_step)))
 
     def get_end_position(self):
+        '''
+        Where the beam's tip is.
+        '''
         return self.position + self.direction * self.length
-
 
     def hits(self, point, radius):
         '''
@@ -64,24 +63,17 @@ class AngelBeam:
         '''
         return self.get_end_position().distance_to(point) <= radius
 
-
     def _build_image(self):
         length = round(self.length)
         cap_width = self.left_cap.get_width()
         height = self.left_cap.get_height()
 
-        image = pygame.Surface(
-            (cap_width * 2 + length, height),
-            pygame.SRCALPHA
-        )
+        image = pygame.Surface((cap_width * 2 + length, height), pygame.SRCALPHA)
 
         image.blit(self.left_cap, (0, 0))
 
         if length > 0:
-            image.blit(
-                pygame.transform.scale(self.middle, (length, height)),
-                (cap_width, 0)
-            )
+            image.blit(pygame.transform.scale(self.middle, (length, height)), (cap_width, 0))
 
         image.blit(self.right_cap, (cap_width + length, 0))
 
@@ -89,8 +81,10 @@ class AngelBeam:
 
         return pygame.transform.rotate(image, angle)
 
-
     def draw(self, screen, camera):
+        '''
+        Draws the beam from the eye to its tip.
+        '''
         image = self._build_image()
 
         center = (self.position + self.get_end_position()) / 2

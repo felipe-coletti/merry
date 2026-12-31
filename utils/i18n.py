@@ -6,6 +6,8 @@ in English, so a missing translation never breaks the game.
 
 Taken from Humanity Simulator's, without what only that game needs.
 '''
+
+import contextlib
 import json
 import locale
 from pathlib import Path
@@ -29,9 +31,7 @@ def _catalog(language):
         path = LOCALES / f"{language}.json"
 
         try:
-            _catalogs[language] = json.loads(
-                path.read_text(encoding="utf-8")
-            )
+            _catalogs[language] = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             _catalogs[language] = {}
 
@@ -39,12 +39,18 @@ def _catalog(language):
 
 
 def set_language(language):
+    '''
+    Shows the texts in that language from now on, or in English if it has none.
+    '''
     global _language
 
     _language = language if language in LANGUAGES else DEFAULT_LANGUAGE
 
 
 def language():
+    '''
+    The code of the language the texts are shown in.
+    '''
     return _language
 
 
@@ -63,12 +69,8 @@ def system_language():
     '''
     codes = []
 
-    try:
-        codes += [
-            entry["language"] for entry in pygame.system.get_pref_locales()
-        ]
-    except (AttributeError, pygame.error):
-        pass
+    with contextlib.suppress(AttributeError, pygame.error):
+        codes += [entry["language"] for entry in pygame.system.get_pref_locales()]
 
     system_locale = locale.getlocale()[0]
 

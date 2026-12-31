@@ -2,12 +2,16 @@ import math
 
 import pygame
 
+from utils import clock
 from utils.angles import approach_angle
 from utils.feet import feet_rect
-from utils import clock
 
 
 class AngelSword:
+    '''
+    A sword that orbits the angel, attacks and falls when its form ends.
+    '''
+
     DAMAGE = 20
 
     SCALE = 1.25
@@ -32,7 +36,6 @@ class AngelSword:
     # grip and pommel. Only the blade of a dropped sword cuts.
     BLADE_SHARE = 72 / 93
 
-
     def __init__(self, image, center, angle, rotation_direction):
         self.image = pygame.transform.scale_by(image, self.SCALE)
 
@@ -40,10 +43,7 @@ class AngelSword:
         # the blade is its top.
         self.blade_image = self.image.copy()
         blade_height = round(self.image.get_height() * self.BLADE_SHARE)
-        self.blade_image.fill(
-            (0, 0, 0, 0),
-            (0, blade_height, self.image.get_width(), self.image.get_height())
-        )
+        self.blade_image.fill((0, 0, 0, 0), (0, blade_height, self.image.get_width(), self.image.get_height()))
 
         self.center = pygame.Vector2(center)
 
@@ -66,31 +66,37 @@ class AngelSword:
 
         self.update_orbit(center, center, 0)
 
-
     @property
     def released(self):
+        '''
+        Whether it was let go: falling or on the ground.
+        '''
         return self.falling or self.grounded
-
 
     @property
     def attacking(self):
+        '''
+        Whether it is in the middle of an attack.
+        '''
         return self.state in self.ATTACK_STATES
-
 
     @property
     def length(self):
+        '''
+        The sword's length, in pixels.
+        '''
         return self.image.get_height()
 
-
     def start_attack(self):
+        '''
+        Starts aiming, if it is orbiting.
+        '''
         if self.state == "orbiting":
             self._change_state("aiming")
-
 
     def _change_state(self, state):
         self.state = state
         self.state_start = clock.now()
-
 
     def _update_attack(self, target, dt):
         if self.state == "aiming":
@@ -99,11 +105,7 @@ class AngelSword:
             if offset.length_squared() > 0:
                 target_angle = math.degrees(math.atan2(offset.y, offset.x))
 
-                self.angle, aimed = approach_angle(
-                    self.angle,
-                    target_angle,
-                    self.AIM_SPEED * dt
-                )
+                self.angle, aimed = approach_angle(self.angle, target_angle, self.AIM_SPEED * dt)
 
                 if aimed:
                     self._change_state("locked")
@@ -127,17 +129,15 @@ class AngelSword:
                 self._change_state("returning")
 
         elif self.state == "returning":
-            self.angle, arrived = approach_angle(
-                self.angle,
-                self.slot_angle,
-                self.RETURN_SPEED * dt
-            )
+            self.angle, arrived = approach_angle(self.angle, self.slot_angle, self.RETURN_SPEED * dt)
 
             if arrived:
                 self._change_state("orbiting")
 
-
     def update_orbit(self, center, target, dt):
+        '''
+        Moves along the orbit and through the attack for dt seconds.
+        '''
         self.center = pygame.Vector2(center)
 
         self.slot_angle += self.ORBIT_SPEED * self.rotation_direction * dt
@@ -150,48 +150,41 @@ class AngelSword:
         radians = math.radians(self.angle)
 
         self.position = pygame.Vector2(
-            self.center.x + math.cos(radians) * self.radius,
-            self.center.y + math.sin(radians) * self.radius
+            self.center.x + math.cos(radians) * self.radius, self.center.y + math.sin(radians) * self.radius
         )
 
         self.update_visual()
 
-
     def update_visual(self):
-        # The sprite points up; this rotation turns the tip away from the
-        # orbit center.
-        self.current_image = pygame.transform.rotate(
-            self.image,
-            -self.angle - 90
-        )
+        '''
+        The sprite points up; this rotation turns the tip away from the orbit
+        center.
+        '''
+        self.current_image = pygame.transform.rotate(self.image, -self.angle - 90)
 
         self.mask = pygame.mask.from_surface(self.current_image)
 
         # Rotated the same way, so it lines up with the whole sword.
-        self.blade_mask = pygame.mask.from_surface(
-            pygame.transform.rotate(self.blade_image, -self.angle - 90)
-        )
+        self.blade_mask = pygame.mask.from_surface(pygame.transform.rotate(self.blade_image, -self.angle - 90))
 
-        if self.released:
-            visual_position = (
-                self.position.x,
-                self.position.y - self.height
-            )
-        else:
-            visual_position = self.position
+        visual_position = (self.position.x, self.position.y - self.height) if self.released else self.position
 
         self.rect = self.current_image.get_rect(center=visual_position)
 
-
     def release(self):
+        '''
+        Lets the sword fall.
+        '''
         if self.released:
             return
 
         self.state = "released"
         self.falling = True
 
-
     def update(self, dt):
+        '''
+        Falls for dt seconds, until it reaches the ground.
+        '''
         if not self.falling:
             return
 
@@ -203,40 +196,38 @@ class AngelSword:
             self.grounded = True
 
         # The image does not rotate while falling: only the position changes.
-        self.rect.center = (
-            self.position.x,
-            self.position.y - self.height
-        )
-
+        self.rect.center = (self.position.x, self.position.y - self.height)
 
     def collides_with(self, other_rect, other_mask):
-        offset = (
-            other_rect.left - self.rect.left,
-            other_rect.top - self.rect.top
-        )
+        '''
+        Whether its mask overlaps the other.
+        '''
+        offset = (other_rect.left - self.rect.left, other_rect.top - self.rect.top)
 
         return self.mask.overlap(other_mask, offset) is not None
 
-
     def touches_player(self, player):
+        '''
+        Whether it touches the player.
+        '''
         return self.collides_with(player.rect, player.mask)
 
-
     def damages_player(self, player):
-        # Dropped swords only hurt whoever steps on their blade: her feet
-        # (the same ones that collide with the scenery), moving, on the
-        # blade; the hilt and the rest of her body are safe.
+        '''
+        Dropped swords only hurt whoever steps on their blade: her feet (the
+        same ones that collide with the scenery), moving, on the blade; the
+        hilt and the rest of her body are safe.
+        '''
         if not player.moved:
             return False
 
         feet = feet_rect(player.rect)
         offset = (feet.left - self.rect.left, feet.top - self.rect.top)
 
-        return (
-            self.blade_mask.overlap(pygame.Mask(feet.size, fill=True), offset)
-            is not None
-        )
-
+        return self.blade_mask.overlap(pygame.Mask(feet.size, fill=True), offset) is not None
 
     def draw(self, screen, camera):
+        '''
+        Draws the sword.
+        '''
         screen.blit(self.current_image, camera.apply(self.rect))

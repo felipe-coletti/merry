@@ -1,8 +1,8 @@
 import pygame
 
-from entities.enemies.enemy import Enemy
 from entities.enemies.angel.forms.angel_form_1 import AngelForm1
 from entities.enemies.angel.forms.angel_form_2 import AngelForm2
+from entities.enemies.enemy import Enemy
 
 
 class Angel(Enemy):
@@ -16,7 +16,6 @@ class Angel(Enemy):
     '''
 
     ADRENALINE_REWARD = 25
-
 
     def __init__(self, position):
         super().__init__()
@@ -34,39 +33,45 @@ class Angel(Enemy):
 
         self.rect = self.current_form.rect
 
-
     @property
     def current_form(self):
+        '''
+        The form the angel fights in now.
+        '''
         return self.forms[min(self.form_index, len(self.forms) - 1)]
-
 
     @property
     def dead(self):
+        '''
+        Whether it went through all its forms.
+        '''
         return self.form_index >= len(self.forms)
-
 
     @property
     def projectile_blockers(self):
+        '''
+        What stops projectiles before they reach the current form.
+        '''
         if self.dead:
             return []
 
         return self.current_form.projectile_blockers
 
-
     def move_to(self, position, level):
-        # Moves the angel without letting it leave the floor area.
+        '''
+        Moves the angel without letting it leave the floor area.
+        '''
         bounds = level.floor_bounds
 
         self.position.update(
-            max(bounds.left, min(position[0], bounds.right)),
-            max(bounds.top, min(position[1], bounds.bottom))
+            max(bounds.left, min(position[0], bounds.right)), max(bounds.top, min(position[1], bounds.bottom))
         )
-
 
     def next_form(self):
-        self.released_objects.extend(
-            self.current_form.release_objects()
-        )
+        '''
+        Leaves the current form behind and enters the next.
+        '''
+        self.released_objects.extend(self.current_form.release_objects())
 
         self.form_index += 1
 
@@ -74,18 +79,24 @@ class Angel(Enemy):
             self.current_form.enter()
             self.rect = self.current_form.rect
 
-
     def take_damage(self, damage):
+        '''
+        Passes the damage to the current form.
+        '''
         if not self.dead:
             self.current_form.take_damage(damage)
 
-
     def attack(self, player, dt):
+        '''
+        Attacks the player with the current form.
+        '''
         if not self.dead:
             self.current_form.attack(player, dt)
 
-
     def update(self, player, dt, level):
+        '''
+        Advances the current form by dt seconds.
+        '''
         if self.dead:
             return
 
@@ -94,7 +105,9 @@ class Angel(Enemy):
         if not self.dead:
             self.rect = self.current_form.rect
 
-
     def draw(self, screen, camera):
+        '''
+        Draws the current form.
+        '''
         if not self.dead:
             self.current_form.draw(screen, camera)

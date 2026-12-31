@@ -16,6 +16,7 @@ class DialogueBox:
     a line wraps into more. It never pauses the game: each line stays for
     its time and then the next one comes, while the level goes on.
     '''
+
     TEXT_COLOR = (255, 255, 255)
     BOX_COLOR = (0, 0, 0)
     BOX_ALPHA = 200
@@ -38,7 +39,6 @@ class DialogueBox:
     # Extra seconds after a letter, to read like a voice pausing.
     PAUSES = {".": 0.3, "!": 0.3, "?": 0.3, ",": 0.15}
 
-
     def __init__(self):
         self.name_font = Font(self.NAME_SIZE)
         self.text_font = Font(self.TEXT_SIZE)
@@ -58,11 +58,12 @@ class DialogueBox:
         self.elapsed = 0
         self.letter_times = []
 
-
     @property
     def active(self):
+        '''
+        Whether a line is being shown.
+        '''
         return bool(self.queue)
-
 
     def say(self, lines, line_id=None):
         '''
@@ -77,11 +78,9 @@ class DialogueBox:
         if was_idle:
             self._start_line()
 
-
     def pending(self, line_id):
         '''Whether the lines of this id are queued or on screen.'''
         return line_id in self.ids
-
 
     def take_shown(self):
         '''The ids fully shown since the last call.'''
@@ -90,13 +89,13 @@ class DialogueBox:
 
         return shown
 
-
     def clear(self):
-        # Lines cut off this way were never fully shown, so their ids are
-        # not reported.
+        '''
+        Lines cut off this way were never fully shown, so their ids are not
+        reported.
+        '''
         self.queue.clear()
         self.ids.clear()
-
 
     def _start_line(self):
         self.elapsed = 0
@@ -110,19 +109,24 @@ class DialogueBox:
             self.letter_times.append(time)
             time += self.PAUSES.get(letter, 0)
 
-
     @property
     def typed_time(self):
-        # When the last letter appears; the line's own time starts then.
+        '''
+        When the last letter appears; the line's own time starts then.
+        '''
         return self.letter_times[-1] if self.letter_times else 0
-
 
     @property
     def visible_letters(self):
+        '''
+        How many letters of the line have appeared.
+        '''
         return sum(1 for time in self.letter_times if time <= self.elapsed)
 
-
     def update(self, dt):
+        '''
+        Types the line for dt seconds and moves to the next once it is read.
+        '''
         if not self.queue:
             return
 
@@ -143,7 +147,6 @@ class DialogueBox:
             if self.queue:
                 self._start_line()
 
-
     def _wrap(self, text, width):
         # Breaks the text into lines that fit, at spaces.
         lines = []
@@ -162,8 +165,10 @@ class DialogueBox:
 
         return lines
 
-
     def draw(self, screen):
+        '''
+        Draws the box with who speaks and the line so far.
+        '''
         if not self.queue:
             return
 
@@ -179,11 +184,7 @@ class DialogueBox:
             self.MARGIN,
             0,
             box_width,
-            self.PADDING
-            + self.name_font.get_height()
-            + self.NAME_GAP
-            + text_height
-            + self.PADDING
+            self.PADDING + self.name_font.get_height() + self.NAME_GAP + text_height + self.PADDING,
         )
         box.bottom = screen.get_height() - self.MARGIN
 
@@ -205,10 +206,7 @@ class DialogueBox:
             shown = line[:letters_left]
 
             if shown:
-                screen.blit(
-                    self.text_font.render(shown, True, self.TEXT_COLOR),
-                    (x, y)
-                )
+                screen.blit(self.text_font.render(shown, True, self.TEXT_COLOR), (x, y))
 
             # The space the wrap removed between lines was also typed.
             letters_left = max(0, letters_left - len(line) - 1)

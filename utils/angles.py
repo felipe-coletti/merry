@@ -1,5 +1,7 @@
 def angle_difference(current, target):
-    # Shortest difference (in degrees, -180 to 180) from `current` to `target`.
+    '''
+    Shortest difference (in degrees, -180 to 180) from `current` to `target`.
+    '''
     return (target - current + 180) % 360 - 180
 
 

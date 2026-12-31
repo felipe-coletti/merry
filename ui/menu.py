@@ -19,9 +19,9 @@ class Menu:
     step forward. Esc goes back, on pages that have somewhere to go back
     to.
     '''
+
     BACKGROUND_COLOR = (0, 0, 0)
     TEXT_COLOR = (255, 255, 255)
-
 
     # Opacity of unselected options (0 to 255).
     DIM_ALPHA = 110
@@ -46,7 +46,6 @@ class Menu:
     LEFT_KEYS = (pygame.K_LEFT, pygame.K_a)
     RIGHT_KEYS = (pygame.K_RIGHT, pygame.K_d)
 
-
     def __init__(self, title, screen_size):
         self.title = title
         self.screen_width, self.screen_height = screen_size
@@ -62,18 +61,16 @@ class Menu:
         # Drawn over the paused level instead of a black screen.
         self.overlay = False
 
-
     def resize(self, screen_size):
         '''The screen's size in units, when the display changes.'''
         self.screen_width, self.screen_height = screen_size
 
-
     @property
     def option_step(self):
-        return round(
-            self.option_font.get_linesize() * self.OPTION_LINE_SPACING
-        )
-
+        '''
+        The distance between two options.
+        '''
+        return round(self.option_font.get_linesize() * self.OPTION_LINE_SPACING)
 
     def set_options(self, options, back=None, selected=0, centered=False):
         '''
@@ -95,7 +92,6 @@ class Menu:
         self.back = back
         self.centered = centered
 
-
     def _left(self, width):
         # Where a line of text of this width starts.
         if self.centered:
@@ -103,18 +99,15 @@ class Menu:
 
         return self.MARGIN
 
-
     def _label(self, index):
         label = self.options[index][0]
 
         return label() if callable(label) else label
 
-
     def _change(self, index):
         option = self.options[index]
 
         return option[2] if len(option) > 2 else None
-
 
     def _pick(self, index):
         change = self._change(index)
@@ -124,7 +117,6 @@ class Menu:
             change(1, wrap=True)
 
         return action
-
 
     def _title_top(self):
         # The title and the options form one block, centered vertically.
@@ -137,27 +129,15 @@ class Menu:
 
         return (self.screen_height - block_height) // 2
 
-
     def _option_rect(self, index):
         # One row per option, as tall as the step between options, so the
         # mouse never falls in a gap between two of them.
-        top = (
-            self._title_top()
-            + self.title_font.get_height()
-            + self.TITLE_GAP
-            + index * self.option_step
-        )
+        top = self._title_top() + self.title_font.get_height() + self.TITLE_GAP + index * self.option_step
 
         text_height = self.option_font.get_height()
         width = self.option_font.size(self._label(index))[0]
 
-        return pygame.Rect(
-            self._left(width),
-            top - (self.option_step - text_height) // 2,
-            width,
-            self.option_step
-        )
-
+        return pygame.Rect(self._left(width), top - (self.option_step - text_height) // 2, width, self.option_step)
 
     def _option_at(self, position):
         for index in range(len(self.options)):
@@ -165,7 +145,6 @@ class Menu:
                 return index
 
         return None
-
 
     def handle_event(self, event):
         '''Returns the picked option's action, or None.'''
@@ -180,10 +159,7 @@ class Menu:
                 change = self._change(self.selected)
 
                 if change is not None:
-                    change(
-                        -1 if event.key in self.LEFT_KEYS else 1,
-                        wrap=False
-                    )
+                    change(-1 if event.key in self.LEFT_KEYS else 1, wrap=False)
             elif event.key == pygame.K_ESCAPE:
                 return self.back
 
@@ -193,10 +169,7 @@ class Menu:
             if index is not None:
                 self.selected = index
 
-        if (
-            event.type == pygame.MOUSEBUTTONDOWN
-            and event.button == pygame.BUTTON_LEFT
-        ):
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == pygame.BUTTON_LEFT:
             index = self._option_at(event.pos)
 
             if index is not None:
@@ -204,27 +177,21 @@ class Menu:
 
         return None
 
-
     def draw(self, screen):
-        # Over a paused level the level shows through, as on the level end
-        # screen.
+        '''
+        Over a paused level the level shows through, as on the level end
+        screen.
+        '''
         if self.overlay:
             dim(screen)
         else:
             screen.fill(self.BACKGROUND_COLOR)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)
-        screen.blit(
-            title,
-            (self._left(title.get_width()), self._title_top())
-        )
+        screen.blit(title, (self._left(title.get_width()), self._title_top()))
 
         for index in range(len(self.options)):
-            surface = self.option_font.render(
-                self._label(index),
-                True,
-                self.TEXT_COLOR
-            )
+            surface = self.option_font.render(self._label(index), True, self.TEXT_COLOR)
 
             if index != self.selected:
                 surface.set_alpha(self.DIM_ALPHA)

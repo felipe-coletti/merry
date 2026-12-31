@@ -3,6 +3,7 @@ What the screens drawn over a level share: the level dimmed behind them,
 and their text as one block centered on the screen. The death screen,
 the level end screen and the pause menu use it, so they look alike.
 '''
+
 OVERLAY_COLOR = (0, 0, 0)
 OVERLAY_ALPHA = 180
 

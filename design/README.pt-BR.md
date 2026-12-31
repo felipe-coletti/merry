@@ -538,6 +538,11 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | A sequência cai como a barra: 1 s, depois um a cada 0,5 s; a próxima morte continua do que sobrou | Ela desacelera como a barra em vez de sumir, no mesmo ritmo | — |
 | Uma espada caída só fere os pés da Merry na lâmina | É pisar na lâmina que corta; passar pelo cabo ou por cima não deve; os pés são os mesmos do cenário | — |
 | Chegar à saída usa os mesmos pés do cenário e das espadas caídas | Uma definição só dos pés da Merry para tudo em que ela pisa | — |
+| Cada release publicada recebe o jogo gerado para Windows, macOS e Linux, um executável único compactado para cada | Baixar e jogar, sem instalar o Python | `9b549f0` |
+| pygame-ce 2.5.9 e ruff fixados com seus hashes | Os mesmos pacotes em toda máquina, a salvo de um trocado no caminho | `3bbd7e6` |
+| O código é formatado pelo ruff, e toda classe e função pública diz o que faz | Uma máquina cuida do estilo, para a revisão não precisar | `811b246` |
+| O jogo avança por um passo fixo de 1/60 s, ainda em segundos; um quadro recupera no máximo 0,05 s | Os mesmos passos dão o mesmo jogo em qualquer computador. Os tempos de espera, a adrenalina e os tempos do anjo ainda leem o relógio | `9148865` |
+| O CI roda os testes e o ruff a cada mudança, com as actions fixadas por commit | Seguindo o [conventions](https://github.com/felipe-coletti/conventions); por enquanto só há testes do laço | `4c1c84d` |
 
 ## Traduções
 
