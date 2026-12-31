@@ -41,10 +41,7 @@ def tone(frequency, seconds, wave="square", volume=0.5, attack=0.005, release=0.
     phase = 0.0
 
     for i in range(n):
-        if callable(frequency):
-            f = frequency(i / RATE)
-        else:
-            f = frequency * (slide ** (i / n) if slide else 1.0)
+        f = frequency(i / RATE) if callable(frequency) else frequency * (slide ** (i / n) if slide else 1.0)
 
         phase = (phase + f / RATE) % 1.0
 

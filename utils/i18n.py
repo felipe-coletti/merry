@@ -7,6 +7,7 @@ in English, so a missing translation never breaks the game.
 Taken from Humanity Simulator's, without what only that game needs.
 '''
 
+import contextlib
 import json
 import locale
 from pathlib import Path
@@ -68,10 +69,8 @@ def system_language():
     '''
     codes = []
 
-    try:
+    with contextlib.suppress(AttributeError, pygame.error):
         codes += [entry["language"] for entry in pygame.system.get_pref_locales()]
-    except (AttributeError, pygame.error):
-        pass
 
     system_locale = locale.getlocale()[0]
 

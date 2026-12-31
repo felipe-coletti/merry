@@ -167,10 +167,7 @@ class AngelSword:
         # Rotated the same way, so it lines up with the whole sword.
         self.blade_mask = pygame.mask.from_surface(pygame.transform.rotate(self.blade_image, -self.angle - 90))
 
-        if self.released:
-            visual_position = (self.position.x, self.position.y - self.height)
-        else:
-            visual_position = self.position
+        visual_position = (self.position.x, self.position.y - self.height) if self.released else self.position
 
         self.rect = self.current_image.get_rect(center=visual_position)
 

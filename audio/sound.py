@@ -76,7 +76,8 @@ def _shot(offset):
         for delay, cutoff in ((0.035, 2500), (0.07, 1500), (0.11, 900))
     ]
     echoes = [
-        (delay, [value * gain for value in samples]) for (delay, samples), gain in zip(echoes, (0.35, 0.22, 0.14))
+        (delay, [value * gain for value in samples])
+        for (delay, samples), gain in zip(echoes, (0.35, 0.22, 0.14), strict=True)
     ]
 
     tail = lowpass(noise(0.9, volume=0.5, attack=0.02, decay=4.5, release=0.3, seed=3 + offset), 500)
@@ -262,7 +263,7 @@ class Audio:
 
         self.effects = {}
 
-        for variation, step in zip(range(VARIATIONS), PITCH_STEPS):
+        for variation, step in zip(range(VARIATIONS), PITCH_STEPS, strict=True):
             for name, samples in _effects(offset=variation * 1000).items():
                 spread = PITCH_SPREAD.get(name, DEFAULT_PITCH_SPREAD)
                 samples = pitch(samples, 1 + step * spread)

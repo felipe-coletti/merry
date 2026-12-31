@@ -110,10 +110,7 @@ class AngelForm1:
         Hurts the player with the swords that touch it.
         '''
         for sword in self.swords:
-            if sword.released:
-                hit = sword.damages_player(player)
-            else:
-                hit = sword.touches_player(player)
+            hit = sword.damages_player(player) if sword.released else sword.touches_player(player)
 
             if hit:
                 player.take_damage(sword.DAMAGE)

@@ -210,7 +210,7 @@ def _hat(seed, open_hat=False):
     # muffled copy of itself.
     low = lowpass(hiss, 4000)
 
-    return [h - l for h, l in zip(hiss, low)]
+    return [high - muffled for high, muffled in zip(hiss, low, strict=True)]
 
 
 def _sweep(seconds, seed):
@@ -267,7 +267,7 @@ def _drums(out, bar_start, bar, rng):
         start = bar_start + rng.choice((8, 10)) * s
         gap = s / 2
 
-        for i in range(6):
+        for _ in range(6):
             _add(out, start, _kick(rng.randrange(1000)), LEVELS["kick"] * 0.7)
             start += gap
             gap *= 0.8
