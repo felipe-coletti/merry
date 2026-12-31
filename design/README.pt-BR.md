@@ -543,6 +543,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O código é formatado pelo ruff, e toda classe e função pública diz o que faz | Uma máquina cuida do estilo, para a revisão não precisar | `811b246` |
 | O jogo avança por um passo fixo de 1/60 s, ainda em segundos; um quadro recupera no máximo 0,05 s | Os mesmos passos dão o mesmo jogo em qualquer computador. Os tempos de espera, a adrenalina e os tempos do anjo ainda leem o relógio | `9148865` |
 | O CI roda os testes e o ruff a cada mudança, com as actions fixadas por commit | Seguindo o [conventions](https://github.com/felipe-coletti/conventions); por enquanto só há testes do laço | `4c1c84d` |
+| O código fica em `src/`, e o jogo acha seus arquivos a partir de uma raiz, `src/resources.py`, também dentro de um executável gerado | A organização do modelo de jogo das convenções; `main.py`, os testes e os scripts ficam no topo | `a9d1099` |
 
 ## Traduções
 

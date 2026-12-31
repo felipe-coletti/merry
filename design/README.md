@@ -540,6 +540,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The code is formatted by ruff, and every public class and function says what it does | A machine keeps the style, so a review doesn't have to | `811b246` |
 | The game advances by a fixed step of 1/60 s, still in seconds; a frame catches up with at most 0.05 s | The same steps give the same game on any computer. Cooldowns, adrenaline and the angel's timings still read the clock | `9148865` |
 | CI runs the tests and ruff on every change, with the actions pinned by commit | Following [conventions](https://github.com/felipe-coletti/conventions); there are only tests of the loop so far | `4c1c84d` |
+| The code lives in `src/`, and the game finds its files from one root, `src/resources.py`, also inside a built executable | The layout of the conventions' game template; `main.py`, the tests and the scripts stay at the top | `a9d1099` |
 
 ## Translations
 
