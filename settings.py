@@ -20,6 +20,9 @@ START_LEVEL = 1
 # Seconds the level end screen waits before starting the next level.
 LEVEL_END_COUNTDOWN = 5
 
-# Upper limit for dt (in seconds) to avoid huge jumps when the game
-# stalls for a moment (e.g. while dragging the window).
-MAX_DT = 0.05
+# Seconds the game advances at a time, however long a frame takes.
+STEP = 1 / 60
+
+# Most seconds of one frame that are caught up with, so a stall (e.g. the
+# window being dragged) is not followed by a rush of steps.
+MAX_FRAME = 0.05

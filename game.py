@@ -13,11 +13,12 @@ from settings import (
     CHRISTMAS_TITLE,
     FPS,
     LEVEL_END_COUNTDOWN,
-    MAX_DT,
+    MAX_FRAME,
     SCREEN_SIZE,
     SCREEN_TITLE,
     SKY_COLOR,
     START_LEVEL,
+    STEP,
 )
 from ui.canvas import Canvas, Font, set_scale, to_units
 from ui.dialogue_box import DialogueBox
@@ -68,6 +69,9 @@ class Game:
         self.apply_display()
 
         self.clock = pygame.time.Clock()
+
+        # Seconds that passed and the game has not advanced yet.
+        self.pending = 0.0
         self.running = True
 
         self.hud = HUD()
@@ -893,8 +897,19 @@ class Game:
         Plays until the player quits.
         '''
         while self.running:
-            dt = min(self.clock.tick(FPS) / 1000, MAX_DT)
+            elapsed = self.clock.tick(FPS) / 1000
 
             self.handle_events()
-            self.update(dt)
+            self.advance(elapsed)
             self.draw()
+
+    def advance(self, elapsed):
+        '''
+        Advances the game by the time that passed, in whole steps; what is
+        left of a step waits for the next frame.
+        '''
+        self.pending += min(elapsed, MAX_FRAME)
+
+        while self.pending >= STEP:
+            self.update(STEP)
+            self.pending -= STEP
