@@ -29,7 +29,7 @@ Toda mecânica nova deve servir a pelo menos um deles e não contrariar nenhum.
 
 ## Merry
 
-Código: `entities/characters/player.py`, `entities/characters/merry.py`
+Código: `src/entities/characters/player.py`, `src/entities/characters/merry.py`
 
 | | Valor |
 |---|---|
@@ -39,16 +39,16 @@ Código: `entities/characters/player.py`, `entities/characters/merry.py`
 
 - Movimento em 8 direções, com a mesma velocidade na diagonal.
 - A colisão com o cenário usa a metade de baixo do sprite (os pés,
-  `utils/feet.py`); pisar numa espada caída e chegar à saída também.
+  `src/utils/feet.py`); pisar numa espada caída e chegar à saída também.
 - **Sprite atual é placeholder.** A versão final está em produção e deve ser
   salva em `assets/images/characters/merry/merry.png`. O formato esperado da
   folha (tamanho dos quadros, linhas por direção) está em
-  `graphics/skin/character_skin.py`; se mudar, o `CharacterSkin` precisa ser
+  `src/graphics/skin/character_skin.py`; se mudar, o `CharacterSkin` precisa ser
   ajustado.
 
 ## Magnum
 
-Código: `entities/weapons/magnum.py`, `entities/weapons/weapon.py`
+Código: `src/entities/weapons/magnum.py`, `src/entities/weapons/weapon.py`
 
 | | Valor |
 |---|---|
@@ -62,7 +62,7 @@ Código: `entities/weapons/magnum.py`, `entities/weapons/weapon.py`
 
 ## Adrenalina
 
-Código: `entities/characters/player.py`
+Código: `src/entities/characters/player.py`
 
 **Intenção:** com a barra cheia, o jogador se sente imparável. Com a barra
 vazia, se sente só uma humana sobrevivendo. Na lore, é o espetáculo sangrento
@@ -105,7 +105,7 @@ ela; um tambor inteiro dá 80 em vez de 60.
 
 ## Inimigos
 
-Código: `entities/enemies/enemy.py`
+Código: `src/entities/enemies/enemy.py`
 
 **Os inimigos dormem** até a Merry chegar a 500 px deles (cerca de metade
 da diagonal da tela, então acordam ao entrar na visão) ou atirar neles. A
@@ -114,7 +114,7 @@ longa iriam atrás dela ao mesmo tempo.
 
 ### Borboleta ciano
 
-Código: `entities/enemies/butterflies/`
+Código: `src/entities/enemies/butterflies/`
 
 | | Valor |
 |---|---|
@@ -127,7 +127,7 @@ Código: `entities/enemies/butterflies/`
 
 ### Anjo
 
-Código: `entities/enemies/angel/`
+Código: `src/entities/enemies/angel/`
 
 Inimigo com duas formas. Dá 25 de adrenalina ao morrer. Voa: atravessa
 obstáculos, mas não sai da área do piso.
@@ -155,7 +155,7 @@ distância nas duas formas.
 - **Cai com 3 tiros.** Ao cair, solta as espadas, que ficam no chão. Só
   a lâmina corta, e só os pés da Merry nela: andar sobre uma espada
   caída fere quando os pés dela tocam a lâmina. Os pés são os mesmos do
-  cenário, a metade de baixo do sprite (`utils/feet.py`); a guarda, o cabo e o pomo, e o resto do corpo passando por
+  cenário, a metade de baixo do sprite (`src/utils/feet.py`); a guarda, o cabo e o pomo, e o resto do corpo passando por
   cima, não ferem. Enquanto giram e atacam, a espada inteira fere em
   qualquer parte dela.
 
@@ -240,7 +240,7 @@ símbolo do amor naquele mundo, a encarnação da luxúria.
 
 ### Observer (em parte no código)
 
-Código: `entities/characters/observer.py`
+Código: `src/entities/characters/observer.py`
 
 **Conceito:** depois de zerar o jogo uma vez, uma pequena figura branca
 passa a acompanhar a Merry. É o Observer do Humanity Simulator, mas o jogo
@@ -294,8 +294,8 @@ Apenas está ali.
   pode ser desativado, de propósito:** nenhuma configuração ou opção o
   remove. Ele é independente; o Observer não está subordinado à
   vontade da Merry.
-- **Falas no código:** a caixa fica em `ui/dialogue_box.py`; as falas,
-  por gatilho, ficam em `dialogue/lines.py`, em inglês, prontas para
+- **Falas no código:** a caixa fica em `src/ui/dialogue_box.py`; as falas,
+  por gatilho, ficam em `src/dialogue/lines.py`, em inglês, prontas para
   receber traduções com os mesmos ids. Cada fala é (quem fala, texto,
   segundos na tela). Quais falas já foram ditas fica no save, junto com
   o jogo em andamento.
@@ -317,7 +317,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   Merry pisar nela (os pés tocarem nela); ela nunca precisa limpar a fase antes (pilar 3). A
   munição com que ela chega à saída passa para a fase seguinte, e morrer
   recomeça a fase com essa mesma munição. Código: `exit_area` em
-  `maps/level.py`, `next_level` em `game.py`.
+  `src/maps/level.py`, `next_level` em `src/game.py`.
 - **Tela de fim de fase:** no estilo da tela de morte, a fase escurecida
   atrás de um texto centralizado: um título, "You killed X creatures" e
   as teclas (Enter continua, Esc vai ao menu). Só o total, nunca "X de Y", para ninguém voltar para caçar as
@@ -326,7 +326,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   pausa. Depois da última fase, o título é "TO BE CONTINUED", não há
   contagem e R começa um jogo novo. O save só muda quando a próxima fase
   começa, então ir ao menu daqui continua a fase que acabou de terminar.
-  Código: `ui/level_end.py`.
+  Código: `src/ui/level_end.py`.
 - **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
@@ -335,7 +335,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   ou uma fala é dita; New game o substitui. A opção Continue do menu carrega
   o save; não há escolha de fases. Terminar a última fase apaga o
   save. Um arquivo ausente, estragado ou de outra versão conta como sem
-  save e começa um jogo novo. Código: `utils/save.py`.
+  save e começa um jogo novo. Código: `src/utils/save.py`.
 - **Menu:** fundo preto, com o título e as opções à esquerda. A opção
   selecionada fica branca, como o título; as outras ficam com opacidade
   menor. Título e opções formam um bloco centralizado na vertical, a 80 px
@@ -349,14 +349,14 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   nenhum sprite do jogo aparece no menu, então o Observer nunca é
   mostrado lá. No dia 25 de dezembro, pelo relógio do computador do
   jogador, o título vira "Merry Christmas" (`CHRISTMAS_TITLE`); nada mais
-  muda, e o título da janela continua "Merry". Código: `ui/menu.py`.
+  muda, e o título da janela continua "Merry". Código: `src/ui/menu.py`.
 - **Pausa:** Esc durante uma fase congela a fase onde ela está e abre o
   menu de pausa por cima, diferente do principal: a fase aparece através
   de um fundo translúcido, como na tela de fim de fase, e o texto é
   centralizado. Resume (Continuar, ou Esc de novo), Settings e Main menu
   (Menu principal). Continuar volta ao mesmo momento, com a mesma vida,
   munição, criaturas e barra: todo cronômetro da fase lê o relógio do
-  jogo (`utils/clock.py`), que para durante a pausa, então a adrenalina
+  jogo (`src/utils/clock.py`), que para durante a pausa, então a adrenalina
   não cai e nenhum intervalo corre. A música fica como a fase deixou.
   Menu principal encerra a tentativa; depois, Continue recomeça a fase,
   já que o save guarda o começo dela. A pausa é o jogador saindo do
@@ -385,7 +385,7 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   idioma. A primeira vez que o jogo abre, usa o idioma do computador, se
   o jogo o tiver, e inglês se não. Todo texto é escrito em inglês no
   código e traduzido por um catálogo por idioma em `locales/`
-  (`utils/i18n.py`, a partir do do Humanity Simulator); um texto que
+  (`src/utils/i18n.py`, a partir do do Humanity Simulator); um texto que
   falta no catálogo continua em inglês. As falas da Merry são traduzidas
   na hora em que ela as diz, e "LOVE WINS" também ("O AMOR VENCEU", "EL
   AMOR VENCIÓ"). O nome do jogo, o título de Natal e o nome da Merry
@@ -398,10 +398,10 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   só se fecha quando a luta começa. Enquanto a arte não existe, a saída é
   desenhada como um retângulo amarelo e não há portão de entrada.
 
-- O **nível 1** (`maps/level_01.py`) é uma **arena de teste**: com 3
+- O **nível 1** (`src/maps/level_01.py`) é uma **arena de teste**: com 3
   borboletas e 1 anjo, a barra não passa de cerca de 25.
-- O **nível 2** (`maps/level_02.py`) é a primeira **fase de embalo**, e é
-  nela que o jogo começa (`START_LEVEL` em `settings.py`):
+- O **nível 2** (`src/maps/level_02.py`) é a primeira **fase de embalo**, e é
+  nela que o jogo começa (`START_LEVEL` em `src/settings.py`):
   1. Uma sala inicial com 10 borboletas enche a barra.
   2. Corredores com grupos pequenos a mantêm, com uma luta a cada poucas
      centenas de pixels.
@@ -417,10 +417,10 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
 ## Som
 
 - **Feito em código.** Todo som é sintetizado quando o jogo abre
-  (`audio/`), com as mesmas ondas e o mesmo ruído dos sons do Humanity
+  (`src/audio/`), com as mesmas ondas e o mesmo ruído dos sons do Humanity
   Simulator.
 - **Música:** uma música de circo que deu errado
-  (`audio/music.py`). Um calíope toca uma melodia cromática sobre um
+  (`src/audio/music.py`). Um calíope toca uma melodia cromática sobre um
   baixo "oom-pah" (o baixo nos tempos, alternando tônica e quinta, o
   acorde nos contratempos), em ré menor a 172 batidas por minuto,
   enquanto uma batida breakbeat frenética tropeça por baixo: bumbos a
@@ -529,7 +529,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O Observer não pode ser desativado; nenhuma configuração o remove | Ele é independente: o Observer não está subordinado à vontade da Merry | `da3c61a` |
 | O jogo tem música: um circo sobre uma batida frenética e caótica, cheia no menu | Ela marca o tom antes do primeiro tiro | `53713bb` |
 | Na fase, a música é tão alta quanto a adrenalina da Merry | Calma, a Merry só ouve os tiros, o que mantém o peso deles; uma matança faz o espetáculo crescer | `53713bb` |
-| A música conta como arte: `audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `39b741e` |
+| A música conta como arte: `src/audio/music.py` tem todos os direitos reservados, fora da MIT | A melodia, os acordes e o arranjo são uma composição, mesmo escritos em código; o sintetizador continua MIT | `39b741e` |
 | Cada morte numa sequência (até 1,5 s depois da última) dá 25% a mais de adrenalina, até o dobro | Premia ir direto para a próxima morte, sem parar para decidir | `e1e3d58` |
 | Recarregar nunca é uma aposta: sem recarga ativa nem tempo certo | A Merry mata para não precisar pensar no que sente; parar deve ser vazio, não mais uma tarefa | `e1e3d58` |
 | A visão não se abre com a adrenalina | Testada, ficou pior | `e1e3d58` |
@@ -543,6 +543,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O código é formatado pelo ruff, e toda classe e função pública diz o que faz | Uma máquina cuida do estilo, para a revisão não precisar | `811b246` |
 | O jogo avança por um passo fixo de 1/60 s, ainda em segundos; um quadro recupera no máximo 0,05 s | Os mesmos passos dão o mesmo jogo em qualquer computador. Os tempos de espera, a adrenalina e os tempos do anjo ainda leem o relógio | `9148865` |
 | O CI roda os testes e o ruff a cada mudança, com as actions fixadas por commit | Seguindo o [conventions](https://github.com/felipe-coletti/conventions); por enquanto só há testes do laço | `4c1c84d` |
+| O código fica em `src/`, e o jogo acha seus arquivos a partir de uma raiz, `src/resources.py`, também dentro de um executável gerado | A organização do modelo de jogo das convenções; `main.py`, os testes e os scripts ficam no topo | `a9d1099` |
 
 ## Traduções
 

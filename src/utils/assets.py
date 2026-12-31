@@ -1,10 +1,11 @@
 from functools import cache
-from pathlib import Path
 
 import pygame
 
+from resources import ASSETS
 
-ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+
+ASSETS_DIR = ASSETS
 
 
 def asset_path(*parts):
