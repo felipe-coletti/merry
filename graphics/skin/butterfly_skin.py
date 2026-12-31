@@ -2,6 +2,10 @@ from graphics.spritesheet import Spritesheet
 
 
 class ButterflySkin:
+    '''
+    The frames of a butterfly's flight, cut from its sprite sheet.
+    '''
+
     FRAME_WIDTH = 42
     FRAME_HEIGHT = 34
 

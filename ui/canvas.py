@@ -30,6 +30,9 @@ _fonts = {}
 
 
 def set_scale(scale):
+    '''
+    Sets how many real pixels a unit takes.
+    '''
     global _scale
 
     _scale = scale
@@ -56,12 +59,21 @@ class Text:
         self.surface = surface
 
     def get_width(self):
+        '''
+        Its width in units.
+        '''
         return self.surface.get_width() / _scale
 
     def get_height(self):
+        '''
+        Its height in units.
+        '''
         return self.surface.get_height() / _scale
 
     def set_alpha(self, alpha):
+        '''
+        Sets its transparency.
+        '''
         self.surface.set_alpha(alpha)
 
 
@@ -75,17 +87,29 @@ class Font:
         self.size_in_units = size
 
     def render(self, text, antialias, color):
+        '''
+        The text drawn in this font.
+        '''
         return Text(_real_font(self.size_in_units).render(text, antialias, color))
 
     def size(self, text):
+        '''
+        The size of the text in this font, in units.
+        '''
         width, height = _real_font(self.size_in_units).size(text)
 
         return width / _scale, height / _scale
 
     def get_height(self):
+        '''
+        The font's height in units.
+        '''
         return _real_font(self.size_in_units).get_height() / _scale
 
     def get_linesize(self):
+        '''
+        The space between lines, in units.
+        '''
         return _real_font(self.size_in_units).get_linesize() / _scale
 
 
@@ -96,12 +120,21 @@ class Canvas:
         self.surface = surface
 
     def get_width(self):
+        '''
+        Its width in units.
+        '''
         return self.surface.get_width() / _scale
 
     def get_height(self):
+        '''
+        Its height in units.
+        '''
         return self.surface.get_height() / _scale
 
     def get_size(self):
+        '''
+        Its width and height in units.
+        '''
         return self.get_width(), self.get_height()
 
     def _real(self, value):
@@ -119,6 +152,9 @@ class Canvas:
         )
 
     def blit(self, text, position):
+        '''
+        Draws a text at a position in units.
+        '''
         x, y = position[:2]
 
         self.surface.blit(text.surface, (self._real(x), self._real(y)))

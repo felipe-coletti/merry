@@ -8,6 +8,10 @@ from utils.feet import feet_rect
 
 
 class AngelSword:
+    '''
+    A sword that orbits the angel, attacks and falls when its form ends.
+    '''
+
     DAMAGE = 20
 
     SCALE = 1.25
@@ -64,17 +68,29 @@ class AngelSword:
 
     @property
     def released(self):
+        '''
+        Whether it was let go: falling or on the ground.
+        '''
         return self.falling or self.grounded
 
     @property
     def attacking(self):
+        '''
+        Whether it is in the middle of an attack.
+        '''
         return self.state in self.ATTACK_STATES
 
     @property
     def length(self):
+        '''
+        The sword's length, in pixels.
+        '''
         return self.image.get_height()
 
     def start_attack(self):
+        '''
+        Starts aiming, if it is orbiting.
+        '''
         if self.state == "orbiting":
             self._change_state("aiming")
 
@@ -119,6 +135,9 @@ class AngelSword:
                 self._change_state("orbiting")
 
     def update_orbit(self, center, target, dt):
+        '''
+        Moves along the orbit and through the attack for dt seconds.
+        '''
         self.center = pygame.Vector2(center)
 
         self.slot_angle += self.ORBIT_SPEED * self.rotation_direction * dt
@@ -137,8 +156,10 @@ class AngelSword:
         self.update_visual()
 
     def update_visual(self):
-        # The sprite points up; this rotation turns the tip away from the
-        # orbit center.
+        '''
+        The sprite points up; this rotation turns the tip away from the orbit
+        center.
+        '''
         self.current_image = pygame.transform.rotate(self.image, -self.angle - 90)
 
         self.mask = pygame.mask.from_surface(self.current_image)
@@ -154,6 +175,9 @@ class AngelSword:
         self.rect = self.current_image.get_rect(center=visual_position)
 
     def release(self):
+        '''
+        Lets the sword fall.
+        '''
         if self.released:
             return
 
@@ -161,6 +185,9 @@ class AngelSword:
         self.falling = True
 
     def update(self, dt):
+        '''
+        Falls for dt seconds, until it reaches the ground.
+        '''
         if not self.falling:
             return
 
@@ -175,17 +202,25 @@ class AngelSword:
         self.rect.center = (self.position.x, self.position.y - self.height)
 
     def collides_with(self, other_rect, other_mask):
+        '''
+        Whether its mask overlaps the other.
+        '''
         offset = (other_rect.left - self.rect.left, other_rect.top - self.rect.top)
 
         return self.mask.overlap(other_mask, offset) is not None
 
     def touches_player(self, player):
+        '''
+        Whether it touches the player.
+        '''
         return self.collides_with(player.rect, player.mask)
 
     def damages_player(self, player):
-        # Dropped swords only hurt whoever steps on their blade: her feet
-        # (the same ones that collide with the scenery), moving, on the
-        # blade; the hilt and the rest of her body are safe.
+        '''
+        Dropped swords only hurt whoever steps on their blade: her feet (the
+        same ones that collide with the scenery), moving, on the blade; the
+        hilt and the rest of her body are safe.
+        '''
         if not player.moved:
             return False
 
@@ -195,4 +230,7 @@ class AngelSword:
         return self.blade_mask.overlap(pygame.Mask(feet.size, fill=True), offset) is not None
 
     def draw(self, screen, camera):
+        '''
+        Draws the sword.
+        '''
         screen.blit(self.current_image, camera.apply(self.rect))

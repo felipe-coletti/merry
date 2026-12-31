@@ -35,6 +35,9 @@ class AngelBeam:
         self.length = length
 
     def update(self, position, direction, target_length, dt):
+        '''
+        Follows the eye and grows toward its target length.
+        '''
         self.position = pygame.Vector2(position)
 
         if direction.length_squared() > 0:
@@ -46,6 +49,9 @@ class AngelBeam:
         self.length = max(0, self.length + max(-max_step, min(difference, max_step)))
 
     def get_end_position(self):
+        '''
+        Where the beam's tip is.
+        '''
         return self.position + self.direction * self.length
 
     def hits(self, point, radius):
@@ -76,6 +82,9 @@ class AngelBeam:
         return pygame.transform.rotate(image, angle)
 
     def draw(self, screen, camera):
+        '''
+        Draws the beam from the eye to its tip.
+        '''
         image = self._build_image()
 
         center = (self.position + self.get_end_position()) / 2

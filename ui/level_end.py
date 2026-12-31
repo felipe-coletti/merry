@@ -43,6 +43,9 @@ class LevelEndScreen:
 
     @property
     def kill_text(self):
+        '''
+        How many creatures the player killed, in words.
+        '''
         if self.kills == 1:
             return tr("You killed {count} creature", count=self.kills)
 
@@ -50,13 +53,22 @@ class LevelEndScreen:
 
     @property
     def time_is_up(self):
+        '''
+        Whether the countdown reached zero.
+        '''
         return self.countdown is not None and self.time_left <= 0
 
     def update(self, dt):
+        '''
+        Counts down for dt seconds.
+        '''
         if self.countdown is not None:
             self.time_left = max(0, self.time_left - dt)
 
     def draw(self, screen):
+        '''
+        Draws the end of the level over the game.
+        '''
         dim(screen)
 
         title = self.title_font.render(self.title, True, self.TEXT_COLOR)

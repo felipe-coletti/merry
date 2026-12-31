@@ -7,6 +7,11 @@ from utils.assets import load_image
 
 
 class Weapon:
+    '''
+    A gun aimed at the mouse, with a magazine, reserve ammunition and
+    reloading.
+    '''
+
     MUZZLE_FLASH_DURATION = 50
 
     def __init__(
@@ -69,9 +74,15 @@ class Weapon:
 
     @staticmethod
     def load(*parts):
+        '''
+        Loads one of the weapons' images.
+        '''
         return load_image("images", "weapons", *parts)
 
     def get_muzzle_position(self):
+        '''
+        Where the shots come out, for the way the weapon points.
+        '''
         offset = pygame.Vector2(self.muzzle_offset)
 
         if self.direction.x < 0:
@@ -80,9 +91,16 @@ class Weapon:
         return self.position + offset.rotate(-self.angle)
 
     def add_ammo(self, amount):
+        '''
+        Adds to the reserve ammunition.
+        '''
         self.reserve_ammo += amount
 
     def reload(self):
+        '''
+        Starts reloading, if there is room in the magazine and ammunition to
+        fill it.
+        '''
         if self.reloading:
             return
 
@@ -111,6 +129,9 @@ class Weapon:
         self.reloading = False
 
     def shoot(self):
+        '''
+        Fires a shot and returns it, or None if it can't fire now.
+        '''
         current_time = clock.now()
 
         if self.reloading:
@@ -142,6 +163,9 @@ class Weapon:
         )
 
     def update(self, owner_center, camera_position, dt):
+        '''
+        Points at the mouse and goes on reloading for dt seconds.
+        '''
         mouse_position = pygame.Vector2(to_units(pygame.mouse.get_pos())) + camera_position
 
         direction = mouse_position - owner_center
@@ -158,6 +182,9 @@ class Weapon:
         self.position = pygame.Vector2(owner_center) + self.direction * (self.distance - self.recoil)
 
     def draw(self, screen, camera):
+        '''
+        Draws the weapon and its muzzle flash.
+        '''
         image = self.image
 
         if self.direction.x < 0:

@@ -36,6 +36,10 @@ def is_covered(rect, areas):
 
 
 class Level:
+    '''
+    A level: its floor, obstacles, enemies, ammunition and exit.
+    '''
+
     FLOOR_TILE_SCALE = 2
 
     def __init__(self, size, player_spawn, floor_areas, obstacles, enemies, ammo, exit_area):
@@ -85,10 +89,15 @@ class Level:
         return surface
 
     def can_walk(self, movement_rect):
+        '''
+        Whether the rect lies all on the floor.
+        '''
         return is_covered(movement_rect, self.floor_areas)
 
     def can_move(self, rect):
-        # Only the feet collide with the scenery.
+        '''
+        Only the feet collide with the scenery.
+        '''
         movement_rect = feet_rect(rect)
 
         if not self.can_walk(movement_rect):
@@ -97,10 +106,15 @@ class Level:
         return movement_rect.collidelist(self.obstacles) == -1
 
     def reached_exit(self, rect):
-        # Same feet as for the scenery: the exit counts once they touch it.
+        '''
+        Same feet as for the scenery: the exit counts once they touch it.
+        '''
         return self.exit_area.colliderect(feet_rect(rect))
 
     def draw(self, screen, camera):
+        '''
+        Draws the floor and the exit.
+        '''
         screen.blit(self.floor_surface, camera.apply(self.bounds))
 
         # Placeholder until the gate pixel art exists.

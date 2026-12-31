@@ -118,6 +118,9 @@ LEVELS = {
 
 
 def frequency(midi):
+    '''
+    The frequency of a MIDI note, in hertz.
+    '''
     return 440.0 * 2 ** ((midi - 69) / 12)
 
 

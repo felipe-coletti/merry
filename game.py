@@ -50,6 +50,10 @@ PAUSE_SETTINGS_INDEX = 1
 
 
 class Game:
+    '''
+    The window, the loop, the menus and the level being played.
+    '''
+
     def __init__(self):
         self.settings = load_settings()
         set_language(self.settings["language"])
@@ -89,6 +93,9 @@ class Game:
         self.open_menu()
 
     def restart(self):
+        '''
+        Starts the current level again from the beginning.
+        '''
         self.level = Map.get_level(self.current_level)
 
         self.ammo_pickups.clear()
@@ -122,8 +129,10 @@ class Game:
         self.end_pause()
 
     def open_menu(self, selected=0):
-        # Leaving a paused level for the main menu ends the attempt; the
-        # save still holds the level start.
+        '''
+        Leaving a paused level for the main menu ends the attempt; the save
+        still holds the level start.
+        '''
         self.end_pause()
         self.menu.overlay = False
 
@@ -142,11 +151,17 @@ class Game:
         self.audio.play_music()
 
     def pause(self):
+        '''
+        Stops the level and its clock and shows the pause menu.
+        '''
         self.paused = True
         clock.pause()
         self.open_pause_menu()
 
     def open_pause_menu(self, selected=0):
+        '''
+        Shows the pause menu.
+        '''
         options = [
             (tr("Resume"), self.resume),
             (tr("Settings"), self.open_settings),
@@ -159,11 +174,17 @@ class Game:
         self.in_menu = True
 
     def resume(self):
+        '''
+        Goes back to the level.
+        '''
         self.in_menu = False
         self.menu.overlay = False
         self.end_pause()
 
     def end_pause(self):
+        '''
+        Starts the level's clock again.
+        '''
         self.paused = False
         clock.resume()
 
@@ -187,6 +208,9 @@ class Game:
         self.audio.update(dt)
 
     def open_settings(self, selected=0):
+        '''
+        Shows the settings.
+        '''
         settings = self.settings
         options = [
             (
@@ -227,7 +251,9 @@ class Game:
         self.menu.set_options(options, back=self.close_settings, selected=selected, centered=True)
 
     def close_settings(self):
-        # Back where Settings was opened from, on Settings.
+        '''
+        Back where Settings was opened from, on Settings.
+        '''
         if self.paused:
             self.open_pause_menu(selected=PAUSE_SETTINGS_INDEX)
         else:
@@ -235,9 +261,15 @@ class Game:
 
     @property
     def settings_index(self):
+        '''
+        Where Settings is in the main menu.
+        '''
         return 1 if self.saved_progress() is None else 2
 
     def window_size(self):
+        '''
+        The window's size for the window size setting.
+        '''
         scale = self.settings["window_scale"]
 
         # A size saved on a bigger screen falls back to the largest that
@@ -280,6 +312,9 @@ class Game:
             self.camera.update(self.player.rect, self.level.size)
 
     def change_setting(self, key, value):
+        '''
+        Changes a setting and writes it.
+        '''
         self.settings[key] = value
 
         # A failed write must not stop the game: the setting only lasts
@@ -290,6 +325,9 @@ class Game:
             print(f"Could not save the settings: {error}")
 
     def change_fullscreen(self, step, wrap):
+        '''
+        Switches between fullscreen and a window.
+        '''
         self.change_setting("fullscreen", not self.settings["fullscreen"])
         self.apply_display()
 
@@ -312,6 +350,9 @@ class Game:
         ]
 
     def change_window_scale(self, step, wrap):
+        '''
+        Picks the next or previous window size.
+        '''
         scales = self.window_scales()
         current = self.settings["window_scale"]
         index = scales.index(current) if current in scales else 0
@@ -327,6 +368,9 @@ class Game:
         self.apply_display()
 
     def change_language(self, step, wrap):
+        '''
+        Picks the next or previous language.
+        '''
         codes = list(LANGUAGES)
         index = codes.index(self.settings["language"]) + step
 
@@ -342,6 +386,9 @@ class Game:
         self.open_settings(selected=len(self.menu.options) - 2)
 
     def change_volume(self, step, wrap):
+        '''
+        Turns the volume up or down by a step.
+        '''
         volume = round(self.settings["volume"] + step * VOLUME_STEP, 2)
 
         # Picked past 100%, it starts again at 0.
@@ -358,16 +405,25 @@ class Game:
 
     @staticmethod
     def menu_title(today):
+        '''
+        The menu's title on that day.
+        '''
         if (today.month, today.day) == (12, 25):
             return CHRISTMAS_TITLE
 
         return SCREEN_TITLE
 
     def quit(self):
+        '''
+        Closes the game.
+        '''
         self.running = False
 
     @staticmethod
     def saved_progress():
+        '''
+        The level and ammunition saved, or None.
+        '''
         saved = load_save()
 
         # A save pointing past the last level (levels were removed) is
@@ -378,6 +434,9 @@ class Game:
         return saved
 
     def continue_game(self):
+        '''
+        Goes on from the saved level, or starts a new game without one.
+        '''
         saved = self.saved_progress()
 
         if saved is None:
@@ -391,6 +450,9 @@ class Game:
         self.restart()
 
     def new_game(self):
+        '''
+        Starts from the first level.
+        '''
         self.current_level = START_LEVEL
 
         # None means a new magnum's default ammo.
@@ -408,9 +470,15 @@ class Game:
 
     @property
     def on_last_level(self):
+        '''
+        Whether the level being played is the last.
+        '''
         return self.current_level + 1 >= Map.level_count()
 
     def end_level(self):
+        '''
+        Shows the end of the level.
+        '''
         weapon = self.player.weapon
 
         # Ammo for the next level. The save only changes when that level
@@ -430,6 +498,9 @@ class Game:
         )
 
     def next_level(self):
+        '''
+        Starts the next level.
+        '''
         self.level_start_ammo = self.exit_ammo
         self.current_level += 1
 
@@ -437,16 +508,19 @@ class Game:
         self.save_progress()
 
     def save_progress(self):
-        # Saves at the start of each level, and when Merry says a line. A
-        # failed write must not stop the game: the player only loses the
-        # save.
+        '''
+        Saves at the start of each level, and when Merry says a line. A failed
+        write must not stop the game: the player only loses the save.
+        '''
         try:
             write_save(self.current_level, self.level_start_ammo, self.lines_said)
         except OSError as error:
             print(f"Could not save the game: {error}")
 
     def record_observer_unlock(self):
-        # Finishing the game unlocks the Observer for every later run.
+        '''
+        Finishing the game unlocks the Observer for every later run.
+        '''
         self.observer_unlocked = True
 
         try:
@@ -455,12 +529,18 @@ class Game:
             print(f"Could not save the unlock: {error}")
 
     def clear_progress(self):
+        '''
+        Deletes the save.
+        '''
         try:
             delete_save()
         except OSError as error:
             print(f"Could not delete the save: {error}")
 
     def create_level_entities(self):
+        '''
+        Places the level's enemies and ammunition.
+        '''
         for enemy_type, position in self.level.enemies:
             self.enemies.append(enemy_type(position))
 
@@ -468,9 +548,15 @@ class Game:
             self.ammo_pickups.append(ammo_type(position))
 
     def create_blood(self, position):
+        '''
+        Leaves blood on the floor there.
+        '''
         self.blood.append(BloodPool(position))
 
     def handle_events(self):
+        '''
+        Takes what the player and the system did since the last frame.
+        '''
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -534,6 +620,9 @@ class Game:
                     self.audio.play("reload")
 
     def update_ammo_pickups(self):
+        '''
+        Gives the player the ammunition it walks over.
+        '''
         for pickup in self.ammo_pickups[:]:
             if self.player.rect.colliderect(pickup.rect):
                 self.player.weapon.add_ammo(pickup.AMMO_AMOUNT)
@@ -542,6 +631,9 @@ class Game:
                 self.audio.play("pickup")
 
     def update_enemies(self, dt):
+        '''
+        Wakes, moves and attacks with the enemies for dt seconds.
+        '''
         for enemy in self.enemies:
             if not enemy.awake:
                 enemy.awake = enemy.notices(self.player)
@@ -556,6 +648,9 @@ class Game:
             self.dropped_swords.extend(enemy.pop_released_objects())
 
     def update_dropped_swords(self, dt):
+        '''
+        Lets the swords left behind fall and hurt for dt seconds.
+        '''
         for sword in self.dropped_swords:
             sword.update(dt)
 
@@ -619,6 +714,9 @@ class Game:
         self.save_progress()
 
     def shot_through_observer(self, projectile):
+        '''
+        Whether the shot went through the Observer since its last update.
+        '''
         if not self.observer:
             return False
 
@@ -627,6 +725,10 @@ class Game:
         return any(body.colliderect(rect) for rect in projectile.swept_rects())
 
     def update_projectiles(self, dt):
+        '''
+        Moves the shots for dt seconds and removes those that hit or left the
+        level.
+        '''
         for projectile in self.projectiles[:]:
             projectile.update(dt)
 
@@ -638,6 +740,9 @@ class Game:
                 self.projectiles.remove(projectile)
 
     def remove_dead_enemies(self):
+        '''
+        Removes the dead enemies, keeping what they left behind.
+        '''
         for enemy in self.enemies[:]:
             if not enemy.dead:
                 continue
@@ -651,10 +756,16 @@ class Game:
             self.player.register_kill(enemy.ADRENALINE_REWARD)
 
     def update_blood(self, dt):
+        '''
+        Advances the blood's animations by dt seconds.
+        '''
         for blood in self.blood:
             blood.update(dt)
 
     def update(self, dt):
+        '''
+        Advances everything in the level by dt seconds.
+        '''
         self.update_music(dt)
 
         if self.in_menu:
@@ -734,6 +845,9 @@ class Game:
         )
 
     def draw(self):
+        '''
+        Draws the menu or the level.
+        '''
         if self.in_menu and not self.paused:
             self.menu.draw(self.canvas)
             pygame.display.flip()
@@ -775,6 +889,9 @@ class Game:
         pygame.display.flip()
 
     def run(self):
+        '''
+        Plays until the player quits.
+        '''
         while self.running:
             dt = min(self.clock.tick(FPS) / 1000, MAX_DT)
 

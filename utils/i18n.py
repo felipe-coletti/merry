@@ -38,12 +38,18 @@ def _catalog(language):
 
 
 def set_language(language):
+    '''
+    Shows the texts in that language from now on, or in English if it has none.
+    '''
     global _language
 
     _language = language if language in LANGUAGES else DEFAULT_LANGUAGE
 
 
 def language():
+    '''
+    The code of the language the texts are shown in.
+    '''
     return _language
 
 

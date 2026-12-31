@@ -2,6 +2,10 @@ from entities.weapons.weapon import Weapon
 
 
 class Magnum(Weapon):
+    '''
+    The Magnum: six shots and slow to reload.
+    '''
+
     def __init__(self):
         super().__init__(
             image=self.load("magnum", "magnum.png"),

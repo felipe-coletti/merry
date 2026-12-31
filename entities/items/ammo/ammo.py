@@ -2,6 +2,10 @@ import pygame
 
 
 class Ammo:
+    '''
+    Ammunition lying on the floor, picked up by walking over it.
+    '''
+
     AMMO_AMOUNT = 6
 
     def __init__(self, image, position, scale=1):
@@ -9,4 +13,7 @@ class Ammo:
         self.rect = self.image.get_rect(center=position)
 
     def draw(self, screen, camera):
+        '''
+        Draws the ammunition.
+        '''
         screen.blit(self.image, camera.apply(self.rect))

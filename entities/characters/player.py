@@ -5,6 +5,10 @@ from utils import clock
 
 
 class Player(Character):
+    '''
+    The character the player controls: health, adrenaline and a weapon.
+    '''
+
     MAX_HEALTH = 100
     DAMAGE_COOLDOWN = 500
 
@@ -56,10 +60,15 @@ class Player(Character):
 
     @property
     def dead(self):
+        '''
+        Whether its health ran out.
+        '''
         return self.health <= 0
 
     def take_damage(self, damage):
-        # Impact damage: respects the invulnerability window after each hit.
+        '''
+        Impact damage: respects the invulnerability window after each hit.
+        '''
         current_time = clock.now()
 
         if current_time - self.last_damage < self.DAMAGE_COOLDOWN:
@@ -69,10 +78,15 @@ class Player(Character):
         self.health = max(0, self.health - damage)
 
     def take_damage_over_time(self, damage_per_second, dt):
-        # Continuous damage (e.g. beams): ignores invulnerability.
+        '''
+        Continuous damage (e.g. beams): ignores invulnerability.
+        '''
         self.health = max(0, self.health - damage_per_second * dt)
 
     def add_adrenaline(self, amount):
+        '''
+        Gains adrenaline, up to the most it can hold.
+        '''
         self.adrenaline = min(self.adrenaline + amount, self.max_adrenaline)
 
         self.last_adrenaline = clock.now()
@@ -103,6 +117,9 @@ class Player(Character):
         return max(0, self.kill_streak - lost)
 
     def update_adrenaline(self):
+        '''
+        Loses adrenaline over time once it stops gaining it.
+        '''
         current_time = clock.now()
 
         since_gain = current_time - self.last_adrenaline
@@ -120,17 +137,27 @@ class Player(Character):
 
     @property
     def adrenaline_ratio(self):
+        '''
+        Adrenaline as a share of the most it can hold.
+        '''
         return self.adrenaline / self.max_adrenaline
 
     def current_speed(self):
+        '''
+        Its speed, faster with adrenaline.
+        '''
         return self.speed + self.adrenaline_ratio * self.ADRENALINE_MAX_SPEED_BONUS
 
     def reload_speed_multiplier(self):
+        '''
+        How much faster it reloads with adrenaline.
+        '''
         return 1 + self.adrenaline_ratio * self.ADRENALINE_MAX_RELOAD_BONUS
 
     def move(self, velocity, dt, level):
-        # Each axis is tested separately so the player can slide along
-        # walls.
+        '''
+        Each axis is tested separately so the player can slide along walls.
+        '''
         for axis in (0, 1):
             new_position = self.float_position.copy()
             new_position[axis] += velocity[axis] * dt
@@ -144,9 +171,15 @@ class Player(Character):
 
     @property
     def moved(self):
+        '''
+        Whether it moved in the last update.
+        '''
         return self.position != self.previous_position
 
     def update(self, keys, level, dt):
+        '''
+        Walks with the keys held for dt seconds.
+        '''
         self.previous_position = self.position
 
         direction = pygame.Vector2()
@@ -166,11 +199,17 @@ class Player(Character):
         self.animate(moving, dt)
 
     def aim(self, camera, dt):
+        '''
+        Points the weapon at the mouse.
+        '''
         self.weapon.reload_speed_multiplier = self.reload_speed_multiplier()
 
         self.weapon.update(self.center, camera.position, dt)
 
     def draw(self, screen, camera):
+        '''
+        Draws the character and its weapon.
+        '''
         super().draw(screen, camera)
 
         self.weapon.draw(screen, camera)

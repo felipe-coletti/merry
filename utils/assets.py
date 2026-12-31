@@ -8,6 +8,9 @@ ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 
 def asset_path(*parts):
+    '''
+    The path of a file in assets/.
+    '''
     return ASSETS_DIR.joinpath(*parts)
 
 

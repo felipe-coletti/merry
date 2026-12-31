@@ -4,9 +4,11 @@ import pygame
 
 
 def main():
-    # The game is made for pygame-ce. Plain pygame installs under the same
-    # name and lacks parts of it, so stop with a clear message instead of
-    # failing midway.
+    '''
+    The game is made for pygame-ce. Plain pygame installs under the same name
+    and lacks parts of it, so stop with a clear message instead of failing
+    midway.
+    '''
     if not getattr(pygame, "IS_CE", False):
         sys.exit(
             "Merry needs pygame-ce, but plain pygame is installed.\nInstall it with: pip install -r requirements.txt"

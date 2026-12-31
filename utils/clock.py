@@ -13,6 +13,9 @@ _paused_at = None
 
 
 def now():
+    '''
+    Milliseconds since the game started, not counting pauses.
+    '''
     if _paused_at is not None:
         return _paused_at - _paused_total
 
@@ -20,6 +23,9 @@ def now():
 
 
 def pause():
+    '''
+    Stops the clock.
+    '''
     global _paused_at
 
     if _paused_at is None:
@@ -27,6 +33,9 @@ def pause():
 
 
 def resume():
+    '''
+    Starts the clock again.
+    '''
     global _paused_at, _paused_total
 
     if _paused_at is not None:

@@ -7,6 +7,10 @@ from maps.level import Level
 
 
 class Level01(Level):
+    '''
+    The first level.
+    '''
+
     def __init__(self):
         super().__init__(
             size=(1600, 1200),

@@ -60,6 +60,9 @@ class DialogueBox:
 
     @property
     def active(self):
+        '''
+        Whether a line is being shown.
+        '''
         return bool(self.queue)
 
     def say(self, lines, line_id=None):
@@ -87,8 +90,10 @@ class DialogueBox:
         return shown
 
     def clear(self):
-        # Lines cut off this way were never fully shown, so their ids are
-        # not reported.
+        '''
+        Lines cut off this way were never fully shown, so their ids are not
+        reported.
+        '''
         self.queue.clear()
         self.ids.clear()
 
@@ -106,14 +111,22 @@ class DialogueBox:
 
     @property
     def typed_time(self):
-        # When the last letter appears; the line's own time starts then.
+        '''
+        When the last letter appears; the line's own time starts then.
+        '''
         return self.letter_times[-1] if self.letter_times else 0
 
     @property
     def visible_letters(self):
+        '''
+        How many letters of the line have appeared.
+        '''
         return sum(1 for time in self.letter_times if time <= self.elapsed)
 
     def update(self, dt):
+        '''
+        Types the line for dt seconds and moves to the next once it is read.
+        '''
         if not self.queue:
             return
 
@@ -153,6 +166,9 @@ class DialogueBox:
         return lines
 
     def draw(self, screen):
+        '''
+        Draws the box with who speaks and the line so far.
+        '''
         if not self.queue:
             return
 

@@ -10,6 +10,10 @@ from utils.assets import load_image
 
 
 class AngelForm2:
+    '''
+    The angel's second form: an eye that fires a beam.
+    '''
+
     EYE_SCALE = 4
 
     # At scale 1 the last orb frame (48px) is as wide as the eye's iris
@@ -63,11 +67,17 @@ class AngelForm2:
         self.beam = None
 
     def enter(self):
+        '''
+        Starts the form where the angel is.
+        '''
         self.rect.center = self.position
         self._change_state("idle", clock.now())
 
     @property
     def position(self):
+        '''
+        The angel's position.
+        '''
         return self.angel.position
 
     def _load_eye_frames(self):
@@ -134,10 +144,16 @@ class AngelForm2:
 
     @property
     def image(self):
+        '''
+        The eye's frame for where it looks.
+        '''
         return self.eye_frames[self.gaze]
 
     @property
     def pupil_position(self):
+        '''
+        Where the pupil is.
+        '''
         return self.position + self.iris_offsets[self.gaze]
 
     def _distance_from_pupil(self, target):
@@ -145,19 +161,29 @@ class AngelForm2:
 
     @property
     def projectile_blockers(self):
+        '''
+        Nothing stops projectiles in this form.
+        '''
         return []
 
     def take_damage(self, damage):
-        # One shot to the eye kills on purpose; a defense is being designed.
-        # For now any damage counts as a shot to the eye.
+        '''
+        One shot to the eye kills on purpose; a defense is being designed. For
+        now any damage counts as a shot to the eye.
+        '''
         self.angel.next_form()
 
     def release_objects(self):
+        '''
+        Nothing stays behind when the form ends.
+        '''
         return []
 
     def attack(self, player, dt):
-        # The damage area around the tip has a radius equal to Merry's
-        # height, simulating the beam's tilt.
+        '''
+        The damage area around the tip has a radius equal to Merry's height,
+        simulating the beam's tilt.
+        '''
         if self.beam and self.beam.hits(player.rect.midbottom, player.rect.height):
             player.take_damage_over_time(self.beam.DAMAGE_PER_SECOND, dt)
 
@@ -194,9 +220,11 @@ class AngelForm2:
         self.aim_direction = self.aim_direction.rotate(step)
 
     def update(self, player, dt, level):
-        # The angel flies: the beam comes down at an angle and only touches
-        # the ground at its tip. That is why it aims at Merry's feet, the
-        # part of her that is on the ground.
+        '''
+        The angel flies: the beam comes down at an angle and only touches the
+        ground at its tip. That is why it aims at Merry's feet, the part of her
+        that is on the ground.
+        '''
         target = player.rect.midbottom
 
         position = keep_distance(
@@ -256,6 +284,9 @@ class AngelForm2:
         return None
 
     def draw(self, screen, camera):
+        '''
+        Draws the eye and its beam.
+        '''
         screen.blit(self.image, camera.apply(self.rect))
 
         if self.beam:

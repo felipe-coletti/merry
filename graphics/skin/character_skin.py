@@ -4,6 +4,10 @@ from graphics.spritesheet import Spritesheet
 
 
 class CharacterSkin:
+    '''
+    A character's walk frames in each direction, cut from its sprite sheet.
+    '''
+
     FRAME_WIDTH = 26
     FRAME_HEIGHT = 38
 

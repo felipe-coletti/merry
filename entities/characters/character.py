@@ -2,6 +2,10 @@ import pygame
 
 
 class Character:
+    '''
+    Something that walks in four directions with an animated skin.
+    '''
+
     def __init__(self, skin, position, speed=300, animation_fps=6):
         '''
         speed: pixels per second.
@@ -22,6 +26,9 @@ class Character:
         self.speed = speed
 
     def animate(self, moving, dt):
+        '''
+        Walks through the frames while moving; standing, it shows the first.
+        '''
         if not moving:
             self.frame_index = 0
             return
@@ -32,19 +39,34 @@ class Character:
 
     @property
     def image(self):
+        '''
+        The frame shown now.
+        '''
         return self.skin.frames[self.direction][int(self.frame_index)]
 
     @property
     def mask(self):
+        '''
+        The mask of the frame shown now, for exact collisions.
+        '''
         return self.skin.masks[self.direction][int(self.frame_index)]
 
     @property
     def position(self):
+        '''
+        The top-left corner of its rect.
+        '''
         return self.rect.topleft
 
     @property
     def center(self):
+        '''
+        The center of its rect.
+        '''
         return self.rect.center
 
     def draw(self, screen, camera):
+        '''
+        Draws the character.
+        '''
         screen.blit(self.image, camera.apply(self.rect))

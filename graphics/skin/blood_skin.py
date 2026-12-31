@@ -2,6 +2,10 @@ from graphics.spritesheet import Spritesheet
 
 
 class BloodSkin:
+    '''
+    The frames of a blood animation, cut from its sprite sheet.
+    '''
+
     FRAME_WIDTH = 32
     FRAME_HEIGHT = 32
     FRAME_COUNT = 8

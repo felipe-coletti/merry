@@ -5,6 +5,10 @@ from utils.i18n import tr
 
 
 class HUD:
+    '''
+    The bars of health and adrenaline and the ammunition count.
+    '''
+
     MARGIN = 20
 
     BAR_WIDTH = 200
@@ -19,6 +23,9 @@ class HUD:
         self.small_font = Font(22)
 
     def draw(self, screen, player):
+        '''
+        Draws the player's health, adrenaline and ammunition.
+        '''
         self._draw_health(screen, player)
         self._draw_adrenaline(screen, player)
         self._draw_ammo(screen, player)

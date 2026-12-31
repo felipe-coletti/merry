@@ -53,6 +53,9 @@ class Observer:
         self.time = 0.0
 
     def update(self, merry, dt):
+        '''
+        Follows Merry for dt seconds, keeping its distance.
+        '''
         self.time += dt
 
         feet = pygame.Vector2(merry.rect.midbottom)
@@ -95,5 +98,8 @@ class Observer:
         return image.get_bounding_rect().move(rect.topleft)
 
     def draw(self, screen, camera):
+        '''
+        Draws the Observer, bobbing.
+        '''
         image = self.frames[self.direction]
         screen.blit(image, camera.apply(self._image_rect()))

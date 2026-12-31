@@ -67,6 +67,9 @@ class Menu:
 
     @property
     def option_step(self):
+        '''
+        The distance between two options.
+        '''
         return round(self.option_font.get_linesize() * self.OPTION_LINE_SPACING)
 
     def set_options(self, options, back=None, selected=0, centered=False):
@@ -175,8 +178,10 @@ class Menu:
         return None
 
     def draw(self, screen):
-        # Over a paused level the level shows through, as on the level end
-        # screen.
+        '''
+        Over a paused level the level shows through, as on the level end
+        screen.
+        '''
         if self.overlay:
             dim(screen)
         else:

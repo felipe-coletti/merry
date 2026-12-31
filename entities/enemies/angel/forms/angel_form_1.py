@@ -10,6 +10,10 @@ from utils.assets import load_image
 
 
 class AngelForm1:
+    '''
+    The angel's first form: a body with swords around it.
+    '''
+
     ANGEL_SCALE = 3
 
     # 3 Magnum shots (25 damage each).
@@ -61,14 +65,23 @@ class AngelForm1:
         self.attack_range = AngelSword.ORBIT_RADIUS + AngelSword.STAB_DISTANCE + self.swords[0].length / 2
 
     def enter(self):
+        '''
+        Starts the form where the angel is.
+        '''
         self.rect.center = self.angel.position
         self.last_attack_end = clock.now()
 
     @property
     def projectile_blockers(self):
+        '''
+        Its swords, which stop projectiles.
+        '''
         return self.swords
 
     def take_damage(self, damage):
+        '''
+        Loses health, unless it is already transforming.
+        '''
         if self.transforming:
             return
 
@@ -78,6 +91,9 @@ class AngelForm1:
             self.transform()
 
     def transform(self):
+        '''
+        Starts turning into the next form.
+        '''
         if self.transforming:
             return
 
@@ -90,6 +106,9 @@ class AngelForm1:
             sword.release()
 
     def attack(self, player, dt):
+        '''
+        Hurts the player with the swords that touch it.
+        '''
         for sword in self.swords:
             if sword.released:
                 hit = sword.damages_player(player)
@@ -140,6 +159,9 @@ class AngelForm1:
         self.rect.center = self.angel.position
 
     def update(self, player, dt, level):
+        '''
+        Moves, attacks and transforms for dt seconds.
+        '''
         target = player.center
 
         self._update_movement(target, dt, level)
@@ -157,18 +179,27 @@ class AngelForm1:
             self.update_transformation()
 
     def release_objects(self):
+        '''
+        Hands over its swords, which stay behind when the form ends.
+        '''
         swords = self.swords
         self.swords = []
 
         return swords
 
     def update_transformation(self):
+        '''
+        Enters the next form once the transformation is over.
+        '''
         current_time = clock.now()
 
         if current_time - self.transformation_start >= self.TRANSFORMATION_TIME:
             self.angel.next_form()
 
     def draw(self, screen, camera):
+        '''
+        Draws the body and its swords.
+        '''
         screen.blit(self.image, camera.apply(self.rect))
 
         for sword in self.swords:

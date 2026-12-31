@@ -42,6 +42,9 @@ DEFAULT_SETTINGS = {
 
 
 def save_dir():
+    '''
+    The folder the save is kept in, as each system expects.
+    '''
     if sys.platform == "win32":
         base = os.environ.get("APPDATA")
         return Path(base or Path.home()) / "Merry"
@@ -54,14 +57,23 @@ def save_dir():
 
 
 def save_path():
+    '''
+    The path of the save.
+    '''
     return save_dir() / SAVE_FILE_NAME
 
 
 def unlocks_path():
+    '''
+    The path of the file that keeps what was unlocked.
+    '''
     return save_dir() / UNLOCKS_FILE_NAME
 
 
 def settings_path():
+    '''
+    The path of the settings file.
+    '''
     return save_dir() / SETTINGS_FILE_NAME
 
 
@@ -116,6 +128,10 @@ def load_save():
 
 
 def write_save(level, ammo, lines_said):
+    '''
+    Writes to a temporary file and then replaces the save with it, so the old
+    save stays whole if the game closes midway.
+    '''
     magazine, reserve = ammo
 
     _write_json(
@@ -130,6 +146,9 @@ def write_save(level, ammo, lines_said):
 
 
 def delete_save():
+    '''
+    Deletes the save, if there is one.
+    '''
     save_path().unlink(missing_ok=True)
 
 
@@ -156,6 +175,9 @@ def observer_unlocked():
 
 
 def unlock_observer():
+    '''
+    Writes that the Observer was unlocked.
+    '''
     data = _load_unlocks()
     data["observer"] = True
 
@@ -210,4 +232,7 @@ def _read_settings():
 
 
 def write_settings(settings):
+    '''
+    Writes the settings.
+    '''
     _write_json(settings_path(), {**settings, "version": SETTINGS_VERSION})

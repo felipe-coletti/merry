@@ -222,6 +222,10 @@ def _effects(offset=0):
 
 
 class Audio:
+    '''
+    The game's sound: effects and music, made at start, at one volume.
+    '''
+
     def __init__(self):
         # Volume of every sound, from 0 to 1: the Volume setting.
         self._volume = 1.0
@@ -278,6 +282,9 @@ class Audio:
 
     @property
     def volume(self):
+        '''
+        Volume of every sound, from 0 to 1.
+        '''
         return self._volume
 
     @volume.setter
@@ -308,13 +315,18 @@ class Audio:
         self.music_target = max(0.0, min(1.0, loudness))
 
     def update(self, dt):
-        # The loudness moves toward its target, never jumping.
+        '''
+        The loudness moves toward its target, never jumping.
+        '''
         step = MUSIC_RAMP * dt
         gap = self.music_target - self.music_loudness
         self.music_loudness += max(-step, min(step, gap))
         self._apply_music_volume()
 
     def play(self, name):
+        '''
+        Plays one of the effect's versions, never the one played last.
+        '''
         if not self.enabled or self.volume <= 0:
             return
 
