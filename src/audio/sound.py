@@ -276,7 +276,13 @@ class Audio:
 
     def _make_music(self):
         samples = music_loop()
-        self.music = pygame.mixer.Sound(buffer=to_bytes(samples))
+
+        # The game may close while the music is being made, taking the
+        # mixer with it: then there is nothing left to play it on.
+        try:
+            self.music = pygame.mixer.Sound(buffer=to_bytes(samples))
+        except pygame.error:
+            return
 
         if self.music_wanted:
             self.play_music()
