@@ -90,9 +90,9 @@ spectacle is what keeps Merry engaged.
 - **It is the music's loudness** in a level (see Sound): the spectacle
   is heard as it grows.
 - **Kill streaks:** each kill adds one to the streak. After the last
-  kill the streak drains like the bar: it holds for 1 s, then loses one
-  count every 0.5 s, and the next kill goes on from what is left (a kill
-  on "x4" after a short gap may make "x4" again, not "x5"). The streak
+  kill the streak falls one by one, each count lasting 1 s, and the next
+  kill goes on from what is left (a kill on "x4" after a short gap may
+  make "x4" again, not "x5"). The streak
   shows as "x2", "x3"... beside the bar, and that is
   the bonus: "x3" gives 30% more adrenaline than the base, up to double
   at "x10" (10, 12, 13, 14, 15, 16... for butterflies). The first kill,
@@ -553,6 +553,7 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The code lives in `src/`, and the game finds its files from one root, `src/resources.py`, also inside a built executable | The layout of the conventions' game template; `main.py`, the tests and the scripts stay at the top | `a9d1099` |
 | Deaths are dry: no screen shake, freeze or bodies flying | The point of reality in Merry's distorted view: anything can be killed, even in paradise; the reward is what a kill does to her, not the death | — |
 | The countdown only runs between levels; after a death the game waits for the player | Stopping is the price of dying; a countdown would make death just another transition | — |
+| The streak falls one by one, each count lasting 1 s | A steady, readable fall, one count per second | — |
 
 ## Translations
 

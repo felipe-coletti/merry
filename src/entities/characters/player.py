@@ -18,11 +18,10 @@ class Player(Character):
     ADRENALINE_DECAY_COOLDOWN = 500
 
     # Each kill in a streak gives more adrenaline than the one before, up
-    # to a maximum: killing again is the way not to stop. The streak
-    # drains like the bar: after the same delay it loses one count at the
-    # bar's pace, and the next kill goes on from what is left.
-    KILL_STREAK_DECAY_DELAY = ADRENALINE_DECAY_DELAY
-    KILL_STREAK_DECAY_COOLDOWN = ADRENALINE_DECAY_COOLDOWN
+    # to a maximum: killing again is the way not to stop. After the last
+    # kill the streak falls one count at a time, each lasting this many
+    # milliseconds, and the next kill goes on from what is left.
+    KILL_STREAK_COUNT_TIME = 1000
     # The bonus is what the HUD shows: "x3" is 30% more than the base.
     # The first kill, which shows no count, gives only the base.
     KILL_STREAK_BONUS = 0.10  # extra per count of the streak
@@ -106,13 +105,7 @@ class Player(Character):
     @property
     def current_streak(self):
         '''What is left of the streak, as it drains after the last kill.'''
-        since_kill = clock.now() - self.last_kill
-
-        if since_kill < self.KILL_STREAK_DECAY_DELAY:
-            return self.kill_streak
-
-        # One count right at the delay, as the bar, then one per cooldown.
-        lost = 1 + ((since_kill - self.KILL_STREAK_DECAY_DELAY) // self.KILL_STREAK_DECAY_COOLDOWN)
+        lost = (clock.now() - self.last_kill) // self.KILL_STREAK_COUNT_TIME
 
         return max(0, self.kill_streak - lost)
 

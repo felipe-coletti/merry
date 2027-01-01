@@ -89,10 +89,9 @@ que mantém a Merry engajada.
 - **É o volume da música** na fase (veja Som): o espetáculo é ouvido
   conforme cresce.
 - **Sequência de mortes:** cada morte soma um à sequência. Depois da
-  última morte, a sequência cai como a barra: segura por 1 s, depois
-  perde um a cada 0,5 s, e a próxima morte continua do que sobrou (uma
-  morte no "x4" depois de uma pausa curta pode dar "x4" de novo, não
-  "x5"). A sequência aparece como "x2", "x3"... ao lado
+  última morte, a sequência cai um por um, cada número durando 1 s, e a
+  próxima morte continua do que sobrou (uma morte no "x4" depois de uma
+  pausa curta pode dar "x4" de novo, não "x5"). A sequência aparece como "x2", "x3"... ao lado
   da barra, e esse é o bônus: "x3" dá 30% a mais de adrenalina sobre a
   base, até o dobro no "x10" (10, 12, 13, 14, 15, 16... com borboletas).
   A primeira morte, que não mostra contador, dá só a base. Ela premia ir
@@ -556,6 +555,7 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O código fica em `src/`, e o jogo acha seus arquivos a partir de uma raiz, `src/resources.py`, também dentro de um executável gerado | A organização do modelo de jogo das convenções; `main.py`, os testes e os scripts ficam no topo | `a9d1099` |
 | As mortes são secas: sem tremor de tela, pausa no acerto nem corpos voando | O ponto de realidade na visão distorcida da Merry: tudo pode ser morto, até no paraíso; a recompensa é o que a morte faz com ela, não a morte | — |
 | A contagem só vale entre fases; depois de uma morte, o jogo espera o jogador | Parar é o preço de morrer; uma contagem faria a morte virar só mais uma transição | — |
+| A sequência cai um por um, cada número durando 1 s | Uma queda constante e fácil de ler, um número por segundo | — |
 
 ## Traduções
 
