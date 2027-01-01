@@ -27,6 +27,12 @@ Every new mechanic should serve at least one of them and contradict none.
 3. **Momentum.** The player builds up speed at the start of the level and
    runs to keep adrenaline full until the end.
 
+**Deaths are dry, on purpose.** No screen shake, no freeze on a hit, no
+bodies flying: a creature just dies. It is the point of reality in
+Merry's distorted view: anything can be killed, even in paradise. What
+rewards a kill is what it does to Merry (the bar, her speed, the streak,
+the music), never the death itself.
+
 ## Merry
 
 Code: `src/entities/characters/player.py`, `src/entities/characters/merry.py`
@@ -328,6 +334,10 @@ placement should sustain the pace worked out in the adrenaline section.
   BE CONTINUED", there is no countdown and R starts a new game. The save
   only changes when the next level starts, so going to the menu from
   here continues the level just finished. Code: `src/ui/level_end.py`.
+- **Death screen:** the same style, with "LOVE WINS" and the keys (R tries
+  again, Esc goes to the menu), and no countdown: the game waits for the
+  player. It is the one moment the game really stops, and that is the
+  price of dying.
 - **Save file:** a single file, `save.json`, in the user's data folder
   (`%APPDATA%\Merry` on Windows, `~/Library/Application Support/Merry` on
   macOS, `~/.local/share/merry` on Linux), never in the game folder. It
@@ -541,6 +551,8 @@ the one that implements it (`git log -S` with the row's text finds it).
 | The game advances by a fixed step of 1/60 s, still in seconds; a frame catches up with at most 0.05 s | The same steps give the same game on any computer. Cooldowns, adrenaline and the angel's timings still read the clock | `9148865` |
 | CI runs the tests and ruff on every change, with the actions pinned by commit | Following [conventions](https://github.com/felipe-coletti/conventions); there are only tests of the loop so far | `4c1c84d` |
 | The code lives in `src/`, and the game finds its files from one root, `src/resources.py`, also inside a built executable | The layout of the conventions' game template; `main.py`, the tests and the scripts stay at the top | `a9d1099` |
+| Deaths are dry: no screen shake, freeze or bodies flying | The point of reality in Merry's distorted view: anything can be killed, even in paradise; the reward is what a kill does to her, not the death | — |
+| The countdown only runs between levels; after a death the game waits for the player | Stopping is the price of dying; a countdown would make death just another transition | — |
 
 ## Translations
 

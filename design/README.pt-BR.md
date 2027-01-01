@@ -27,6 +27,12 @@ Toda mecânica nova deve servir a pelo menos um deles e não contrariar nenhum.
 3. **Embalo.** O jogador pega ritmo no começo da fase e corre para manter a
    adrenalina cheia até o fim.
 
+**As mortes são secas, de propósito.** Sem tremor de tela, sem pausa no
+acerto, sem corpos voando: a criatura só morre. É o ponto de realidade
+na visão distorcida da Merry: tudo pode ser morto, até no paraíso. O que
+recompensa uma morte é o que ela faz com a Merry (a barra, a velocidade,
+a sequência, a música), nunca a morte em si.
+
 ## Merry
 
 Código: `src/entities/characters/player.py`, `src/entities/characters/merry.py`
@@ -327,6 +333,10 @@ inimigos deve sustentar o ritmo calculado na seção de adrenalina.
   contagem e R começa um jogo novo. O save só muda quando a próxima fase
   começa, então ir ao menu daqui continua a fase que acabou de terminar.
   Código: `src/ui/level_end.py`.
+- **Tela de morte:** o mesmo estilo, com "LOVE WINS" e as teclas (R tenta
+  de novo, Esc vai ao menu), e sem contagem: o jogo espera o jogador. É o
+  único momento em que o jogo para de verdade, e esse é o preço de
+  morrer.
 - **Arquivo de save:** um arquivo só, `save.json`, na pasta de dados do
   usuário (`%APPDATA%\Merry` no Windows, `~/Library/Application
   Support/Merry` no macOS, `~/.local/share/merry` no Linux), nunca na
@@ -544,6 +554,8 @@ a linha é o que a implementa (`git log -S` com o texto da linha o encontra).
 | O jogo avança por um passo fixo de 1/60 s, ainda em segundos; um quadro recupera no máximo 0,05 s | Os mesmos passos dão o mesmo jogo em qualquer computador. Os tempos de espera, a adrenalina e os tempos do anjo ainda leem o relógio | `9148865` |
 | O CI roda os testes e o ruff a cada mudança, com as actions fixadas por commit | Seguindo o [conventions](https://github.com/felipe-coletti/conventions); por enquanto só há testes do laço | `4c1c84d` |
 | O código fica em `src/`, e o jogo acha seus arquivos a partir de uma raiz, `src/resources.py`, também dentro de um executável gerado | A organização do modelo de jogo das convenções; `main.py`, os testes e os scripts ficam no topo | `a9d1099` |
+| As mortes são secas: sem tremor de tela, pausa no acerto nem corpos voando | O ponto de realidade na visão distorcida da Merry: tudo pode ser morto, até no paraíso; a recompensa é o que a morte faz com ela, não a morte | — |
+| A contagem só vale entre fases; depois de uma morte, o jogo espera o jogador | Parar é o preço de morrer; uma contagem faria a morte virar só mais uma transição | — |
 
 ## Traduções
 
